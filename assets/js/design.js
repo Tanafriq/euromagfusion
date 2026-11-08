@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Le pointeur augmente l'amplitude autour de lui ; l'animation s'arrête hors écran.
 function startWaves(canvas, hero, reduceMotion) {
     const ctx = canvas.getContext('2d');
-    const colors = ['#19c39c', '#5fd3a8', '#f5b942', '#ff8a6b', '#ff5c8a'];
+    const colors = ['#e8b65a', '#f3d39a', '#b9a6ff', '#8e7cff', '#6f5be8'];
     let width = 0, height = 0, dpr = 1;
     let pointerX = 0.5, pointerY = 0.5, energy = 0.3, targetEnergy = 0.3;
     let running = true, t = 0;

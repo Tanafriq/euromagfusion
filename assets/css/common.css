@@ -216,6 +216,7 @@ p {
     font-size: 1.25rem;
     letter-spacing: var(--heading-tracking);
     color: inherit;
+    white-space: nowrap;
 }
 
 .logo-icon {

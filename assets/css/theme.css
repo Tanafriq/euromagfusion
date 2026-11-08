@@ -1,0 +1,680 @@
+/* =========================================================
+   THÈME « SAHARA » — Le désert du Sud et le gnaoua.
+   Sable, bleu touareg, safran. Dunes en parallaxe,
+   soleil levant, grains de sable portés par le vent.
+   ========================================================= */
+
+:root {
+    --bg: #efd9b4;
+    --bg-alt: #e6c894;
+    --surface: #f8ead2;
+    --surface-2: #f1dcb8;
+    --text: #172459;
+    --text-muted: #4a4f6e;
+    --line: rgba(23, 36, 89, 0.18);
+    --accent: #1c2b6b;
+    --accent-2: #a3570b;
+    --saffron: #e8a317;
+    --on-accent: #f8ead2;
+    --nav-bg: rgba(239, 217, 180, 0.85);
+    --nav-text: #172459;
+    --footer-bg: #0f1a45;
+    --footer-text: #f8ead2;
+    --footer-muted: #b8bbd3;
+    --overlay: rgba(15, 26, 69, 0.85);
+
+    --font-display: 'Syne', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --heading-weight: 800;
+    --heading-tracking: -0.02em;
+
+    --radius-sm: 10px;
+    --radius: 18px;
+    --radius-lg: 32px;
+    --shadow: 0 20px 40px -24px rgba(90, 55, 15, 0.45);
+    --shadow-lg: 0 40px 80px -30px rgba(90, 55, 15, 0.5);
+}
+
+/* Grain de sable sur toute la page */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Navigation ---------- */
+.logo-img {
+    filter: brightness(0.35) sepia(1) hue-rotate(190deg) saturate(4);
+}
+
+.logo-text {
+    letter-spacing: -0.03em;
+}
+
+.nav-links a::after {
+    height: 3px;
+    border-radius: 3px;
+    background: var(--saffron);
+}
+
+/* ---------- Particules : sable porté par le vent ---------- */
+.particles {
+    display: block;
+}
+
+.particle {
+    background: #b8823f !important;
+    max-width: 3px;
+    max-height: 3px;
+    bottom: auto;
+    top: calc(var(--y, 50) * 1%);
+    left: -10px !important;
+}
+
+@keyframes particleRise {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(105vw, -12vh, 0);
+    }
+}
+
+/* ---------- Hero : soleil et dunes ---------- */
+.hero {
+    align-items: flex-start;
+    padding-top: calc(var(--nav-h) + 10vh);
+    min-height: 108vh;
+    background: linear-gradient(180deg, #f6c56b 0%, #f3d29a 45%, var(--bg) 100%);
+}
+
+.hero-bg,
+.hero-overlay {
+    display: none;
+}
+
+.hero-shapes {
+    z-index: -1;
+}
+
+.sahara-sun {
+    position: absolute;
+    left: 50%;
+    top: 30vh;
+    width: min(56vw, 560px);
+    aspect-ratio: 1;
+    margin-left: calc(min(56vw, 560px) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #ffd78a, var(--saffron) 55%, #d9861a);
+    box-shadow: 0 0 120px 40px rgba(232, 163, 23, 0.45);
+    transform: translateY(40vh);
+    animation: sunRise 2.6s var(--ease-out) 0.2s forwards;
+}
+
+/* Halo de chaleur qui pulse lentement */
+.sahara-sun::after {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    border: 2px solid rgba(232, 163, 23, 0.35);
+    animation: heatPulse 4s ease-out infinite;
+}
+
+@keyframes sunRise {
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes heatPulse {
+    from {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+.sahara-dune {
+    position: absolute;
+    left: -5%;
+    bottom: -2px;
+    width: 110%;
+    max-width: none;
+    will-change: transform;
+}
+
+.sahara-dune--1 {
+    height: 62vh;
+    animation: duneIn 2s var(--ease-out) 0.4s both;
+}
+
+.sahara-dune--2 {
+    height: 46vh;
+    animation: duneIn 2s var(--ease-out) 0.6s both;
+}
+
+.sahara-dune--3 {
+    height: 26vh;
+    animation: duneIn 2s var(--ease-out) 0.8s both;
+}
+
+@keyframes duneIn {
+    from {
+        transform: translateY(20vh);
+    }
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 11vw, 10rem);
+    line-height: 0.9;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+}
+
+.hero-title .letter {
+    transform: translateY(0.8em) scaleY(1.4);
+    filter: blur(6px);
+    transition: opacity 900ms var(--ease-out), transform 1200ms var(--ease-out), filter 900ms ease;
+}
+
+.hero-title.is-revealed .letter {
+    filter: none;
+}
+
+.hero-subtitle {
+    margin-inline: auto;
+    max-width: 52ch;
+    color: var(--text);
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 1.4s forwards;
+}
+
+.cta-button {
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 1.6s forwards;
+    padding: 16px 34px;
+    box-shadow: 0 12px 30px -10px rgba(28, 43, 107, 0.6);
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 215, 138, 0.5) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shine 3.5s ease-in-out 3s infinite;
+}
+
+@keyframes shine {
+    0%,
+    60% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Séparateur en crête de dune ---------- */
+.sahara-crest {
+    display: block;
+    width: 100%;
+    height: clamp(40px, 6vw, 90px);
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Titres de section ---------- */
+.section-title {
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    letter-spacing: -0.04em;
+    color: var(--accent);
+}
+
+.title-accent {
+    color: var(--accent-2);
+}
+
+/* Rythme des qraqeb : trois battements sous chaque titre */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 12px;
+    margin-top: 20px;
+    background:
+        radial-gradient(circle, var(--saffron) 5px, transparent 6px) 0 50% / 22px 12px repeat-x;
+    animation: qraqeb 1.2s steps(1) infinite;
+}
+
+@keyframes qraqeb {
+    0% {
+        width: 20px;
+    }
+
+    25% {
+        width: 42px;
+    }
+
+    50% {
+        width: 64px;
+    }
+
+    75% {
+        width: 64px;
+        opacity: 0.4;
+    }
+}
+
+/* ---------- À propos ---------- */
+.about {
+    background: var(--bg);
+}
+
+.text-block {
+    padding: 28px 30px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.text-block:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+}
+
+.text-block h3 {
+    color: var(--accent);
+}
+
+.text-block strong {
+    color: var(--accent-2);
+}
+
+.about-image {
+    border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 38% 38% var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.about-image img {
+    aspect-ratio: 4 / 5;
+}
+
+.image-overlay {
+    background: linear-gradient(180deg, rgba(232, 163, 23, 0.25), transparent 40%);
+    mix-blend-mode: multiply;
+}
+
+/* Le symbole ⵣ (yaz) tourne lentement derrière la photo */
+.about-visual::before {
+    content: 'ⵣ';
+    position: absolute;
+    right: -6%;
+    top: -8%;
+    z-index: -1;
+    font-size: clamp(8rem, 16vw, 14rem);
+    line-height: 1;
+    color: var(--saffron);
+    opacity: 0.55;
+    animation: slowTurn 30s linear infinite;
+}
+
+@keyframes slowTurn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.genre-tag {
+    border: 0;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: transform var(--dur) var(--ease-out), background var(--dur) ease;
+}
+
+.genre-tag:nth-child(even) {
+    background: var(--saffron);
+    color: var(--text);
+}
+
+.genre-tag:hover {
+    transform: translateY(-4px) rotate(-3deg);
+}
+
+/* ---------- Concerts ---------- */
+.events {
+    background: var(--bg-alt);
+}
+
+.events-tabs {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.event-card {
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s ease;
+}
+
+.event-card.reveal {
+    transform: translateY(120px) scale(0.92);
+}
+
+.event-card.reveal.visible:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.event-image {
+    margin: 10px 10px 0;
+    border-radius: calc(var(--radius-lg) - 10px);
+}
+
+.event-badge {
+    background: var(--saffron);
+    color: var(--text);
+}
+
+.play-btn {
+    background: var(--saffron);
+    color: var(--text);
+    box-shadow: 0 0 0 10px rgba(232, 163, 23, 0.35);
+    animation: drum 1.8s ease-in-out infinite;
+}
+
+@keyframes drum {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(232, 163, 23, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 14px rgba(232, 163, 23, 0);
+    }
+}
+
+.event-card .event-meta {
+    font-weight: 600;
+    color: var(--accent-2);
+}
+
+.event-title {
+    color: var(--accent);
+    font-size: 1.4rem;
+}
+
+.read-more-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.read-more-btn:hover {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--text);
+}
+
+.upcoming-message {
+    box-shadow: var(--shadow);
+}
+
+.upcoming-icon {
+    background: var(--saffron);
+    color: var(--text);
+    animation: drum 1.8s ease-in-out infinite;
+}
+
+.newsletter--input--group {
+    background: var(--bg);
+    border: 0;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+    background: var(--bg);
+}
+
+.contact-card {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.contact-icon {
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.contact-form {
+    box-shadow: var(--shadow-lg);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: var(--bg);
+    border-color: transparent;
+}
+
+/* ---------- Footer : nuit étoilée du désert ---------- */
+.footer {
+    background:
+        radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 30% 60%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 55% 30%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 75% 70%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 90% 15%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 45% 85%, #fff 50%, transparent 51%),
+        var(--footer-bg);
+}
+
+.footer-section h3 {
+    color: var(--saffron);
+}
+
+.footer .social-link:hover {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--text);
+}
+
+.footer .logo-img {
+    filter: none;
+}
+
+.scroll-top {
+    background: var(--saffron);
+    color: var(--text);
+}
+
+/* =========================================================
+   PAGE CONCERT
+   ========================================================= */
+
+.event-hero {
+    margin: calc(var(--nav-h) + 12px) var(--gutter) 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.event-hero-bg {
+    animation: mirage 1.8s var(--ease-out);
+}
+
+@keyframes mirage {
+    from {
+        opacity: 0;
+        filter: blur(12px) saturate(0.4);
+        transform: scale(1.08) skewX(-2deg);
+    }
+}
+
+.event-header h1 {
+    color: var(--accent);
+    letter-spacing: -0.04em;
+}
+
+.meta-item {
+    background: var(--surface);
+    border: 0;
+    box-shadow: var(--shadow);
+}
+
+.meta-item i {
+    color: var(--accent-2);
+}
+
+.event-details-grid .event-description,
+.sidebar-card,
+.program-item {
+    box-shadow: var(--shadow);
+}
+
+.event-details-grid .event-description h3,
+.sidebar-card h3 {
+    color: var(--accent-2);
+}
+
+.info-icon {
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.reservation-card {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.reservation-card h3 {
+    color: var(--saffron);
+}
+
+.reservation-btn {
+    background: var(--saffron);
+    color: var(--text);
+}
+
+/* Programme : une piste de caravane avec des étapes */
+.program-timeline::before {
+    width: 3px;
+    background: repeating-linear-gradient(180deg, var(--accent-2) 0 8px, transparent 8px 16px);
+}
+
+.program-item::before {
+    background: var(--saffron);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent-2);
+}
+
+.program-time {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--accent-2);
+}
+
+.carousel-container {
+    box-shadow: var(--shadow-lg);
+}
+
+.carousel-thumbnails {
+    background: var(--surface-2);
+}
+
+.share-section {
+    background:
+        radial-gradient(circle at 50% 120%, var(--saffron) 0 25%, transparent 26%),
+        var(--accent);
+    color: var(--on-accent);
+}
+
+.share-btn:hover {
+    color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 100svh;
+        padding-top: calc(var(--nav-h) + 6vh);
+    }
+
+    .sahara-sun {
+        top: 42vh;
+        width: 80vw;
+        margin-left: -40vw;
+    }
+
+    .sahara-dune--1 {
+        height: 40vh;
+    }
+
+    .sahara-dune--2 {
+        height: 30vh;
+    }
+
+    .sahara-dune--3 {
+        height: 16vh;
+    }
+
+    .logo-text {
+        font-size: 1rem;
+    }
+
+    .event-hero {
+        margin-inline: 0;
+        border-radius: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sahara-sun {
+        transform: none;
+    }
+
+    .hero-subtitle,
+    .cta-button {
+        opacity: 1;
+    }
+
+    .particles {
+        display: none;
+    }
+}

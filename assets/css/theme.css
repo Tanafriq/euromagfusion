@@ -1,0 +1,697 @@
+/* =========================================================
+   THÈME « AURORA » — La fusion comme expérience immersive.
+   Aurore de couleurs en mouvement, ondes sonores interactives,
+   verre dépoli, cartes en 3D qui suivent le pointeur.
+   ========================================================= */
+
+:root {
+    --bg: #170a2b;
+    --bg-alt: #1c0d35;
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-2: rgba(255, 255, 255, 0.09);
+    --surface-solid: #241340;
+    --text: #f7f1ff;
+    --text-muted: #c4b6dc;
+    --line: rgba(255, 255, 255, 0.14);
+    --accent: #19c39c;
+    --accent-2: #ff5c8a;
+    --gold: #f5b942;
+    --on-accent: #0d0619;
+    --nav-bg: rgba(23, 10, 43, 0.55);
+    --nav-text: #f7f1ff;
+    --footer-bg: #10061f;
+    --footer-text: #f7f1ff;
+    --footer-muted: #a99bc3;
+    --overlay: rgba(10, 4, 20, 0.8);
+
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --heading-weight: 700;
+    --heading-tracking: -0.035em;
+
+    --radius-sm: 12px;
+    --radius: 18px;
+    --radius-lg: 28px;
+    --shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+
+    --glass: blur(18px) saturate(1.5);
+    --gradient: linear-gradient(100deg, var(--accent), var(--gold) 45%, var(--accent-2));
+}
+
+/* ---------- Aurore : trois nappes de couleur qui dérivent ---------- */
+.aurora-sky {
+    position: fixed;
+    inset: -20vmax;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(80px) saturate(1.3);
+    opacity: 0.7;
+}
+
+.aurora-sky span {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+}
+
+.aurora-sky span:nth-child(1) {
+    background: var(--accent);
+    left: 10%;
+    top: 0;
+    animation: drift1 26s ease-in-out infinite alternate;
+}
+
+.aurora-sky span:nth-child(2) {
+    background: var(--accent-2);
+    right: 5%;
+    top: 20%;
+    animation: drift2 32s ease-in-out infinite alternate;
+}
+
+.aurora-sky span:nth-child(3) {
+    background: var(--gold);
+    left: 30%;
+    bottom: 0;
+    opacity: 0.35;
+    animation: drift3 38s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+    to {
+        transform: translate(30vmax, 20vmax) scale(1.2);
+    }
+}
+
+@keyframes drift2 {
+    to {
+        transform: translate(-35vmax, 15vmax) scale(0.85);
+    }
+}
+
+@keyframes drift3 {
+    to {
+        transform: translate(20vmax, -30vmax) scale(1.15);
+    }
+}
+
+/* Halo qui suit le pointeur sur toute la page */
+.aurora-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.09), transparent 60%);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+/* ---------- Navigation en verre ---------- */
+.navbar {
+    top: 14px;
+    left: 50%;
+    right: auto;
+    width: min(1100px, calc(100% - 28px));
+    transform: translateX(-50%);
+    border-radius: var(--radius-pill);
+}
+
+.navbar::before {
+    border-radius: inherit;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.navbar.scrolled {
+    height: calc(var(--nav-h) - 16px);
+}
+
+.logo-img {
+    filter: drop-shadow(0 0 10px rgba(245, 185, 66, 0.5));
+}
+
+.nav-links a::after {
+    background: var(--gradient);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    text-align: center;
+}
+
+.hero-bg,
+.hero-overlay {
+    display: none;
+}
+
+.aurora-waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: clamp(3.2rem, 12vw, 11rem);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    padding-bottom: 0.08em;
+    animation: hueDrift 9s ease-in-out infinite alternate;
+}
+
+/* Un seul dégradé continu sur tout le mot : chaque lettre en affiche
+   la portion qui la concerne (--tw = largeur du titre, --lx = position de la lettre, posées par design.js) */
+.hero-title .letter {
+    background: var(--gradient);
+    background-size: var(--tw, 100%) 100%;
+    background-position: calc(var(--lx, 0) * -1px) 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes hueDrift {
+    to {
+        filter: hue-rotate(-35deg) saturate(1.2);
+    }
+}
+
+.hero-title .letter {
+    transform: translateY(0.3em) scale(0.6);
+    filter: blur(14px);
+    transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), filter 1s var(--ease-out);
+}
+
+.hero-title.is-revealed .letter {
+    filter: none;
+}
+
+@keyframes gradientFlow {
+    to {
+        background-position: 100% 0;
+    }
+}
+
+.hero-subtitle {
+    margin-inline: auto;
+    max-width: 56ch;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: blurIn 1.2s var(--ease-out) 1.3s forwards;
+}
+
+.cta-button {
+    opacity: 0;
+    animation: blurIn 1.2s var(--ease-out) 1.5s forwards;
+    background: var(--gradient);
+    background-size: 200% 100%;
+    color: var(--on-accent);
+    font-weight: 700;
+    box-shadow: 0 10px 40px -10px rgba(25, 195, 156, 0.7);
+    transition: transform 0.25s var(--ease-out), box-shadow var(--dur) ease, background-position 0.6s ease;
+}
+
+.cta-button:hover {
+    background-position: 100% 0;
+    box-shadow: 0 16px 50px -10px rgba(255, 92, 138, 0.7);
+}
+
+@keyframes blurIn {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}
+
+/* ---------- Verre partagé ---------- */
+.text-block,
+.event-card,
+.upcoming-message,
+.contact-card,
+.contact-form,
+.events-tabs,
+.event-details-grid .event-description,
+.sidebar-card,
+.program-item,
+.carousel-container,
+.meta-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: var(--glass);
+    -webkit-backdrop-filter: var(--glass);
+}
+
+/* ---------- Titres de section ---------- */
+.section-title {
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    letter-spacing: -0.045em;
+}
+
+.title-accent {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.js-motion .section-title[data-reveal] {
+    filter: blur(16px);
+    transform: translateY(30px) scale(0.96);
+    transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out), filter 1s var(--ease-out);
+}
+
+.js-motion .section-title[data-reveal].is-in {
+    filter: none;
+}
+
+/* ---------- À propos ---------- */
+.text-block {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+}
+
+.text-block strong {
+    color: var(--gold);
+}
+
+.about-image {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.about-image::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--gradient);
+    filter: blur(30px);
+    opacity: 0.6;
+}
+
+.about-image {
+    overflow: visible;
+}
+
+.about-image img {
+    border-radius: var(--radius-lg);
+}
+
+.image-overlay {
+    border-radius: var(--radius-lg);
+    background: linear-gradient(200deg, rgba(25, 195, 156, 0.2), transparent 50%, rgba(255, 92, 138, 0.25));
+    mix-blend-mode: overlay;
+}
+
+.genre-tag {
+    border-color: var(--line);
+    background: var(--surface);
+    backdrop-filter: var(--glass);
+    transition: transform 0.3s var(--ease-out), border-color var(--dur) ease;
+}
+
+.genre-tag:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* ---------- Concerts : cartes 3D avec reflet ---------- */
+.tab-btn.active {
+    background: var(--gradient);
+    color: var(--on-accent);
+}
+
+.event-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    border-radius: var(--radius-lg);
+    transform-style: preserve-3d;
+}
+
+.event-card.reveal {
+    transform: perspective(1000px) rotateX(18deg) translateY(80px) scale(0.94);
+    filter: blur(8px);
+    transition: opacity 0.9s var(--ease-out) var(--reveal-delay, 0s), transform 1s var(--ease-out) var(--reveal-delay, 0s), filter 0.9s ease var(--reveal-delay, 0s);
+}
+
+.event-card.reveal.visible {
+    filter: none;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.event-card.reveal.visible.is-tilting {
+    transition: transform 0.15s ease-out;
+}
+
+/* Reflet qui suit le pointeur */
+.event-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(400px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.14), transparent 45%);
+    opacity: 0;
+    transition: opacity var(--dur) ease;
+    pointer-events: none;
+}
+
+.event-card:hover::after {
+    opacity: 1;
+}
+
+.event-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.event-image {
+    margin: 10px 10px 0;
+    border-radius: calc(var(--radius-lg) - 10px);
+    transform: translateZ(30px);
+}
+
+.event-content {
+    transform: translateZ(20px);
+}
+
+.event-badge {
+    background: rgba(13, 6, 25, 0.6);
+    color: var(--text);
+    border: 1px solid var(--line);
+    backdrop-filter: var(--glass);
+}
+
+.play-btn {
+    background: var(--gradient);
+    color: var(--on-accent);
+    box-shadow: 0 0 40px rgba(25, 195, 156, 0.6);
+}
+
+.event-card .event-meta {
+    color: var(--gold);
+}
+
+.read-more-btn {
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.read-more-btn:hover {
+    background: var(--gradient);
+    border-color: transparent;
+    color: var(--on-accent);
+}
+
+.upcoming-message {
+    border-radius: var(--radius-lg);
+}
+
+.upcoming-icon {
+    background: var(--gradient);
+    color: var(--on-accent);
+    box-shadow: 0 0 50px rgba(245, 185, 66, 0.5);
+    animation: floaty 4s ease-in-out infinite;
+}
+
+@keyframes floaty {
+    50% {
+        transform: translateY(-8px) rotate(6deg);
+    }
+}
+
+.newsletter--input--group {
+    background: rgba(0, 0, 0, 0.25);
+    border-color: var(--line);
+}
+
+.newsletter--input--group input::placeholder {
+    color: var(--text-muted);
+}
+
+.newsletter--input--group button {
+    background: var(--gradient);
+}
+
+/* ---------- Contact ---------- */
+.contact-card {
+    border-radius: var(--radius);
+}
+
+.contact-icon {
+    background: var(--gradient);
+    color: var(--on-accent);
+}
+
+.contact-form {
+    border-radius: var(--radius-lg);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: rgba(0, 0, 0, 0.25);
+    border-color: var(--line);
+}
+
+.form-group select option {
+    background: var(--surface-solid);
+}
+
+.submit-btn {
+    background: var(--gradient);
+    color: var(--on-accent);
+    font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: linear-gradient(180deg, transparent, var(--footer-bg) 30%);
+}
+
+.footer-section h3 {
+    color: var(--gold);
+}
+
+.footer .social-link {
+    border-color: var(--line);
+}
+
+.footer .social-link:hover {
+    background: var(--gradient);
+    color: var(--on-accent);
+}
+
+.scroll-top {
+    background: var(--gradient);
+}
+
+.modal-content {
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+}
+
+.video-modal-content {
+    background: #000;
+}
+
+.close-btn {
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+/* =========================================================
+   PAGE CONCERT
+   ========================================================= */
+
+main,
+.event-content,
+.breadcrumb,
+.event-hero {
+    position: relative;
+    z-index: 2;
+}
+
+.event-hero {
+    margin: calc(var(--nav-h) + 30px) var(--gutter) 0;
+    border-radius: var(--radius-lg);
+    overflow: visible;
+    background: transparent;
+}
+
+.event-hero picture {
+    position: relative;
+    border-radius: inherit;
+    overflow: hidden;
+}
+
+/* La bannière projette sa propre aurore derrière elle */
+.event-hero::before {
+    content: '';
+    position: absolute;
+    inset: 8% 4% -6%;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--gradient);
+    filter: blur(50px);
+    opacity: 0.55;
+    animation: gradientFlow 6s ease-in-out infinite alternate;
+    background-size: 200% 100%;
+}
+
+.event-hero-bg {
+    animation: heroBlurIn 1.6s var(--ease-out);
+}
+
+@keyframes heroBlurIn {
+    from {
+        filter: blur(20px);
+        transform: scale(1.06);
+        opacity: 0;
+    }
+}
+
+.event-header h1 {
+    letter-spacing: -0.045em;
+}
+
+.meta-item i {
+    color: var(--accent);
+}
+
+.event-details-grid .event-description h3,
+.sidebar-card h3 {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    width: fit-content;
+}
+
+.info-icon {
+    background: var(--surface-2);
+    color: var(--accent);
+}
+
+.reservation-card {
+    background: var(--gradient);
+    color: var(--on-accent);
+}
+
+.reservation-card h3 {
+    background: none;
+    color: var(--on-accent);
+}
+
+.reservation-btn {
+    background: var(--on-accent);
+    color: var(--text);
+}
+
+.program-timeline::before {
+    background: var(--gradient);
+}
+
+.program-item::before {
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 20px var(--gold);
+}
+
+.program-time {
+    color: var(--accent);
+}
+
+.carousel-thumbnails {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.carousel-progress-bar {
+    background: var(--gradient);
+}
+
+.share-section {
+    background: var(--gradient);
+    background-size: 200% 100%;
+    animation: gradientFlow 8s ease-in-out infinite alternate;
+    color: var(--on-accent);
+}
+
+.share-btn:hover {
+    background: var(--on-accent);
+    color: var(--text);
+}
+
+.back-btn {
+    border-color: var(--line);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 19vw;
+    }
+
+    .hero-title .word {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        top: 8px;
+        width: calc(100% - 16px);
+    }
+
+    /* Le menu plein écran ne doit pas être piégé par la barre flottante */
+    .navbar {
+        transform: none;
+        left: 8px;
+    }
+
+    .event-hero {
+        margin-inline: 0;
+        border-radius: 0;
+    }
+
+    .aurora-cursor {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-subtitle,
+    .cta-button {
+        opacity: 1;
+        filter: none;
+    }
+
+    .event-card.reveal {
+        filter: none;
+    }
+
+    .js-motion .section-title[data-reveal] {
+        filter: none;
+    }
+}

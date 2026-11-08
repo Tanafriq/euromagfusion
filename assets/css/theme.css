@@ -1,0 +1,839 @@
+/* =========================================================
+   THÈME « CASBAH » — Une nuit dans la Casbah d'Alger.
+   Indigo de nuit, laiton des lanternes (couleur du logo),
+   faïence turquoise, chaux. Arches mauresques et zellige.
+   ========================================================= */
+
+:root {
+    --bg: #10173a;
+    --bg-alt: #0b1130;
+    --surface: #172050;
+    --surface-2: #1e2a62;
+    --text: #f2ede4;
+    --text-muted: #bcb8cc;
+    --line: rgba(212, 162, 76, 0.28);
+    --accent: #d4a24c;
+    --accent-2: #23736c;
+    --on-accent: #10173a;
+    --nav-bg: rgba(11, 17, 48, 0.82);
+    --nav-text: #f2ede4;
+    --footer-bg: #0b1130;
+    --footer-text: #f2ede4;
+    --footer-muted: #a9a5bd;
+    --overlay: rgba(6, 10, 30, 0.88);
+
+    --font-display: 'Marcellus', 'Times New Roman', serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --heading-weight: 400;
+    --heading-tracking: 0.01em;
+
+    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-lg: 14px;
+    --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+
+    /* Arche mauresque (haut en plein cintre) */
+    --arch: 999px 999px var(--radius) var(--radius) / 640px 640px var(--radius) var(--radius);
+
+    /* Motif zellige : étoile à huit branches (khatam) */
+    --zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d4a24c' stroke-width='1'%3E%3Cpolygon points='54,30 46.97,37.03 46.97,46.97 37.03,46.97 30,54 22.97,46.97 13.03,46.97 13.03,37.03 6,30 13.03,22.97 13.03,13.03 22.97,13.03 30,6 37.03,13.03 46.97,13.03 46.97,22.97'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Cpath d='M0 0l6 6M60 0l-6 6M0 60l6-6M60 60l-6-6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body {
+    background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(35, 115, 108, 0.25), transparent 60%),
+        var(--bg);
+}
+
+/* Grain discret façon chaux sur toute la page */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--zellige);
+    background-size: 60px 60px;
+    opacity: 0.035;
+}
+
+/* ---------- Navigation ---------- */
+.logo-text {
+    font-size: 1.35rem;
+}
+
+.logo-img {
+    transition: transform 1.2s var(--ease-out);
+}
+
+.logo:hover .logo-img {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 769px) {
+    .nav-links a {
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+    }
+}
+
+/* ---------- Particules : étincelles de lanterne ---------- */
+.particles {
+    display: block;
+}
+
+.particle {
+    background: var(--accent) !important;
+    box-shadow: 0 0 10px 2px rgba(212, 162, 76, 0.7);
+    max-width: 4px;
+    max-height: 4px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    --mx: 70%;
+    --my: 40%;
+}
+
+/* Halo de lanterne qui suit le pointeur */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgba(212, 162, 76, 0.16), transparent 60%);
+    transition: background 0.2s;
+}
+
+/* La photo de concert apparaît dans une grande arche */
+.hero-bg {
+    inset: auto;
+    top: calc(var(--nav-h) + 4vh);
+    bottom: 6vh;
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    width: min(40vw, 520px);
+    border-radius: var(--arch);
+    background: url('../img/event-5-8.webp') 58% center / cover no-repeat;
+    box-shadow: 0 0 0 1px var(--accent), 0 0 0 12px var(--bg), 0 0 0 13px rgba(212, 162, 76, 0.5), var(--shadow-lg);
+    clip-path: inset(100% 0 0 0);
+    animation: archOpen 1.6s var(--ease-out) 0.2s forwards;
+    will-change: transform;
+}
+
+.hero-overlay {
+    border-radius: inherit;
+    background: linear-gradient(180deg, transparent 40%, rgba(16, 23, 58, 0.75));
+}
+
+@keyframes archOpen {
+    to {
+        clip-path: inset(-40px);
+    }
+}
+
+.hero-content {
+    padding-right: min(46vw, 600px);
+}
+
+.hero-title {
+    font-size: clamp(3.2rem, 8.5vw, 7.6rem);
+    line-height: 0.92;
+    color: var(--text);
+}
+
+.hero-title .word {
+    display: block;
+}
+
+.hero-title .word:last-child {
+    color: var(--accent);
+    padding-left: 0.6em;
+}
+
+.hero-title .letter {
+    transform: translateY(0.5em) rotate(6deg);
+    filter: blur(8px);
+    transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out), filter 900ms var(--ease-out);
+}
+
+.hero-title.is-revealed .letter {
+    filter: none;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    border-left: 1px solid var(--accent);
+    padding-left: 20px;
+    opacity: 0;
+    animation: riseIn 1s var(--ease-out) 1.3s forwards;
+}
+
+.cta-button {
+    opacity: 0;
+    animation: riseIn 1s var(--ease-out) 1.5s forwards;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.5);
+}
+
+.cta-button:hover {
+    box-shadow: 0 0 0 8px rgba(212, 162, 76, 0.15), 0 0 40px rgba(212, 162, 76, 0.45);
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Étoile de zellige tracée au chargement (injectée par design.js) */
+.casbah-star {
+    position: absolute;
+    left: -8vw;
+    bottom: -18vw;
+    width: min(60vw, 760px);
+    aspect-ratio: 1;
+    color: var(--accent);
+    opacity: 0.35;
+    animation: starSpin 120s linear infinite;
+}
+
+.casbah-star path,
+.casbah-star polygon,
+.casbah-star circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.6;
+    stroke-dasharray: var(--len, 2000);
+    stroke-dashoffset: var(--len, 2000);
+    animation: drawStroke 3.2s var(--ease-in-out) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes drawStroke {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes starSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Petites étoiles qui scintillent dans le ciel du hero */
+.casbah-twinkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text);
+    animation: twinkle 3s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.1;
+        transform: scale(0.6);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.2);
+    }
+}
+
+/* Indicateur de défilement */
+.casbah-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    width: 1px;
+    height: 64px;
+    background: linear-gradient(var(--accent), transparent);
+    transform-origin: top;
+    animation: scrollHint 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes scrollHint {
+    0% {
+        transform: scaleY(0);
+    }
+
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+
+    51% {
+        transform-origin: bottom;
+    }
+
+    100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+}
+
+/* ---------- Frise de zellige entre les sections ---------- */
+.zellige-band {
+    position: relative;
+    z-index: 1;
+    height: 60px;
+    background-image: var(--zellige);
+    background-size: 60px 60px;
+    opacity: 0.55;
+    border-block: 1px solid var(--line);
+    animation: bandSlide 40s linear infinite;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+@keyframes bandSlide {
+    to {
+        background-position: 600px 0;
+    }
+}
+
+/* ---------- Titres de section ---------- */
+.section-title {
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+}
+
+.title-accent {
+    color: var(--accent);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    height: 14px;
+    margin-top: 18px;
+    background:
+        linear-gradient(var(--accent), var(--accent)) left center / 80px 1px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpolygon fill='%23d4a24c' points='54,30 46.97,37.03 46.97,46.97 37.03,46.97 30,54 22.97,46.97 13.03,46.97 13.03,37.03 6,30 13.03,22.97 13.03,13.03 22.97,13.03 30,6 37.03,13.03 46.97,13.03 46.97,22.97'/%3E%3C/svg%3E") 90px center / 14px no-repeat;
+}
+
+/* ---------- À propos ---------- */
+.about {
+    background: linear-gradient(180deg, var(--bg-alt), var(--bg));
+}
+
+.text-block {
+    position: relative;
+    padding-left: 28px;
+}
+
+.text-block::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    transform: rotate(45deg);
+}
+
+.text-block h3 {
+    color: var(--text);
+}
+
+.text-block strong {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.about-image {
+    border-radius: var(--arch);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 0 10px var(--bg-alt), 0 0 0 11px var(--line);
+}
+
+.about-image img {
+    aspect-ratio: 4 / 5;
+    transition: transform 1.4s var(--ease-out);
+}
+
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    background: linear-gradient(180deg, transparent 55%, rgba(16, 23, 58, 0.6));
+}
+
+.music-genres {
+    justify-content: center;
+}
+
+.genre-tag {
+    border-color: var(--line);
+    color: var(--accent);
+    background: rgba(212, 162, 76, 0.06);
+    transition: background var(--dur) ease, color var(--dur) ease;
+}
+
+.genre-tag:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Arche qui se dévoile de bas en haut */
+/* (le clip est posé sur l'enfant : un élément entièrement clippé n'est jamais « visible » pour l'IntersectionObserver) */
+.js-motion .about-visual[data-reveal] {
+    opacity: 1;
+    transform: none;
+}
+
+.js-motion .about-visual[data-reveal] .about-image {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.4s var(--ease-out);
+}
+
+.js-motion .about-visual[data-reveal].is-in .about-image {
+    clip-path: inset(-40px);
+}
+
+/* ---------- Concerts ---------- */
+.events-tabs {
+    background: transparent;
+    border: 1px solid var(--line);
+}
+
+.tab-btn {
+    color: var(--text-muted);
+}
+
+.tab-btn:hover {
+    color: var(--text);
+}
+
+/* Chaque concert est une niche en arche ; l'affiche reste entière à l'intérieur */
+.event-card {
+    background: linear-gradient(180deg, var(--surface), var(--bg-alt));
+    border: 1px solid var(--line);
+    border-radius: var(--arch);
+    padding: 56px 14px 14px;
+    transition: border-color var(--dur) ease, box-shadow var(--dur) ease, transform var(--dur) var(--ease-out);
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 64% 15%, 85% 15%, 85% 36%, 100% 50%, 85% 64%, 85% 85%, 64% 85%, 50% 100%, 36% 85%, 15% 85%, 15% 64%, 0 50%, 15% 36%, 15% 15%, 36% 15%);
+    transition: transform 1.2s var(--ease-out);
+}
+
+.event-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 60px -20px rgba(212, 162, 76, 0.55);
+}
+
+.event-card:hover::before {
+    transform: rotate(180deg);
+}
+
+.event-image {
+    border-radius: var(--radius);
+}
+
+.event-badge {
+    top: 10px;
+    left: auto;
+    right: 10px;
+    z-index: 2;
+    background: rgba(16, 23, 58, 0.8);
+    color: var(--accent);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+}
+
+.play-btn {
+    position: relative;
+    z-index: 2;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.6);
+    animation: lanternPulse 2.4s ease-out infinite;
+}
+
+@keyframes lanternPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.55);
+    }
+
+    100% {
+        box-shadow: 0 0 0 22px rgba(212, 162, 76, 0);
+    }
+}
+
+.event-card .event-content {
+    padding: 22px 6px 6px;
+    text-align: center;
+}
+
+.event-card .event-meta {
+    justify-content: center;
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+.event-title {
+    font-size: 1.6rem;
+}
+
+.event-actions {
+    justify-content: center;
+}
+
+.read-more-btn {
+    color: var(--text);
+    border-color: var(--line);
+}
+
+/* La carte s'ouvre comme une porte en arche */
+.event-card.reveal {
+    transform: translateY(60px);
+}
+
+.event-card.reveal .event-image {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.3s var(--ease-out) var(--reveal-delay, 0s), box-shadow var(--dur) ease;
+}
+
+.event-card.reveal.visible .event-image {
+    clip-path: inset(-80px);
+}
+
+.upcoming-message {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--arch);
+    padding-top: clamp(64px, 9vw, 110px);
+}
+
+.upcoming-icon {
+    border-radius: 0;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 64% 15%, 85% 15%, 85% 36%, 100% 50%, 85% 64%, 85% 85%, 64% 85%, 50% 100%, 36% 85%, 15% 85%, 15% 64%, 0 50%, 15% 36%, 15% 15%, 36% 15%);
+    animation: starSpin 20s linear infinite;
+}
+
+.upcoming-icon i {
+    animation: starSpin 20s linear infinite reverse;
+}
+
+.newsletter--input--group {
+    background: var(--bg);
+}
+
+.newsletter--input--group input::placeholder {
+    color: var(--text-muted);
+}
+
+.follow-us .social-link {
+    color: var(--accent);
+}
+
+/* ---------- Contact ---------- */
+.contact {
+    background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+}
+
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.contact-icon {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    transform: rotate(45deg);
+    border-radius: var(--radius-sm);
+    width: 44px;
+    height: 44px;
+    margin: 0 4px;
+}
+
+.contact-icon i {
+    transform: rotate(-45deg);
+    font-size: 1.05rem;
+}
+
+.contact-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: var(--bg);
+    border-color: rgba(242, 237, 228, 0.12);
+}
+
+.form-group select option {
+    background: var(--bg);
+}
+
+.submit-btn {
+    justify-self: center;
+}
+
+/* ---------- Footer ---------- */
+.footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 60px;
+    background-image: var(--zellige);
+    background-size: 60px 60px;
+    opacity: 0.25;
+    -webkit-mask-image: linear-gradient(#000, transparent);
+    mask-image: linear-gradient(#000, transparent);
+}
+
+.footer-section h3 {
+    color: var(--accent);
+    font-size: 1.15rem;
+}
+
+.footer .social-link {
+    border-color: var(--line);
+    color: var(--accent);
+}
+
+/* ---------- Modales ---------- */
+.legal-modal-content {
+    border: 1px solid var(--line);
+}
+
+.close-btn {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+/* =========================================================
+   PAGE CONCERT
+   ========================================================= */
+
+.event-hero {
+    margin: calc(var(--nav-h) + 16px) var(--gutter) 0;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.event-hero-bg {
+    animation: heroZoom 2.4s var(--ease-out);
+}
+
+@keyframes heroZoom {
+    from {
+        transform: scale(1.12);
+        filter: brightness(0.4);
+    }
+}
+
+.event-header h1 {
+    color: var(--text);
+}
+
+.meta-item {
+    background: transparent;
+    border-color: var(--line);
+}
+
+.meta-item i {
+    color: var(--accent);
+}
+
+.event-details-grid .event-description,
+.sidebar-card,
+.program-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.event-details-grid .event-description h3 {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
+.info-icon {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--line);
+}
+
+.sidebar-card h3 {
+    color: var(--accent);
+}
+
+.reservation-card {
+    background:
+        linear-gradient(160deg, rgba(212, 162, 76, 0.95), rgba(176, 125, 46, 0.95)),
+        var(--accent);
+    border: 0;
+}
+
+.reservation-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--zellige);
+    background-size: 40px;
+    opacity: 0.25;
+    filter: brightness(0.2);
+    pointer-events: none;
+}
+
+.reservation-card > * {
+    position: relative;
+}
+
+.reservation-card h3 {
+    color: var(--on-accent);
+}
+
+.program-timeline::before {
+    background: linear-gradient(var(--accent), transparent);
+}
+
+.program-item::before {
+    border-radius: 0;
+    width: 16px;
+    height: 16px;
+    left: -32px;
+    clip-path: polygon(50% 0, 64% 15%, 85% 15%, 85% 36%, 100% 50%, 85% 64%, 85% 85%, 64% 85%, 50% 100%, 36% 85%, 15% 85%, 15% 64%, 0 50%, 15% 36%, 15% 15%, 36% 15%);
+    box-shadow: none;
+}
+
+.program-time {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.carousel-container {
+    border: 1px solid var(--line);
+}
+
+.carousel-thumbnails {
+    background: var(--bg-alt);
+}
+
+.share-section {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--arch);
+    padding-top: clamp(64px, 9vw, 120px);
+}
+
+.share-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--zellige);
+    background-size: 60px;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.share-section p {
+    color: var(--text-muted);
+}
+
+.share-btn {
+    color: var(--accent);
+    border-color: var(--line);
+}
+
+.share-btn:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.back-btn {
+    border-color: var(--line);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .hero {
+        align-items: flex-end;
+    }
+
+    .hero-bg {
+        inset: calc(var(--nav-h) + 8px) var(--gutter) auto;
+        width: auto;
+        height: 52vh;
+        right: var(--gutter);
+    }
+
+    .hero-content {
+        padding-right: var(--gutter);
+        padding-top: 44vh;
+    }
+
+    .casbah-star {
+        width: 110vw;
+        left: -30vw;
+        bottom: -40vw;
+    }
+
+    .casbah-scroll {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title .word:last-child {
+        padding-left: 0.3em;
+    }
+
+    .event-hero {
+        margin-inline: 0;
+        border-radius: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg {
+        clip-path: none;
+    }
+
+    .hero-subtitle,
+    .cta-button {
+        opacity: 1;
+    }
+
+    .casbah-star * {
+        stroke-dashoffset: 0;
+    }
+
+    .event-card.reveal .event-image,
+    .js-motion .about-visual[data-reveal] .about-image {
+        clip-path: none;
+    }
+}

@@ -70,6 +70,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--nav-h);
+    overflow-x: clip;
 }
 
 body {
@@ -78,7 +79,7 @@ body {
     line-height: 1.65;
     color: var(--text);
     background: var(--bg);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }

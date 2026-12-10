@@ -6,11 +6,9 @@ const BUTTON_RESET_DELAY = 3000;
 // ==================== DOM CONTENT LOADED ====================
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTitle();
-    initParticles();
     initEventTabs(initEventCardsReveal());
     initContactForm();
     initNewsletterForm();
-    initCardTilt();
     initYassirNotes();
 
     ModalManager.register('videoModal', {
@@ -27,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #6366f1; font-size: 24px; font-weight: bold;');
-    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #ec4899; font-size: 14px;');
+    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #1e1a4d; font-size: 24px; font-weight: bold;');
+    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #8a6406; font-size: 14px;');
 });
 
 function getYouTubeId(url) {
@@ -64,35 +62,6 @@ function initHeroTitle() {
     });
 
     setTimeout(() => heroTitle.classList.add('is-revealed'), 300);
-}
-
-// ==================== PARTICLES ====================
-function initParticles() {
-    const particlesContainer = document.getElementById('particles');
-    if (!particlesContainer) return;
-
-    const colors = ['#6366f1', '#ec4899', '#f59e0b', '#10b981'];
-
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-
-        const size = Math.random() * 6 + 2;
-        const duration = Math.random() * 10 + 15;
-        const delay = Math.random() * 5;
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${Math.random() * 100}%`;
-        particle.style.animationDuration = `${duration}s`;
-        particle.style.animationDelay = `${delay}s`;
-        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-
-        particlesContainer.appendChild(particle);
-        setTimeout(() => particle.remove(), (duration + delay) * 1000);
-    }
-
-    setInterval(createParticle, 800);
-    for (let i = 0; i < 10; i++) setTimeout(createParticle, i * 200);
 }
 
 // ==================== EVENT CARDS ====================
@@ -149,20 +118,6 @@ function initYassirNotes() {
         note.className = 'yassir-note';
         note.textContent = 'La billetterie est disponible sur l’application Yassir';
         button.closest('.event-actions').after(note);
-    });
-}
-
-function initCardTilt() {
-    document.querySelectorAll('.contact-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            requestAnimationFrame(() => {
-                const rect = card.getBoundingClientRect();
-                const rotateX = (e.clientY - rect.top - rect.height / 2) / 10;
-                const rotateY = (rect.width / 2 - (e.clientX - rect.left)) / 10;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
-            });
-        });
-        card.addEventListener('mouseleave', () => card.style.transform = '');
     });
 }
 
@@ -254,12 +209,12 @@ function bindFormSubmission(form, { validate, getFields, messages }) {
 
         try {
             await sendToFormSubmit(getFields(value));
-            setButton(messages.done, 'fas fa-check', 'linear-gradient(135deg, #059669, #10b981)');
+            setButton(messages.done, 'fas fa-check', '#0f7a63');
             showNotification(messages.success, 'success');
             form.reset();
         } catch (err) {
             console.error('Erreur formulaire :', err);
-            setButton('Erreur', 'fas fa-exclamation-triangle', 'linear-gradient(135deg, #dc2626, #ef4444)');
+            setButton('Erreur', 'fas fa-exclamation-triangle', '#b42318');
             showNotification(getNetworkErrorMessage(err, messages.error), 'error');
         } finally {
             button.style.opacity = '';

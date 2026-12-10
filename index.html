@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link rel="stylesheet" href="./assets/css/common.css">
@@ -56,7 +56,6 @@
 </head>
 
 <body>
-    <div class="particles" id="particles"></div>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo" title="Euromag Fusion, accueil">
@@ -81,21 +80,18 @@
 
     <main>
         <section class="hero" id="accueil">
-            <div class="hero-bg">
-                <div class="hero-overlay"></div>
+            <div class="hero-porte">
+                <div class="hero-content">
+                    <img class="hero-logo" src="./assets/img/logo.png" alt="" width="64" height="52">
+                    <h1 class="hero-title">EUROMAG FUSION</h1>
+                </div>
             </div>
-            <div class="hero-content">
-                <h1 class="hero-title">Euromag Fusion</h1>
+            <div class="hero-intro">
                 <p class="hero-subtitle"> Un espace de rencontres et de découvertes où les cultures se rassemblent,
                     s'expriment et s'illuminent.<br>
                     À travers nos événements, nous vous invitons à partager des moments uniques et à explorer la richesse
                     d'un patrimoine en mouvement.</p>
-                <a href="#evenements" class="cta-button"><span>Découvrir nos concerts</span> <i class="arrow">→</i></a>
-            </div>
-            <div class="hero-shapes">
-                <div class="shape shape-1"></div>
-                <div class="shape shape-2"></div>
-                <div class="shape shape-3"></div>
+                <a href="#evenements" class="cta-button">Découvrir nos concerts</a>
             </div>
         </section>
 
@@ -508,7 +504,7 @@
                 <div class="contact-content">
                     <div class="contact-info">
                         <div class="contact-card">
-                            <span class="contact-icon" aria-label="Email">📧</span>
+                            <span class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
                             <div class="contact-details">
                                 <h3>Email</h3>
                                 <p><a href="mailto:contact@euromagfusion.com"
@@ -516,14 +512,14 @@
                             </div>
                         </div>
                         <div class="contact-card">
-                            <span class="contact-icon" aria-label="Téléphone">📱</span>
+                            <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
                             <div class="contact-details">
                                 <h3>Téléphone</h3>
                                 <p><a href="tel:+33783228594" title="Appeler Euromag Fusion">+33 7 83 22 85 94</a></p>
                             </div>
                         </div>
                         <div class="contact-card">
-                            <span class="contact-icon" aria-label="Adresse">📍</span>
+                            <span class="contact-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
                             <div class="contact-details">
                                 <h3>Adresse</h3>
                                 <p>151 avenue de la République<br>92320 Châtillon</p>
@@ -774,7 +770,7 @@
                             <label for="message" class="required-field">Message</label>
                             <textarea id="message" name="message" rows="6" required></textarea>
                         </div>
-                        <button type="submit" class="submit-btn"><span>Envoyer</span> <i class="arrow">→</i></button>
+                        <button type="submit" class="submit-btn"><span>Envoyer le message</span></button>
                     </form>
                 </div>
             </div>

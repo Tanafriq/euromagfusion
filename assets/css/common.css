@@ -4,40 +4,50 @@
     box-sizing: border-box;
 }
 
+/* Identité « Nuits de la Casbah » : indigo de nuit, or du logo, murs blanchis à la chaux.
+   Les arcs sont la seule forme arrondie du site ; tout le reste reste presque droit. */
 :root {
-    --primary: #6366f1;
-    --secondary: #ec4899;
-    --accent: #f59e0b;
-    --success: #10b981;
-    --danger: #ef4444;
-    --warning: #f59e0b;
+    --nuit: #1e1a4d;
+    --nuit-clair: #2d2873;
+    --nuit-ligne: #4a4592;
+    --or: #d4a21c;
+    --or-clair: #ecc65a;
+    --or-texte: #8a6406;
+    --chaux: #f4f2f8;
+    --chaux-fonce: #e6e2f0;
+    --encre: #1a1733;
+    --encre-douce: #57536f;
+    --zellige: #0f7a63;
+    --zellige-fonce: #0a5e4c;
+    --erreur: #b42318;
 
-    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
-    --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
-    --gradient-accent: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-
-    --dark: #0f172a;
-    --gray-900: #1e293b;
-    --gray-800: #334155;
-    --gray-700: #475569;
-    --gray-600: #64748b;
-    --gray-500: #94a3b8;
-    --gray-400: #cbd5e1;
-    --gray-300: #e2e8f0;
-    --gray-200: #f1f5f9;
-    --gray-100: #f8fafc;
-    --gray-50: #f9fafb;
+    /* Alias conservés pour les styles existants */
+    --primary: var(--nuit-clair);
+    --dark: var(--encre);
     --white: #ffffff;
     --black: #000000;
+    --success: var(--zellige);
+    --danger: var(--erreur);
+    --gray-900: var(--encre);
+    --gray-800: #34304f;
+    --gray-700: #46415f;
+    --gray-600: var(--encre-douce);
+    --gray-500: #7a7690;
+    --gray-400: #b7b3c8;
+    --gray-300: #d6d2e3;
+    --gray-200: var(--chaux-fonce);
+    --gray-100: var(--chaux);
+    --gray-50: #faf9fc;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    /* Motif d'étoile à huit branches, repris des affiches de concerts */
+    --motif-etoile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4a21c' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Cpath d='M40 11.7 68.3 40 40 68.3 11.7 40z'/%3E%3Cpath d='M0 0l20 20M80 0 60 20M0 80l20-20M80 80 60 60'/%3E%3C/g%3E%3C/svg%3E");
+    --etoile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a21c' d='M12 0l3.5 3.5h5v5L24 12l-3.5 3.5v5h-5L12 24l-3.5-3.5h-5v-5L0 12l3.5-3.5v-5h5z'/%3E%3C/svg%3E");
 
-    /* Spacing */
+    --shadow-sm: 0 1px 2px rgb(30 26 77 / 0.08);
+    --shadow-md: 0 6px 18px -6px rgb(30 26 77 / 0.25);
+    --shadow-lg: 0 18px 40px -16px rgb(30 26 77 / 0.35);
+    --shadow-xl: 0 28px 60px -20px rgb(30 26 77 / 0.45);
+
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -50,23 +60,21 @@
     --space-16: 4rem;
     --space-20: 5rem;
 
-    /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-primary: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Reem Kufi', 'Instrument Sans', system-ui, sans-serif;
 
-    /* Transitions */
     --transition-fast: 150ms ease;
-    --transition-base: 300ms ease;
+    --transition-base: 250ms ease;
     --transition-slow: 500ms ease;
 
-    /* Border Radius */
-    --radius-sm: 0.375rem;
-    --radius: 0.5rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1rem;
-    --radius-xl: 1.5rem;
-    --radius-2xl: 2rem;
+    --radius-sm: 2px;
+    --radius: 4px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+    --radius-xl: 6px;
+    --radius-2xl: 8px;
     --radius-full: 9999px;
+    --arc: 999px 999px 0 0;
 }
 
 html {
@@ -75,14 +83,13 @@ html {
 
 body {
     font-family: var(--font-primary);
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--gray-900);
-    background: var(--white);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--encre);
+    background: var(--chaux);
     overflow-x: hidden;
 }
 
-/* Utility Classes */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -109,7 +116,6 @@ body {
     border: 0;
 }
 
-/* Typography */
 h1,
 h2,
 h3,
@@ -117,9 +123,18 @@ h4,
 h5,
 h6 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--dark);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--encre);
+}
+
+a {
+    color: var(--nuit-clair);
+}
+
+:focus-visible {
+    outline: 2px solid var(--or);
+    outline-offset: 3px;
 }
 
 /* ========================================
@@ -130,18 +145,16 @@ h6 {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--gray-200);
-    box-shadow: var(--shadow-sm);
+    background: var(--nuit);
+    border-bottom: 1px solid var(--nuit-ligne);
     z-index: 1000;
     transition: padding var(--transition-base), background var(--transition-base);
     padding: var(--space-4) 0;
 }
 
 .navbar.scrolled {
-    padding: var(--space-3) 0;
-    background: rgba(255, 255, 255, 0.98);
+    padding: var(--space-2) 0;
+    background: rgb(30 26 77 / 0.97);
 }
 
 .nav-container {
@@ -158,19 +171,15 @@ h6 {
     align-items: center;
     gap: var(--space-3);
     text-decoration: none;
-    font-weight: 800;
-    font-size: 1.5rem;
-    color: var(--dark);
-    transition: transform var(--transition-base);
-}
-
-.logo:hover {
-    transform: scale(1.05);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.01em;
+    color: var(--chaux);
 }
 
 .logo-icon {
     display: flex;
-    animation: pulse 2s ease-in-out infinite;
 }
 
 .logo-img {
@@ -188,7 +197,7 @@ h6 {
 
 .nav-links a {
     text-decoration: none;
-    color: var(--gray-700);
+    color: rgb(244 242 248 / 0.82);
     font-weight: 500;
     font-size: 1rem;
     position: relative;
@@ -200,25 +209,26 @@ h6 {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 0;
+    left: 50%;
     width: 0;
     height: 2px;
-    background: var(--gradient-primary);
-    transition: width var(--transition-base);
+    background: var(--or);
+    transition: width var(--transition-base), left var(--transition-base);
 }
 
 .nav-links a:hover {
-    color: var(--primary);
+    color: var(--or-clair);
 }
 
 .nav-links a:hover::after {
+    left: 0;
     width: 100%;
 }
 
 .mobile-menu {
     display: none;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 5px;
     cursor: pointer;
     padding: var(--space-2);
     background: none;
@@ -226,11 +236,10 @@ h6 {
 }
 
 .mobile-menu span {
-    width: 25px;
-    height: 3px;
-    background: var(--dark);
-    border-radius: var(--radius-full);
-    transition: all var(--transition-base);
+    width: 26px;
+    height: 2px;
+    background: var(--or);
+    transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
 /* ========================================
@@ -238,9 +247,23 @@ h6 {
    ======================================== */
 
 .footer {
-    background: var(--dark);
-    color: var(--white);
-    padding: var(--space-20) 0 var(--space-8);
+    position: relative;
+    background: var(--nuit);
+    color: var(--chaux);
+    padding: calc(var(--space-20) + 24px) 0 var(--space-8);
+}
+
+/* Frise d'étoiles en haut du pied de page */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background: var(--motif-etoile) center / 24px 24px repeat-x;
+    border-bottom: 1px solid var(--nuit-ligne);
+    opacity: 0.7;
 }
 
 .footer-content {
@@ -255,8 +278,9 @@ h6 {
     align-items: center;
     gap: var(--space-3);
     margin-bottom: var(--space-4);
+    font-family: var(--font-display);
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .footer-section h3 {
@@ -264,15 +288,17 @@ h6 {
     display: flex;
     align-items: center;
     min-height: 45px;
-    color: var(--white);
+    color: var(--or);
+    font-size: 1.15rem;
     margin-bottom: var(--space-4);
     font-weight: 600;
 }
 
 .footer-section p {
-    color: var(--gray-400);
+    color: rgb(244 242 248 / 0.72);
     line-height: 1.7;
     margin-bottom: var(--space-6);
+    max-width: 36ch;
 }
 
 .footer-links {
@@ -283,47 +309,47 @@ h6 {
 }
 
 .footer-links a {
-    color: var(--gray-400);
+    color: rgb(244 242 248 / 0.72);
     text-decoration: none;
     transition: color var(--transition-base);
 }
 
 .footer-links a:hover {
-    color: var(--white);
+    color: var(--or-clair);
 }
 
 .footer .social-links {
     display: flex;
-    gap: var(--space-4);
+    gap: var(--space-3);
 }
 
 .footer .social-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
-    background: var(--gray-800);
-    border-radius: var(--radius-full);
-    color: var(--white);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--nuit-ligne);
+    border-radius: var(--radius);
+    color: var(--chaux);
     text-decoration: none;
-    transition: all var(--transition-base);
+    transition: border-color var(--transition-base), color var(--transition-base);
 }
 
 .footer .social-link:hover {
-    background: var(--primary);
-    transform: translateY(-3px);
+    border-color: var(--or);
+    color: var(--or);
 }
 
 .footer-bottom {
-    border-top: 1px solid var(--gray-800);
+    border-top: 1px solid var(--nuit-ligne);
     padding-top: var(--space-8);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-3);
-    color: var(--gray-500);
+    color: rgb(244 242 248 / 0.6);
     font-size: 0.9rem;
 }
 
@@ -334,33 +360,23 @@ h6 {
 .footer-links a:focus-visible,
 .footer .social-link:focus-visible,
 .developer-link:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--or);
     outline-offset: 3px;
     border-radius: var(--radius-sm);
 }
 
-.footer .social-link:focus-visible {
-    border-radius: var(--radius-full);
-}
-
 .developer-link {
-    color: var(--white);
+    color: var(--chaux);
     text-decoration: none;
-    font-family: 'Dancing Script', 'Brush Script MT', cursive;
-    font-size: 1.2em;
-    font-style: italic;
-    padding: 4px 8px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    transition: all var(--transition-base);
+    font-family: var(--font-display);
+    font-weight: 600;
+    padding: 2px 6px;
+    border-bottom: 1px solid var(--or);
+    transition: color var(--transition-base);
 }
 
 .developer-link:hover {
-    color: var(--primary);
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: var(--primary);
-    transform: translateY(-1px) scale(1.05);
-    text-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+    color: var(--or-clair);
 }
 
 /* ========================================
@@ -375,8 +391,8 @@ h6 {
     top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(10px);
+    background: rgb(18 15 48 / 0.88);
+    backdrop-filter: blur(6px);
 }
 
 .modal-content {
@@ -385,16 +401,17 @@ h6 {
     border-radius: var(--radius-2xl);
     overflow: hidden;
     box-shadow: var(--shadow-xl);
-    animation: modalSlideIn 0.3s ease;
+    animation: modalSlideIn 0.25s ease;
     position: relative;
 }
 
 .legal-modal-content {
-    max-width: 800px;
+    max-width: 760px;
     width: 90%;
     max-height: 80vh;
     overflow-y: auto;
-    padding: var(--space-8);
+    padding: var(--space-10) var(--space-8) var(--space-8);
+    border-top: 4px solid var(--or);
 }
 
 .legal-section {
@@ -402,14 +419,14 @@ h6 {
 }
 
 .legal-section h3 {
-    color: var(--primary);
+    color: var(--nuit-clair);
     margin-bottom: var(--space-3);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
 }
 
 .legal-section p,
 .legal-section ul {
-    color: var(--gray-600);
+    color: var(--encre-douce);
     line-height: 1.7;
 }
 
@@ -427,8 +444,8 @@ h6 {
     top: var(--space-4);
     right: var(--space-4);
     background: var(--white);
-    color: var(--dark);
-    border: none;
+    color: var(--encre);
+    border: 1px solid var(--gray-300);
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -439,12 +456,12 @@ h6 {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-base);
-    box-shadow: var(--shadow-md);
+    transition: background var(--transition-base), color var(--transition-base);
 }
 
 .close-btn:hover {
-    background: var(--danger);
+    background: var(--nuit);
+    border-color: var(--nuit);
     color: var(--white);
 }
 
@@ -493,11 +510,10 @@ h6 {
     gap: var(--space-2);
     min-height: 44px;
     padding: var(--space-2) var(--space-5);
-    background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
-    color: var(--white);
+    background: var(--or);
+    color: var(--nuit);
     border: none;
-    border-radius: var(--radius-full);
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45);
+    border-radius: var(--radius);
     font: inherit;
     font-size: 0.95rem;
     font-weight: 600;
@@ -550,7 +566,7 @@ h6 {
     }
 }
 
-/* Bouton d'ouverture du tutoriel (dégradé rose, distinct du bouton vert « Réserver ») */
+/* Bouton d'ouverture du tutoriel (or, distinct du bouton vert « Réserver ») */
 .tuto-btn {
     display: inline-flex;
     align-items: center;
@@ -559,11 +575,10 @@ h6 {
     max-width: 100%;
     margin: var(--space-3) auto 0;
     padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-    background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
-    color: var(--white);
+    background: var(--or);
+    color: var(--nuit);
     border: none;
-    border-radius: var(--radius-full);
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+    border-radius: var(--radius);
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
@@ -571,7 +586,7 @@ h6 {
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    transition: background var(--transition-base);
 }
 
 .tuto-btn[hidden] {
@@ -579,12 +594,12 @@ h6 {
 }
 
 .tuto-btn:focus-visible {
-    outline: 3px solid rgba(236, 72, 153, 0.45);
+    outline: 2px solid var(--white);
     outline-offset: 3px;
 }
 
 .tuto-btn:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
 }
 
 .tuto-btn-label {
@@ -600,8 +615,8 @@ h6 {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--white);
-    color: #ec4899;
+    background: var(--nuit);
+    color: var(--or);
     font-size: 0.65rem;
     padding-left: 2px;
 }
@@ -612,14 +627,14 @@ h6 {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 2px solid var(--white);
+    border: 2px solid var(--nuit);
     animation: tutoPulse 2s ease-out infinite;
 }
 
 @keyframes tutoPulse {
     from {
         transform: scale(1);
-        opacity: 0.8;
+        opacity: 0.6;
     }
 
     to {
@@ -631,8 +646,8 @@ h6 {
 .tuto-btn-duration {
     flex-shrink: 0;
     padding: 2px var(--space-2);
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-sm);
+    background: rgb(30 26 77 / 0.14);
     font-size: 0.7rem;
     font-weight: 600;
     white-space: nowrap;
@@ -642,7 +657,6 @@ h6 {
 .tuto-btn--light {
     display: flex;
     width: 100%;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
 /* Mobile : pleine largeur, aligné sur les boutons « Lire plus » et « Réserver » */
@@ -679,19 +693,19 @@ h6 {
     position: fixed;
     bottom: var(--space-8);
     right: var(--space-8);
-    background: var(--gradient-primary);
-    color: var(--white);
-    border: none;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    font-size: 1.5rem;
+    background: var(--nuit);
+    color: var(--or);
+    border: 1px solid var(--or);
+    width: 48px;
+    height: 56px;
+    border-radius: var(--arc);
+    font-size: 1.3rem;
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition-base);
+    transition: opacity var(--transition-base), visibility var(--transition-base), transform var(--transition-base);
     z-index: 1000;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
 }
 
 .scroll-top.show {
@@ -700,18 +714,18 @@ h6 {
 }
 
 .scroll-top:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-3px);
 }
 
 .notification {
     position: fixed;
     top: 100px;
     right: 20px;
-    max-width: 300px;
-    padding: var(--space-4) var(--space-8);
-    border-radius: var(--radius-lg);
-    background: var(--primary);
+    max-width: 320px;
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--or);
+    background: var(--nuit);
     color: var(--white);
     font-weight: 600;
     box-shadow: var(--shadow-xl);
@@ -720,11 +734,11 @@ h6 {
 }
 
 .notification-success {
-    background: var(--success);
+    background: var(--zellige);
 }
 
 .notification-error {
-    background: var(--danger);
+    background: var(--erreur);
 }
 
 .notification.is-leaving {
@@ -735,27 +749,15 @@ h6 {
    ANIMATIONS
    ======================================== */
 
-@keyframes pulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-}
-
 @keyframes modalSlideIn {
     from {
         opacity: 0;
-        transform: translateY(-50px) scale(0.9);
+        transform: translateY(16px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
@@ -797,18 +799,34 @@ h6 {
 @media (max-width: 768px) {
     .nav-links {
         position: fixed;
-        top: 80px;
+        top: 77px;
         right: -100%;
         width: 100%;
-        height: calc(100vh - 80px);
-        background: var(--white);
+        height: calc(100vh - 77px);
+        background: var(--nuit) var(--motif-etoile) center / 64px 64px;
+        background-blend-mode: normal;
         flex-direction: column;
         justify-content: start;
         align-items: center;
+        gap: var(--space-6);
         padding-top: var(--space-12);
         transition: right var(--transition-base);
-        box-shadow: var(--shadow-xl);
         z-index: 999;
+    }
+
+    /* Voile sur le motif pour garder les liens lisibles */
+    .nav-links::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgb(30 26 77 / 0.9);
+        z-index: -1;
+    }
+
+    .nav-links a {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--chaux);
     }
 
     .nav-links.active {
@@ -820,7 +838,7 @@ h6 {
     }
 
     .mobile-menu.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
+        transform: translateY(7px) rotate(45deg);
     }
 
     .mobile-menu.active span:nth-child(2) {
@@ -828,7 +846,7 @@ h6 {
     }
 
     .mobile-menu.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -6px);
+        transform: translateY(-7px) rotate(-45deg);
     }
 
     .footer-bottom {
@@ -836,16 +854,17 @@ h6 {
         text-align: center;
         gap: var(--space-2);
     }
-
-    .developer-link {
-        font-size: 1.1em;
-    }
 }
 
 @media (max-width: 480px) {
     .footer-content {
         grid-template-columns: 1fr;
         text-align: center;
+    }
+
+    .footer-section p {
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .footer-logo,
@@ -864,13 +883,5 @@ h6 {
     .navbar,
     .scroll-top {
         display: none !important;
-    }
-}
-
-/* Survol uniquement sur les appareils avec pointeur (évite l'état collant au toucher) */
-@media (hover: hover) and (pointer: fine) {
-    .tuto-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(236, 72, 153, 0.55);
     }
 }

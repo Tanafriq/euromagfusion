@@ -207,7 +207,7 @@ const eventData = {
             <p>Doté d’une voix expressive et d’une présence scénique élégante, Tarik Ayad propose une interprétation fidèle, sensible et profondément respectueuse du répertoire classique. À travers son engagement artistique, il participe activement à la transmission, à la préservation et au rayonnement du patrimoine chaâbi algérien auprès des nouvelles générations.</p><br />
             <h3>Kamel Aziz - Deuxième concert</h3><br />
             <p>Issu d’une famille d’artistes, <strong>Kamel Aziz</strong> s’impose comme l’une des figures majeures du néo-chaâbi algérois. Son parcours artistique prend racine au sein des prestigieuses associations de musique arabo-andalouse d’Alger, notamment celles des Beaux-Arts et d’Essendoussia, où il affine très tôt sa sensibilité et sa rigueur musicale.</p><br />
-            <p>Initialement attiré par le blues-rock et le flamenco — interprétant à la guitare des œuvres d’Eric Clapton et de Paco de Lucía — il se tourne progressivement vers la musique classique algérienne. Passionné et curieux, il apprend à maîtriser un large éventail d’instruments : violon, mandole, oud, piano, qanoûn, rbab et derbouka.</p><br />
+            <p>Initialement attiré par le blues-rock et le flamenco - interprétant à la guitare des œuvres d’Eric Clapton et de Paco de Lucía - il se tourne progressivement vers la musique classique algérienne. Passionné et curieux, il apprend à maîtriser un large éventail d’instruments : violon, mandole, oud, piano, qanoûn, rbab et derbouka.</p><br />
             <p>Grâce à un travail exigeant et constant, il développe une virtuosité exceptionnelle au mandole, instrument emblématique du chaâbi, tout en cultivant un chant profond et vibrant. Les connaisseurs reconnaissent en lui un digne héritier du légendaire <strong>Amar Ezzahi</strong>, dont il perpétue l’esprit avec élégance et fidélité.</p><br />
         `,
         program: [
@@ -253,7 +253,7 @@ const eventData = {
             <br />
             <p><strong>Chazil Adlene Bahloul</strong> est un chanteur, auteur et compositeur algérien originaire de Constantine, qui s’impose aujourd’hui comme l’une des voix montantes du raï moderne. Ayant grandi au cœur de la Casbah, il forge une identité artistique profondément ancrée dans la culture algérienne, nourrie par son vécu et les réalités sociales qui l’entourent.</p>
             <p>Doté d’une voix grave et expressive, <strong>Chazil</strong> se distingue par une approche sincère et émotionnelle de la musique. Ses chansons explorent des thèmes universels tels que l’amour, le manque, le regret et l’espoir, créant une connexion directe avec une génération en quête d’authenticité.</p>
-            <p>Son univers musical repose sur une fusion audacieuse entre les sonorités traditionnelles algériennes — raï, chaâbi, malouf, gnawi, aïssaoua — et des influences internationales comme le flamenco, le rock, le reggae ou encore la musique africaine et turque. Cette richesse donne naissance à un style singulier, à la fois enraciné et ouvert sur le monde.</p>
+            <p>Son univers musical repose sur une fusion audacieuse entre les sonorités traditionnelles algériennes - raï, chaâbi, malouf, gnawi, aïssaoua - et des influences internationales comme le flamenco, le rock, le reggae ou encore la musique africaine et turque. Cette richesse donne naissance à un style singulier, à la fois enraciné et ouvert sur le monde.</p>
             <p>À travers son projet <strong>“RAI RAYI”, Chazil</strong> propose une vision moderne du raï, en créant un pont entre héritage et innovation, avec l’ambition de faire rayonner la musique algérienne à l’international.</p>
             <p>L’année 2025 marque un tournant dans son parcours : entre son passage dans <strong>The Voice Arabe</strong> et une performance remarquée au Palais des Congrès de Paris devant plus de 4000 spectateurs, il franchit un cap important et élargit considérablement son audience.</p>
             <p>En 2026, il confirme cette dynamique avec la sortie du single <strong>“Mani Nassi”</strong>, qui connaît un véritable engouement sur les plateformes et les réseaux sociaux, générant un fort buzz et renforçant sa présence auprès d’un public toujours plus large.</p>
@@ -364,10 +364,10 @@ const eventData = {
         program: [
             { time: '19h00', title: 'Ouverture des portes', description: 'Ouverture des portes et accueil du public.' },
             { time: '19h50', title: 'Animation MC Hichem Mesbah', description: 'Entrée en scène du Maître de Cérémonie Hichem Mesbah.' },
-            { time: '20h00', title: 'Concert Kamel Aziz — 1ère partie', description: 'Première partie du concert de Kamel Aziz.' },
+            { time: '20h00', title: 'Concert Kamel Aziz - 1ère partie', description: 'Première partie du concert de Kamel Aziz.' },
             { time: '21h15', title: 'Entracte', description: 'Pause et moment d’échange avec le public.' },
             { time: '21h30', title: 'Animation MC Hichem Mesbah', description: 'Retour de Hichem Mesbah pour introduire la suite de la soirée.' },
-            { time: '21h40', title: 'Concert Kamel Aziz — 2ème partie', description: 'Deuxième partie et grand final du concert de Kamel Aziz.' },
+            { time: '21h40', title: 'Concert Kamel Aziz - 2ème partie', description: 'Deuxième partie et grand final du concert de Kamel Aziz.' },
             { time: '23h00', title: 'Clôture de la soirée', description: 'Fin de l’événement.' }
         ],
         gallery: [
@@ -383,6 +383,34 @@ const eventData = {
             './assets/img/event-6-10.webp',
             './assets/img/event-6-11.webp',
             './assets/img/event-6-13.webp'
+        ]
+    },
+    'lila-borsali': {
+        title: 'LILA BORSALI',
+        date: '6 Février 2027',
+        location: 'Théâtre de la Tour Eiffel, 4 Square Rapp, 75007 Paris',
+        type: 'Concert',
+        time: '19h00 - 23h00',
+        price: '35€ / 40€',
+        image: './assets/img/banner-borsali.webp',
+        imageMobile: './assets/img/event-borsali.webp',
+        reservation: 'https://www.helloasso.com/associations/euromag-fusion/evenements/lila-borsali',
+        description: `
+            <br />
+            <p><strong>Euromag Fusion</strong> a le plaisir de vous inviter au concert de <strong>Lila Borsali</strong> au <strong>Théâtre de la Tour Eiffel</strong> à Paris.</p><br />
+            <p><strong>Tarifs :</strong> 35€ en prévente en ligne, 40€ sur place.</p><br />
+            <p><strong>Lila Borsali</strong>, artiste algérienne, chanteuse et figure singulière de la musique andalouse, cultive depuis son plus jeune âge une passion profonde pour le patrimoine musical. Son parcours artistique, nourri par l’enseignement de maîtres renommés et enrichi par différentes formations à Tlemcen et à Paris, témoigne d’une quête constante d’exigence, d’authenticité et de raffinement.</p><br />
+            <p>De retour à Alger, elle approfondit son attachement à la tradition andalouse et entreprend un travail artistique qui conjugue fidélité aux héritages et ouverture à de nouvelles expressions musicales. À travers plusieurs albums, elle explore les richesses de ce patrimoine, tout en faisant progressivement place à un répertoire personnel, où se dessinent des histoires intimes, des émotions et des fragments de vie. Son album dédié à la mémoire de son défunt époux marque notamment une étape importante de son parcours et inaugure une collaboration artistique avec le compositeur algérien <strong>Tewfik Benghabrit</strong>, qui lui signe plusieurs œuvres originales.</p><br />
+            <p>Soucieuse de faire connaître et de transmettre cet héritage, <strong>Lila Borsali</strong> a également investi les espaces médiatiques et intellectuels. Elle a notamment conçu et animé «<strong>Jarka</strong>», une émission télévisée entièrement consacrée à la musique andalouse, avant de poursuivre cette démarche de transmission à travers une émission radiophonique. Son engagement s’est par ailleurs prolongé dans le cadre de conférences et de rencontres culturelles présentées aux quatre coins du monde, ainsi que par sa participation à de nombreux festivals de renommée.</p><br />
+            <p>Artiste de scène autant que porteuse de mémoire, elle développe également des concerts thématiques originaux, proposant une lecture renouvelée du répertoire andalou et faisant dialoguer tradition et contemporanéité.</p><br />
+            <p>À travers son parcours, <strong>Lila Borsali</strong> affirme une démarche artistique exigeante, où la préservation du patrimoine, la création et la transmission constituent les fils conducteurs d’un même engagement. Son travail lui a permis de tisser un lien privilégié avec le public, en Algérie comme à l’international.</p><br />
+        `,
+        program: [
+            { time: '19h00', title: 'Ouverture des portes', description: 'Ouverture des portes et accueil du public.' },
+            { time: '20h00', title: 'Concert Lila Borsali - 1ère partie', description: 'Première partie du concert de Lila Borsali.' },
+            { time: '21h00', title: 'Entracte', description: 'Pause et moment d’échange avec le public.' },
+            { time: '21h15', title: 'Concert Lila Borsali - 2ème partie', description: 'Deuxième partie du concert de Lila Borsali.' },
+            { time: '23h00', title: 'Fin du concert', description: 'Fin de l’événement.' }
         ]
     }
 };

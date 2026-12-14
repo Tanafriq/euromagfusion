@@ -4,7 +4,7 @@
 const FACT_CHANGE_INTERVAL = 8000;
 
 const funFacts = [
-    "L'erreur 404 tire son nom du bureau 404 au CERN où était hébergé le premier serveur web !",
+    "L'erreur 404 tire son nom du bureau 404 au CERN où était hébergé le premier serveur web !",
     "Le premier site web a été créé en 1990 par Tim Berners-Lee au CERN.",
     "La musique algérienne traditionnelle utilise des gammes modales uniques au monde.",
     "L'Algérie possède 7 sites classés au patrimoine mondial de l'UNESCO.",

@@ -1,5 +1,7 @@
 const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/euromag.fusion@gmail.com';
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+// Téléphone libre : « + » facultatif au début, chiffres, espaces, points, tirets, parenthèses ; 6 à 15 chiffres
+const isValidPhone = (v) => /^\+?[\d\s.()-]+$/.test(v) && /^\d{6,15}$/.test(v.replace(/\D/g, ''));
 const REQUEST_TIMEOUT = 30000;
 const BUTTON_RESET_DELAY = 3000;
 
@@ -290,6 +292,7 @@ function initContactForm() {
     addFieldValidation(form.querySelector('#prenom'), v => v.length >= 2, 'Le prénom doit contenir au moins 2 caractères');
     addFieldValidation(form.querySelector('#email'), v => EMAIL_REGEX.test(v), 'Format d\'email invalide');
     addFieldValidation(form.querySelector('#message'), v => v.length >= 10, 'Le message doit contenir au moins 10 caractères');
+    addFieldValidation(form.querySelector('#telephone'), isValidPhone, 'Numéro de téléphone invalide');
 
     bindFormSubmission(form, {
         validate: (value) => {
@@ -301,6 +304,9 @@ function initContactForm() {
             }
             if (value('message').length < 10) return 'Le message doit contenir au moins 10 caractères.';
             if (!EMAIL_REGEX.test(value('email'))) return 'Veuillez entrer une adresse email valide.';
+            if (value('telephone') && !isValidPhone(value('telephone'))) {
+                return 'Veuillez entrer un numéro de téléphone valide (chiffres, avec l\'indicatif hors de France).';
+            }
             return null;
         },
         getFields: (value) => ({
@@ -310,7 +316,7 @@ function initContactForm() {
             email: value('email'),
             sujet: value('sujet'),
             message: value('message'),
-            ...(value('telephone') && { telephone: `${value('country-code')} ${value('telephone')}` }),
+            ...(value('telephone') && { telephone: value('telephone') }),
             type_formulaire: 'contact_general',
             date_envoi: new Date().toLocaleString('fr-FR')
         }),

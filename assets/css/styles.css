@@ -465,35 +465,34 @@
     margin-top: var(--space-6);
 }
 
+/* Couleurs propres aux valeurs (rouge, violet, turquoise, orange), en dégradé,
+   texte blanc ; identiques en thème clair et sombre */
 .genre-tag {
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-full);
-    border: 1px solid transparent;
+    color: #FFFFFF;
     font-size: 0.9rem;
     font-weight: 700;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     cursor: default;
     transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .genre-tag:nth-child(1) {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
 }
 
 .genre-tag:nth-child(2) {
-    background: var(--color-secondary);
-    color: var(--color-on-secondary);
+    background: linear-gradient(135deg, #9B59B6, #8E44AD);
 }
 
 .genre-tag:nth-child(3) {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
+    background: linear-gradient(135deg, #1ABC9C, #16A085);
 }
 
 .genre-tag:nth-child(4) {
-    background: var(--color-card);
-    border-color: var(--color-border-strong);
-    color: var(--color-text);
+    background: linear-gradient(135deg, #F39C12, #E67E22);
 }
 
 .genre-tag:hover {
@@ -1350,66 +1349,11 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
-/* Champ téléphone avec indicatif */
-.phone-input-group {
-    display: flex;
-    border: 1.5px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-bg);
-    overflow: hidden;
-    transition: border-color var(--transition-base), box-shadow var(--transition-base);
-}
-
-.phone-input-group:focus-within {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 18%, transparent);
-}
-
-.country-code-select {
-    width: 95px;
-    min-width: 95px;
-    max-width: 95px;
-    padding: var(--space-3) 22px var(--space-3) var(--space-2);
-    border: none;
-    border-right: 1px solid var(--color-border-strong);
-    outline: none;
-    background-color: var(--color-surface);
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23777187' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-    background-position: right 6px center;
-    background-repeat: no-repeat;
-    background-size: 12px;
-    color: var(--color-text);
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-align: center;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-}
-
-:root[data-theme="dark"] .country-code-select {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23B5ADC7' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-}
-
-.country-code-select option {
-    background: var(--color-bg);
-    color: var(--color-text);
-}
-
-.phone-input-group input {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent;
-}
-
-.phone-input-group input:focus {
-    box-shadow: none !important;
-    outline: none;
+/* Aide sous un champ (ex. téléphone) */
+.form-hint {
+    margin-top: var(--space-1);
+    color: var(--color-muted-ink);
+    font-size: 0.8rem;
 }
 
 .required-field::after {

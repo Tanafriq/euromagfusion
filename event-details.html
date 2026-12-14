@@ -9,10 +9,24 @@
         content="Programme, artistes, galerie photos et informations pratiques des concerts Euromag Fusion à Paris.">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
+    <meta name="theme-color" content="#F7F6FB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#15111F" media="(prefers-color-scheme: dark)">
+    <!-- Thème posé avant l'affichage pour éviter un flash de couleurs -->
+    <script>
+        (function () {
+            var root = document.documentElement, theme = null;
+            root.classList.add('js');
+            try { theme = localStorage.getItem('emf-theme'); } catch (e) { }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.dataset.theme = theme;
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link rel="stylesheet" href="./assets/css/common.css">
@@ -20,7 +34,8 @@
 </head>
 
 <body>
-    <nav class="navbar" id="navbar">
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <nav class="navbar" id="navbar" aria-label="Navigation principale">
         <div class="nav-container">
             <a href="index.html" class="logo" title="Euromag Fusion, accueil">
                 <span class="logo-icon"><img class="logo-img" src="./assets/img/logo.png" alt="Logo Euromag Fusion"
@@ -30,9 +45,15 @@
             <ul class="nav-links">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="index.html#apropos">À Propos</a></li>
-                <li><a href="index.html#evenements">Concerts</a></li>
+                <li><a href="index.html#univers">Univers</a></li>
+                <li><a href="index.html#evenements" class="is-active">Concerts</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
+            <button type="button" class="theme-toggle" aria-label="Thème sombre" aria-pressed="false">
+                <span class="theme-toggle-thumb" aria-hidden="true"></span>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2M12 19.25v2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M2.75 12h2M19.25 12h2M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></svg>
+                <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
+            </button>
             <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu"
                 aria-expanded="false">
                 <span></span>
@@ -61,27 +82,27 @@
         </div>
     </div>
 
-    <section class="event-content">
+    <main id="main" class="event-content zellige-watermark">
         <div class="container">
             <header class="event-header">
                 <h1 id="eventTitle">Chargement...</h1>
                 <div class="event-meta">
                     <div class="meta-item">
-                        <span>📅</span>
+                        <i class="fas fa-calendar-days" aria-hidden="true"></i>
                         <span id="eventDate">Date</span>
                     </div>
                     <div class="meta-item">
-                        <span>📍</span>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
                         <span id="eventLocation">Lieu</span>
                     </div>
                     <div class="meta-item">
-                        <span>🎭</span>
+                        <i class="fas fa-music" aria-hidden="true"></i>
                         <span id="eventType">Type</span>
                     </div>
                 </div>
             </header>
             <a href="index.html#evenements" class="back-btn">
-                ← Retour aux concerts
+                <span class="btn-arrow" aria-hidden="true">←</span> Retour aux concerts
             </a>
 
             <div class="event-details-grid">
@@ -96,28 +117,28 @@
                         <h3>Informations pratiques</h3>
                         <div class="info-list">
                             <div class="info-item">
-                                <div class="info-icon">📅</div>
+                                <div class="info-icon" aria-hidden="true"><i class="fas fa-calendar-days"></i></div>
                                 <div>
                                     <strong>Date</strong><br>
                                     <span id="sidebarDate">-</span>
                                 </div>
                             </div>
                             <div class="info-item">
-                                <div class="info-icon">📍</div>
+                                <div class="info-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></div>
                                 <div>
                                     <strong>Lieu</strong><br>
                                     <span id="sidebarLocation">-</span>
                                 </div>
                             </div>
                             <div class="info-item">
-                                <div class="info-icon">🕒</div>
+                                <div class="info-icon" aria-hidden="true"><i class="fas fa-clock"></i></div>
                                 <div>
                                     <strong>Horaires</strong><br>
                                     <span id="sidebarTime">-</span>
                                 </div>
                             </div>
                             <div class="info-item">
-                                <div class="info-icon">💰</div>
+                                <div class="info-icon" aria-hidden="true"><i class="fas fa-ticket"></i></div>
                                 <div>
                                     <strong>Tarifs</strong><br>
                                     <span id="sidebarPrice">-</span>
@@ -127,7 +148,7 @@
                     </div>
 
                     <div class="sidebar-card reservation-card" id="reservationCard" hidden>
-                        <h3>🎫 Réservation</h3>
+                        <h3><i class="fas fa-ticket" aria-hidden="true"></i> Réservation</h3>
                         <p class="reservation-description">Réservez vos billets dès maintenant pour ne pas manquer cet
                             événement exceptionnel !</p>
                         <a href="#" id="reservationButton" class="reservation-btn" target="_blank"
@@ -146,11 +167,11 @@
 
                         <div class="reservation-features">
                             <div class="feature-item">
-                                <span class="feature-icon">✓</span>
+                                <span class="feature-icon" aria-hidden="true">✓</span>
                                 <span>Paiement sécurisé</span>
                             </div>
                             <div class="feature-item">
-                                <span class="feature-icon">✓</span>
+                                <span class="feature-icon" aria-hidden="true">✓</span>
                                 <span>Confirmation immédiate</span>
                             </div>
                         </div>
@@ -160,7 +181,7 @@
                         <h3>Contact</h3>
                         <div class="info-list">
                             <div class="info-item">
-                                <div class="info-icon">📧</div>
+                                <div class="info-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
                                 <div>
                                     <strong>Email</strong><br>
                                     <p><a href="mailto:contact@euromagfusion.com"
@@ -168,7 +189,7 @@
                                 </div>
                             </div>
                             <div class="info-item">
-                                <div class="info-icon">📱</div>
+                                <div class="info-icon" aria-hidden="true"><i class="fas fa-phone"></i></div>
                                 <div>
                                     <strong>Téléphone</strong><br>
                                     <p><a href="tel:+33783228594" title="Appeler Euromag Fusion">+33 7 83 22 85 94</a>
@@ -282,7 +303,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
@@ -319,6 +340,7 @@
                     <ul class="footer-links">
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="index.html#apropos">À Propos</a></li>
+                        <li><a href="index.html#univers">Univers musicaux</a></li>
                         <li><a href="index.html#evenements">Concerts</a></li>
                         <li><a href="index.html#contact">Contact</a></li>
                     </ul>

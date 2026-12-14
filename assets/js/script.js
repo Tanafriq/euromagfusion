@@ -6,12 +6,12 @@ const BUTTON_RESET_DELAY = 3000;
 // ==================== DOM CONTENT LOADED ====================
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTitle();
-    initParticles();
     initEventTabs(initEventCardsReveal());
     initContactForm();
     initNewsletterForm();
-    initCardTilt();
     initYassirNotes();
+    initHeroNextConcert();
+    initMarquee();
 
     ModalManager.register('videoModal', {
         onOpen: (modal, trigger) => {
@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #6366f1; font-size: 24px; font-weight: bold;');
-    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #ec4899; font-size: 14px;');
+    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #51358A; font-size: 24px; font-weight: bold;');
+    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #087F95; font-size: 14px;');
 });
 
 function getYouTubeId(url) {
@@ -48,9 +48,11 @@ function initHeroTitle() {
     heroTitle.innerHTML = '';
 
     words.forEach((word, wordIndex) => {
+        // Espace entre les mots (et non une marge) : il disparaît en fin de ligne, le centrage reste juste
+        if (wordIndex > 0) heroTitle.append(' ');
+
         const wordSpan = document.createElement('span');
         wordSpan.className = 'word';
-        wordSpan.style.marginRight = wordIndex < words.length - 1 ? '0.3em' : '0';
 
         [...word].forEach((letter, letterIndex) => {
             const letterSpan = document.createElement('span');
@@ -64,35 +66,6 @@ function initHeroTitle() {
     });
 
     setTimeout(() => heroTitle.classList.add('is-revealed'), 300);
-}
-
-// ==================== PARTICLES ====================
-function initParticles() {
-    const particlesContainer = document.getElementById('particles');
-    if (!particlesContainer) return;
-
-    const colors = ['#6366f1', '#ec4899', '#f59e0b', '#10b981'];
-
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-
-        const size = Math.random() * 6 + 2;
-        const duration = Math.random() * 10 + 15;
-        const delay = Math.random() * 5;
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${Math.random() * 100}%`;
-        particle.style.animationDuration = `${duration}s`;
-        particle.style.animationDelay = `${delay}s`;
-        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-
-        particlesContainer.appendChild(particle);
-        setTimeout(() => particle.remove(), (duration + delay) * 1000);
-    }
-
-    setInterval(createParticle, 800);
-    for (let i = 0; i < 10; i++) setTimeout(createParticle, i * 200);
 }
 
 // ==================== EVENT CARDS ====================
@@ -152,18 +125,56 @@ function initYassirNotes() {
     });
 }
 
-function initCardTilt() {
-    document.querySelectorAll('.contact-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            requestAnimationFrame(() => {
-                const rect = card.getBoundingClientRect();
-                const rotateX = (e.clientY - rect.top - rect.height / 2) / 10;
-                const rotateY = (rect.width / 2 - (e.clientX - rect.left)) / 10;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
-            });
-        });
-        card.addEventListener('mouseleave', () => card.style.transform = '');
+// ==================== PROCHAIN CONCERT, STATISTIQUES, BANDEAU ====================
+// Données lues dans les cartes de l'onglet « Prochainement » : rien à mettre à jour
+// à la main quand un concert est ajouté ou passe dans les concerts passés.
+function getUpcomingConcerts() {
+    return [...document.querySelectorAll('#avenir .event-card')].map(card => ({
+        title: card.querySelector('.event-title')?.textContent.trim() || '',
+        date: card.querySelector('.event-date')?.textContent.replace(/\s+/g, ' ').trim() || '',
+        place: card.querySelector('.event-location [itemprop="name"]')?.textContent.trim() || '',
+        link: card.querySelector('.read-more-btn')?.getAttribute('href') || '#evenements'
+    })).filter(concert => concert.title);
+}
+
+// « LILA BORSALI » → « Lila Borsali »
+function toTitleCase(text) {
+    return text.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (match, sep, letter) => sep + letter.toUpperCase());
+}
+
+function initHeroNextConcert() {
+    const chip = document.getElementById('heroNext');
+    const [next] = getUpcomingConcerts();
+    if (!chip || !next) return;
+
+    const title = toTitleCase(next.title);
+    chip.href = next.link;
+    chip.querySelector('.hero-next-title').textContent = title;
+    chip.querySelector('.hero-next-meta').textContent = [next.date, next.place].filter(Boolean).join(' · ');
+    chip.setAttribute('aria-label', `Prochain concert : ${title}, ${next.date}`);
+    chip.hidden = false;
+}
+
+function initMarquee() {
+    const list = document.getElementById('marqueeList');
+    if (!list) return;
+
+    // Les prochaines dates passent en tête du bandeau, mises en valeur
+    getUpcomingConcerts().reverse().forEach(concert => {
+        const item = document.createElement('li');
+        item.className = 'is-date';
+        const date = document.createElement('strong');
+        date.textContent = concert.date;
+        item.append(date, ` ${toTitleCase(concert.title)}`);
+        list.prepend(item);
     });
+
+    // Copie du contenu pour une boucle continue (ignorée par les lecteurs d'écran)
+    const clone = list.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.setAttribute('aria-hidden', 'true');
+    list.after(clone);
+    list.closest('.marquee')?.classList.add('is-ready');
 }
 
 // ==================== FORMULAIRES ====================
@@ -254,12 +265,12 @@ function bindFormSubmission(form, { validate, getFields, messages }) {
 
         try {
             await sendToFormSubmit(getFields(value));
-            setButton(messages.done, 'fas fa-check', 'linear-gradient(135deg, #059669, #10b981)');
+            setButton(messages.done, 'fas fa-check', 'var(--color-secondary)');
             showNotification(messages.success, 'success');
             form.reset();
         } catch (err) {
             console.error('Erreur formulaire :', err);
-            setButton('Erreur', 'fas fa-exclamation-triangle', 'linear-gradient(135deg, #dc2626, #ef4444)');
+            setButton('Erreur', 'fas fa-exclamation-triangle', 'var(--color-accent)');
             showNotification(getNetworkErrorMessage(err, messages.error), 'error');
         } finally {
             button.style.opacity = '';

@@ -1,43 +1,65 @@
-* {
+/* ==========================================================================
+   EUROMAG FUSION · SOCLE COMMUN
+   Thème clair / sombre, motifs zellige, navigation, footer, modales.
+   Toutes les couleurs viennent des 7 variables --color-* ci-dessous.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   -------------------------------------------------------------------------- */
 :root {
-    --primary: #6366f1;
-    --secondary: #ec4899;
-    --accent: #f59e0b;
-    --success: #10b981;
-    --danger: #ef4444;
-    --warning: #f59e0b;
+    color-scheme: light;
 
-    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
-    --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
-    --gradient-accent: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    /* Palette imposée : mode clair */
+    --color-primary: #51358A;
+    --color-secondary: #087F95;
+    --color-accent: #D78B36;
+    --color-bg: #F7F6FB;
+    --color-surface: #ECEAF5;
+    --color-text: #211B32;
+    --color-muted: #777187;
 
-    --dark: #0f172a;
-    --gray-900: #1e293b;
-    --gray-800: #334155;
-    --gray-700: #475569;
-    --gray-600: #64748b;
-    --gray-500: #94a3b8;
-    --gray-400: #cbd5e1;
-    --gray-300: #e2e8f0;
-    --gray-200: #f1f5f9;
-    --gray-100: #f8fafc;
-    --gray-50: #f9fafb;
-    --white: #ffffff;
-    --black: #000000;
+    /* Texte posé sur un aplat de couleur (contraste ≥ 4,5:1 vérifié) */
+    --color-on-primary: #FFFFFF;
+    --color-on-secondary: #FFFFFF;
+    --color-on-accent: #211B32;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    /* Variantes « encre » pour le petit texte : le muted et le secondary bruts
+       sont à 4,3:1 sur le fond clair, on les fonce légèrement avec le texte. */
+    --color-muted-ink: color-mix(in srgb, var(--color-muted) 80%, var(--color-text));
+    --color-secondary-ink: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
 
-    /* Spacing */
+    /* Dérivés (toujours issus de la palette) */
+    --color-card: color-mix(in srgb, var(--color-bg) 55%, #FFFFFF);
+    --color-border: color-mix(in srgb, var(--color-muted) 28%, transparent);
+    --color-border-strong: color-mix(in srgb, var(--color-muted) 50%, transparent);
+    --color-overlay: color-mix(in srgb, var(--color-text) 78%, transparent);
+    --color-nav: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    --color-focus: var(--color-secondary);
+
+    --zellige-opacity: 0.05;
+
+    /* Ombres teintées de la couleur du texte */
+    --shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-text) 8%, transparent);
+    --shadow-md: 0 6px 18px -6px color-mix(in srgb, var(--color-text) 18%, transparent);
+    --shadow-lg: 0 18px 40px -16px color-mix(in srgb, var(--color-text) 28%, transparent);
+    --shadow-xl: 0 30px 60px -24px color-mix(in srgb, var(--color-text) 38%, transparent);
+
+    /* Motifs zellige (SVG pur, utilisés en masque : ils prennent la couleur du thème) */
+    --zellige-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 18L46.44 24.44L55.56 24.44L55.56 33.56L62 40L55.56 46.44L55.56 55.56L46.44 55.56L40 62L33.56 55.56L24.44 55.56L24.44 46.44L18 40L24.44 33.56L24.44 24.44L33.56 24.44ZM48.54 43.54L43.54 48.54L36.46 48.54L31.46 43.54L31.46 36.46L36.46 31.46L43.54 31.46L48.54 36.46ZM0 -22L6.44 -15.56L15.56 -15.56L15.56 -6.44L22 0L15.56 6.44L15.56 15.56L6.44 15.56L0 22L-6.44 15.56L-15.56 15.56L-15.56 6.44L-22 0L-15.56 -6.44L-15.56 -15.56L-6.44 -15.56ZM8.54 3.54L3.54 8.54L-3.54 8.54L-8.54 3.54L-8.54 -3.54L-3.54 -8.54L3.54 -8.54L8.54 -3.54ZM80 -22L86.44 -15.56L95.56 -15.56L95.56 -6.44L102 0L95.56 6.44L95.56 15.56L86.44 15.56L80 22L73.56 15.56L64.44 15.56L64.44 6.44L58 0L64.44 -6.44L64.44 -15.56L73.56 -15.56ZM88.54 3.54L83.54 8.54L76.46 8.54L71.46 3.54L71.46 -3.54L76.46 -8.54L83.54 -8.54L88.54 -3.54ZM0 58L6.44 64.44L15.56 64.44L15.56 73.56L22 80L15.56 86.44L15.56 95.56L6.44 95.56L0 102L-6.44 95.56L-15.56 95.56L-15.56 86.44L-22 80L-15.56 73.56L-15.56 64.44L-6.44 64.44ZM8.54 83.54L3.54 88.54L-3.54 88.54L-8.54 83.54L-8.54 76.46L-3.54 71.46L3.54 71.46L8.54 76.46ZM80 58L86.44 64.44L95.56 64.44L95.56 73.56L102 80L95.56 86.44L95.56 95.56L86.44 95.56L80 102L73.56 95.56L64.44 95.56L64.44 86.44L58 80L64.44 73.56L64.44 64.44L73.56 64.44ZM88.54 83.54L83.54 88.54L76.46 88.54L71.46 83.54L71.46 76.46L76.46 71.46L83.54 71.46L88.54 76.46ZM40 -9L49 0L40 9L31 0ZM0 31L9 40L0 49L-9 40ZM80 31L89 40L80 49L71 40ZM40 71L49 80L40 89L31 80ZM40 18V9M40 62V71M18 40H9M62 40H71' fill='none' stroke='%23000' stroke-width='1.25' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --zellige-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2L30.44 8.44L39.56 8.44L39.56 17.56L46 24L39.56 30.44L39.56 39.56L30.44 39.56L24 46L17.56 39.56L8.44 39.56L8.44 30.44L2 24L8.44 17.56L8.44 8.44L17.56 8.44ZM32.31 27.44L27.44 32.31L20.56 32.31L15.69 27.44L15.69 20.56L20.56 15.69L27.44 15.69L32.31 20.56Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --zellige-star-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2L30.44 8.44L39.56 8.44L39.56 17.56L46 24L39.56 30.44L39.56 39.56L30.44 39.56L24 46L17.56 39.56L8.44 39.56L8.44 30.44L2 24L8.44 17.56L8.44 8.44L17.56 8.44Z'/%3E%3C/svg%3E");
+    --zellige-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12H38M82 12H120M60 1L63.22 4.22L67.78 4.22L67.78 8.78L71 12L67.78 15.22L67.78 19.78L63.22 19.78L60 23L56.78 19.78L52.22 19.78L52.22 15.22L49 12L52.22 8.78L52.22 4.22L56.78 4.22ZM64.16 13.72L61.72 16.16L58.28 16.16L55.84 13.72L55.84 10.28L58.28 7.84L61.72 7.84L64.16 10.28ZM16 7L21 12L16 17L11 12ZM104 7L109 12L104 17L99 12Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    /* Espacements */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -49,48 +71,139 @@
     --space-12: 3rem;
     --space-16: 4rem;
     --space-20: 5rem;
+    --space-24: 6rem;
 
-    /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    /* Typographie */
+    --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
-    /* Transitions */
-    --transition-fast: 150ms ease;
-    --transition-base: 300ms ease;
-    --transition-slow: 500ms ease;
+    /* Mouvement */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-fast: 150ms var(--ease-out);
+    --transition-base: 300ms var(--ease-out);
+    --transition-slow: 600ms var(--ease-out);
 
-    /* Border Radius */
+    /* Rayons */
     --radius-sm: 0.375rem;
     --radius: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
-    --radius-xl: 1.5rem;
-    --radius-2xl: 2rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1.75rem;
     --radius-full: 9999px;
+
+    --nav-h: 72px;
 }
 
+/* Palette imposée : mode sombre */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-bg: #15111F;
+    --color-surface: #211A30;
+    --color-primary: #A78BFA;
+    --color-secondary: #43C5D5;
+    --color-accent: #F0B45A;
+    --color-text: #F7F3FF;
+    --color-muted: #B5ADC7;
+
+    --color-on-primary: #15111F;
+    --color-on-secondary: #15111F;
+    --color-on-accent: #15111F;
+
+    --color-muted-ink: var(--color-muted);
+    --color-secondary-ink: var(--color-secondary);
+
+    --color-card: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+    --color-border: color-mix(in srgb, var(--color-muted) 18%, transparent);
+    --color-border-strong: color-mix(in srgb, var(--color-muted) 36%, transparent);
+    --color-overlay: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    --color-nav: color-mix(in srgb, var(--color-bg) 80%, transparent);
+
+    --zellige-opacity: 0.06;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 6px 18px -6px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 18px 40px -16px rgb(0 0 0 / 0.7);
+    --shadow-xl: 0 30px 60px -24px rgb(0 0 0 / 0.8);
+}
+
+/* Transition douce des couleurs, active uniquement pendant un changement de thème
+   (classe posée par common.js) pour ne pas ralentir le reste de l'interface. */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+    transition: background-color 450ms ease, color 450ms ease, border-color 450ms ease,
+        fill 450ms ease, stroke 450ms ease, box-shadow 450ms ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE
+   -------------------------------------------------------------------------- */
 html {
+    overflow-x: clip;
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: var(--font-primary);
+    font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.7;
-    color: var(--gray-900);
-    background: var(--white);
+    color: var(--color-text);
+    background: var(--color-bg);
     overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Utility Classes */
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
 .container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-6);
 }
 
 .section {
-    padding: var(--space-20) 0;
+    position: relative;
+    padding: var(--space-24) 0;
 }
 
 [hidden] {
@@ -109,45 +222,218 @@ body {
     border: 0;
 }
 
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--dark);
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: var(--space-4);
+    z-index: 3000;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    text-decoration: none;
 }
 
-/* ========================================
-   NAVIGATION
-   ======================================== */
+.skip-link:focus {
+    top: var(--space-4);
+}
 
+/* --------------------------------------------------------------------------
+   3. ZELLIGE
+   -------------------------------------------------------------------------- */
+
+/* Filigrane : à poser sur une section en position relative */
+.zellige-watermark {
+    position: relative;
+    isolation: isolate;
+}
+
+.zellige-watermark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--zellige-color, var(--color-primary));
+    opacity: var(--zellige-opacity);
+    -webkit-mask: var(--zellige-tile) repeat;
+    mask: var(--zellige-tile) repeat;
+    -webkit-mask-size: var(--zellige-size, 80px);
+    mask-size: var(--zellige-size, 80px);
+}
+
+/* Fondu du filigrane vers les bords (variante) */
+.zellige-watermark--fade::before {
+    -webkit-mask: var(--zellige-tile) repeat, radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    mask: var(--zellige-tile) repeat, radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    -webkit-mask-size: var(--zellige-size, 80px), 100% 100%;
+    mask-size: var(--zellige-size, 80px), 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+/* Séparateur de section : frise zellige dégradée primary → secondary → accent */
+.zellige-divider {
+    display: block;
+    width: min(360px, 70%);
+    height: 24px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+    -webkit-mask: var(--zellige-frieze) center / 120px 24px repeat-x;
+    mask: var(--zellige-frieze) center / 120px 24px repeat-x;
+    opacity: 0.85;
+}
+
+/* Petite étoile décorative en ligne (puces, titres) */
+.zellige-star {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    background: currentColor;
+    -webkit-mask: var(--zellige-star) center / contain no-repeat;
+    mask: var(--zellige-star) center / contain no-repeat;
+}
+
+.zellige-star--solid {
+    -webkit-mask-image: var(--zellige-star-solid);
+    mask-image: var(--zellige-star-solid);
+}
+
+/* --------------------------------------------------------------------------
+   4. BOUTONS
+   -------------------------------------------------------------------------- */
+.btn {
+    --btn-bg: var(--color-primary);
+    --btn-fg: var(--color-on-primary);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: var(--space-3) var(--space-6);
+    border: 2px solid transparent;
+    border-radius: var(--radius-full);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--transition-base), box-shadow var(--transition-base),
+        background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.btn-accent {
+    --btn-bg: var(--color-accent);
+    --btn-fg: var(--color-on-accent);
+}
+
+.btn-secondary {
+    --btn-bg: var(--color-secondary);
+    --btn-fg: var(--color-on-secondary);
+}
+
+.btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-text);
+    border-color: var(--color-border-strong);
+}
+
+/* Reflet lumineux qui balaie le bouton au survol */
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, #FFFFFF 35%, transparent) 50%, transparent 70%);
+    transform: translateX(-110%);
+    transition: transform 700ms var(--ease-out);
+}
+
+.btn .btn-arrow {
+    display: inline-block;
+    transition: transform var(--transition-base);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--btn-bg) 70%, transparent);
+    }
+
+    .btn:hover::after {
+        transform: translateX(110%);
+    }
+
+    .btn:hover .btn-arrow {
+        transform: translateX(4px);
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        box-shadow: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. NAVIGATION
+   -------------------------------------------------------------------------- */
 .navbar {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--gray-200);
-    box-shadow: var(--shadow-sm);
+    height: var(--nav-h);
     z-index: 1000;
-    transition: padding var(--transition-base), background var(--transition-base);
-    padding: var(--space-4) 0;
+    background: var(--color-nav);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .navbar.scrolled {
-    padding: var(--space-3) 0;
-    background: rgba(255, 255, 255, 0.98);
+    border-bottom-color: var(--color-border);
+    box-shadow: var(--shadow-md);
+}
+
+/* Liseré zellige sous la barre, visible une fois la page défilée */
+.navbar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 600ms var(--ease-out);
+}
+
+.navbar.scrolled::after {
+    transform: scaleX(1);
 }
 
 .nav-container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: var(--space-6);
+    height: 100%;
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 var(--space-6);
@@ -157,90 +443,235 @@ h6 {
     display: flex;
     align-items: center;
     gap: var(--space-3);
+    margin-right: auto;
     text-decoration: none;
+    font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.5rem;
-    color: var(--dark);
-    transition: transform var(--transition-base);
-}
-
-.logo:hover {
-    transform: scale(1.05);
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    white-space: nowrap;
 }
 
 .logo-icon {
     display: flex;
-    animation: pulse 2s ease-in-out infinite;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .logo-img {
-    width: 45px;
-    height: 45px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
 }
 
 .nav-links {
     display: flex;
     list-style: none;
-    gap: var(--space-8);
+    gap: var(--space-2);
     align-items: center;
 }
 
 .nav-links a {
-    text-decoration: none;
-    color: var(--gray-700);
-    font-weight: 500;
-    font-size: 1rem;
     position: relative;
-    transition: color var(--transition-base);
-    padding: var(--space-2) 0;
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: color var(--transition-base), background-color var(--transition-base);
 }
 
 .nav-links a::after {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--gradient-primary);
-    transition: width var(--transition-base);
+    left: 50%;
+    bottom: 2px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+    -webkit-mask: var(--zellige-star-solid) center / contain no-repeat;
+    mask: var(--zellige-star-solid) center / contain no-repeat;
+    transform: translateX(-50%) scale(0);
+    transition: transform var(--transition-base);
 }
 
-.nav-links a:hover {
-    color: var(--primary);
+.nav-links a:hover,
+.nav-links a.is-active {
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 9%, transparent);
 }
 
-.nav-links a:hover::after {
-    width: 100%;
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+    transform: translateX(-50%) scale(1);
+}
+
+/* Sélecteur de thème : interrupteur à glissière soleil / lune.
+   La pastille glisse sous l'icône du thème actif. */
+.theme-toggle {
+    --toggle-w: 68px;
+    --toggle-h: 36px;
+    --thumb: 28px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    width: var(--toggle-w);
+    height: var(--toggle-h);
+    padding: 0 calc((var(--toggle-h) - var(--thumb)) / 2);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.theme-toggle-thumb {
+    position: absolute;
+    top: 50%;
+    left: calc((var(--toggle-h) - var(--thumb)) / 2 - 1px);
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-50%);
+    transition: transform 450ms var(--ease-spring), background-color var(--transition-base);
+}
+
+:root[data-theme="dark"] .theme-toggle-thumb {
+    background: var(--color-primary);
+    transform: translate(calc(var(--toggle-w) - var(--toggle-h)), -50%);
+}
+
+.theme-toggle i {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--thumb);
+    font-size: 0.85rem;
+    color: var(--color-muted-ink);
+    transition: color var(--transition-base), transform 450ms var(--ease-spring);
+}
+
+/* Soleil dessiné en SVG (disque + 8 rayons fins), trait de la couleur courante */
+.theme-toggle svg {
+    position: relative;
+    z-index: 1;
+    width: var(--thumb);
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: color var(--transition-base), transform 450ms var(--ease-spring);
+}
+
+/* Icône du thème actif : posée sur la pastille, contrastée */
+.theme-toggle .icon-sun {
+    color: var(--color-on-accent);
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    color: var(--color-muted-ink);
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    color: var(--color-on-primary);
+    transform: rotate(-20deg);
+}
+
+.theme-toggle:active .theme-toggle-thumb {
+    width: calc(var(--thumb) + 4px);
+}
+
+:root[data-theme="dark"] .theme-toggle:active .theme-toggle-thumb {
+    transform: translate(calc(var(--toggle-w) - var(--toggle-h) - 4px), -50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+        border-color: var(--color-primary);
+    }
+
+    :root:not([data-theme="dark"]) .theme-toggle:hover .icon-sun {
+        transform: rotate(45deg);
+    }
+
+    :root[data-theme="dark"] .theme-toggle:hover .icon-moon {
+        transform: rotate(-40deg);
+    }
 }
 
 .mobile-menu {
     display: none;
     flex-direction: column;
-    gap: var(--space-1);
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
     cursor: pointer;
-    padding: var(--space-2);
     background: none;
     border: none;
+    border-radius: var(--radius-md);
 }
 
 .mobile-menu span {
-    width: 25px;
-    height: 3px;
-    background: var(--dark);
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text);
     border-radius: var(--radius-full);
-    transition: all var(--transition-base);
+    transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
-/* ========================================
-   FOOTER
-   ======================================== */
-
+/* --------------------------------------------------------------------------
+   6. FOOTER
+   -------------------------------------------------------------------------- */
 .footer {
-    background: var(--dark);
-    color: var(--white);
+    position: relative;
+    isolation: isolate;
+    background: var(--color-surface);
+    color: var(--color-text);
     padding: var(--space-20) 0 var(--space-8);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-primary);
+    opacity: var(--zellige-opacity);
+    -webkit-mask: var(--zellige-tile) repeat, linear-gradient(to bottom, #000, transparent 70%);
+    mask: var(--zellige-tile) repeat, linear-gradient(to bottom, #000, transparent 70%);
+    -webkit-mask-size: 80px, 100% 100%;
+    mask-size: 80px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.footer::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translateX(-50%);
+    background: var(--color-accent);
+    -webkit-mask: var(--zellige-star-solid) center / contain no-repeat;
+    mask: var(--zellige-star-solid) center / contain no-repeat;
 }
 
 .footer-content {
@@ -255,24 +686,27 @@ h6 {
     align-items: center;
     gap: var(--space-3);
     margin-bottom: var(--space-4);
-    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
     font-weight: 800;
 }
 
 .footer-section h3 {
-    /* Même hauteur que la ligne du logo pour aligner les titres */
     display: flex;
     align-items: center;
-    min-height: 45px;
-    color: var(--white);
+    min-height: 46px;
     margin-bottom: var(--space-4);
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
 }
 
 .footer-section p {
-    color: var(--gray-400);
+    color: var(--color-muted-ink);
     line-height: 1.7;
     margin-bottom: var(--space-6);
+    max-width: 34ch;
 }
 
 .footer-links {
@@ -283,47 +717,53 @@ h6 {
 }
 
 .footer-links a {
-    color: var(--gray-400);
+    position: relative;
+    color: var(--color-muted-ink);
     text-decoration: none;
-    transition: color var(--transition-base);
+    transition: color var(--transition-base), padding-left var(--transition-base);
 }
 
 .footer-links a:hover {
-    color: var(--white);
+    color: var(--color-primary);
+    padding-left: var(--space-2);
 }
 
 .footer .social-links {
     display: flex;
-    gap: var(--space-4);
+    gap: var(--space-3);
 }
 
 .footer .social-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
-    background: var(--gray-800);
-    border-radius: var(--radius-full);
-    color: var(--white);
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
     text-decoration: none;
-    transition: all var(--transition-base);
+    transition: transform var(--transition-base), background-color var(--transition-base),
+        color var(--transition-base), border-color var(--transition-base);
 }
 
 .footer .social-link:hover {
-    background: var(--primary);
-    transform: translateY(-3px);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+    transform: translateY(-3px) rotate(-6deg);
 }
 
 .footer-bottom {
-    border-top: 1px solid var(--gray-800);
-    padding-top: var(--space-8);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-3);
-    color: var(--gray-500);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted-ink);
     font-size: 0.9rem;
 }
 
@@ -331,70 +771,58 @@ h6 {
     color: inherit;
 }
 
-.footer-links a:focus-visible,
-.footer .social-link:focus-visible,
-.developer-link:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
-    border-radius: var(--radius-sm);
-}
-
-.footer .social-link:focus-visible {
-    border-radius: var(--radius-full);
-}
-
 .developer-link {
-    color: var(--white);
+    color: var(--color-text);
     text-decoration: none;
-    font-family: 'Dancing Script', 'Brush Script MT', cursive;
-    font-size: 1.2em;
-    font-style: italic;
-    padding: 4px 8px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    padding: 2px 8px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
-    transition: all var(--transition-base);
+    transition: color var(--transition-base), border-color var(--transition-base);
 }
 
 .developer-link:hover {
-    color: var(--primary);
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: var(--primary);
-    transform: translateY(-1px) scale(1.05);
-    text-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
-/* ========================================
-   MODALES
-   ======================================== */
-
+/* --------------------------------------------------------------------------
+   7. MODALES
+   -------------------------------------------------------------------------- */
 .modal {
     display: none;
     position: fixed;
     z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
+    inset: 0;
+    background: var(--color-overlay);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
 
 .modal-content {
-    background: var(--white);
-    margin: 5% auto;
+    position: relative;
+    margin: 5vh auto;
+    background: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-2xl);
     overflow: hidden;
     box-shadow: var(--shadow-xl);
-    animation: modalSlideIn 0.3s ease;
-    position: relative;
+    animation: modalSlideIn 0.4s var(--ease-out);
 }
 
 .legal-modal-content {
     max-width: 800px;
-    width: 90%;
-    max-height: 80vh;
+    width: 92%;
+    max-height: 88vh;
     overflow-y: auto;
-    padding: var(--space-8);
+    padding: var(--space-10) var(--space-8) var(--space-8);
+}
+
+.legal-modal-content h2 {
+    font-size: 1.8rem;
+    padding-right: var(--space-12);
 }
 
 .legal-section {
@@ -402,19 +830,23 @@ h6 {
 }
 
 .legal-section h3 {
-    color: var(--primary);
-    margin-bottom: var(--space-3);
-    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin: var(--space-4) 0 var(--space-3);
+    font-size: 1.15rem;
 }
 
 .legal-section p,
 .legal-section ul {
-    color: var(--gray-600);
-    line-height: 1.7;
+    color: var(--color-muted-ink);
+    line-height: 1.75;
+}
+
+.legal-section p+p {
+    margin-top: var(--space-2);
 }
 
 .legal-section ul {
-    margin-left: var(--space-4);
+    margin-left: var(--space-5);
     margin-top: var(--space-2);
 }
 
@@ -422,30 +854,39 @@ h6 {
     margin-bottom: var(--space-1);
 }
 
+.legal-section li::marker {
+    color: var(--color-accent);
+}
+
+.legal-section strong {
+    color: var(--color-text);
+}
+
 .close-btn {
     position: absolute;
     top: var(--space-4);
     right: var(--space-4);
-    background: var(--white);
-    color: var(--dark);
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-base);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
     box-shadow: var(--shadow-md);
+    transition: transform var(--transition-base), background-color var(--transition-base), color var(--transition-base);
 }
 
 .close-btn:hover {
-    background: var(--danger);
-    color: var(--white);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    transform: rotate(90deg);
 }
 
 /* Modale tutoriel vidéo (format vertical 9:16)
@@ -464,6 +905,7 @@ h6 {
     justify-content: center;
     gap: var(--space-3);
     background: transparent;
+    border: none;
     border-radius: 0;
     box-shadow: none;
     overflow: visible;
@@ -493,14 +935,14 @@ h6 {
     gap: var(--space-2);
     min-height: 44px;
     padding: var(--space-2) var(--space-5);
-    background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
-    color: var(--white);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     border: none;
     border-radius: var(--radius-full);
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45);
+    box-shadow: var(--shadow-lg);
     font: inherit;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
@@ -529,13 +971,14 @@ h6 {
 
 /* Masqué sans libérer sa place : la vidéo ne saute pas quand le son est activé */
 .tuto-unmute[hidden] {
-    display: inline-flex;
+    display: inline-flex !important;
     visibility: hidden;
     animation: none;
 }
 
 @keyframes tutoUnmuteBounce {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0);
     }
 
@@ -544,13 +987,7 @@ h6 {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tuto-unmute {
-        animation: none;
-    }
-}
-
-/* Bouton d'ouverture du tutoriel (dégradé rose, distinct du bouton vert « Réserver ») */
+/* Bouton d'ouverture du tutoriel */
 .tuto-btn {
     display: inline-flex;
     align-items: center;
@@ -559,28 +996,19 @@ h6 {
     max-width: 100%;
     margin: var(--space-3) auto 0;
     padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-    background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
-    color: var(--white);
+    background: var(--color-secondary);
+    color: var(--color-on-secondary);
     border: none;
     border-radius: var(--radius-full);
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+    box-shadow: var(--shadow-md);
     font: inherit;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.tuto-btn[hidden] {
-    display: none;
-}
-
-.tuto-btn:focus-visible {
-    outline: 3px solid rgba(236, 72, 153, 0.45);
-    outline-offset: 3px;
 }
 
 .tuto-btn:active {
@@ -600,8 +1028,8 @@ h6 {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--white);
-    color: #ec4899;
+    background: var(--color-on-secondary);
+    color: var(--color-secondary);
     font-size: 0.65rem;
     padding-left: 2px;
 }
@@ -612,7 +1040,7 @@ h6 {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 2px solid var(--white);
+    border: 2px solid var(--color-on-secondary);
     animation: tutoPulse 2s ease-out infinite;
 }
 
@@ -632,7 +1060,7 @@ h6 {
     flex-shrink: 0;
     padding: 2px var(--space-2);
     border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.22);
+    background: color-mix(in srgb, var(--color-on-secondary) 22%, transparent);
     font-size: 0.7rem;
     font-weight: 600;
     white-space: nowrap;
@@ -642,17 +1070,14 @@ h6 {
 .tuto-btn--light {
     display: flex;
     width: 100%;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
-/* Mobile : pleine largeur, aligné sur les boutons « Lire plus » et « Réserver » */
 @media (max-width: 768px) {
     .tuto-btn {
         width: 100%;
     }
 }
 
-/* Petits écrans : on masque la durée pour garder le libellé sur une ligne */
 @media (max-width: 360px) {
     .tuto-btn {
         font-size: 0.8rem;
@@ -664,129 +1089,229 @@ h6 {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tuto-btn-icon::after {
-        animation: none;
-        opacity: 0;
-    }
+/* --------------------------------------------------------------------------
+   8. IMAGES À FOURNIR : cadre avec repli zellige
+   Le cadre affiche un motif tant que l'image n'est pas chargée (ou absente).
+   -------------------------------------------------------------------------- */
+.media-frame {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 55%),
+        radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--color-secondary) 45%, transparent), transparent 60%),
+        var(--color-primary);
 }
 
-/* ========================================
-   SCROLL TO TOP & NOTIFICATIONS
-   ======================================== */
+:root[data-theme="dark"] .media-frame {
+    background:
+        radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--color-accent) 28%, transparent), transparent 55%),
+        radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--color-secondary) 30%, transparent), transparent 60%),
+        color-mix(in srgb, var(--color-primary) 45%, var(--color-surface));
+}
 
+.media-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--color-bg);
+    opacity: 0.22;
+    -webkit-mask: var(--zellige-tile) center / 64px repeat;
+    mask: var(--zellige-tile) center / 64px repeat;
+}
+
+.media-frame>img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Sans JS l'image s'affiche normalement ; avec JS on la révèle une fois chargée */
+.js .media-frame>img {
+    opacity: 0;
+    transition: opacity 600ms ease, transform var(--transition-slow);
+}
+
+.js .media-frame.is-loaded>img {
+    opacity: 1;
+}
+
+.media-frame.is-missing>img {
+    display: none;
+}
+
+/* Libellé discret affiché tant que l'image n'est pas fournie */
+.media-frame[data-label].is-missing::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-4);
+    z-index: 2;
+    transform: translateX(-50%);
+    max-width: 90%;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   9. APPARITION AU DÉFILEMENT (classes posées par common.js)
+   -------------------------------------------------------------------------- */
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 32px;
+    transition: opacity 800ms var(--ease-out) var(--reveal-delay, 0s),
+        translate 800ms var(--ease-out) var(--reveal-delay, 0s);
+}
+
+.js [data-reveal="left"] {
+    translate: -40px 0;
+}
+
+.js [data-reveal="right"] {
+    translate: 40px 0;
+}
+
+.js [data-reveal="zoom"] {
+    translate: none;
+    scale: 0.94;
+    transition: opacity 800ms var(--ease-out) var(--reveal-delay, 0s),
+        scale 800ms var(--ease-out) var(--reveal-delay, 0s);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: none;
+    scale: none;
+}
+
+/* --------------------------------------------------------------------------
+   10. HAUT DE PAGE & NOTIFICATIONS
+   -------------------------------------------------------------------------- */
 .scroll-top {
     position: fixed;
-    bottom: var(--space-8);
-    right: var(--space-8);
-    background: var(--gradient-primary);
-    color: var(--white);
-    border: none;
+    bottom: var(--space-6);
+    right: var(--space-6);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 50px;
     height: 50px;
+    border: none;
     border-radius: 50%;
-    font-size: 1.5rem;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 1.3rem;
     cursor: pointer;
+    box-shadow: var(--shadow-lg);
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition-base);
-    z-index: 1000;
-    box-shadow: var(--shadow-lg);
+    transform: translateY(12px);
+    transition: opacity var(--transition-base), visibility var(--transition-base),
+        transform var(--transition-base), background-color var(--transition-base);
 }
 
 .scroll-top.show {
     opacity: 1;
     visibility: visible;
+    transform: none;
 }
 
 .scroll-top:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-xl);
+    background: var(--color-secondary);
+    color: var(--color-on-secondary);
+    transform: translateY(-4px);
 }
 
 .notification {
     position: fixed;
-    top: 100px;
-    right: 20px;
-    max-width: 300px;
-    padding: var(--space-4) var(--space-8);
+    top: calc(var(--nav-h) + var(--space-4));
+    right: var(--space-5);
+    z-index: 3000;
+    max-width: min(340px, calc(100vw - 2.5rem));
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-left: 5px solid var(--color-primary);
     border-radius: var(--radius-lg);
-    background: var(--primary);
-    color: var(--white);
+    background: var(--color-card);
+    color: var(--color-text);
     font-weight: 600;
     box-shadow: var(--shadow-xl);
-    z-index: 3000;
-    animation: slideInRight 0.3s ease;
+    animation: slideInRight 0.4s var(--ease-out);
 }
 
 .notification-success {
-    background: var(--success);
+    border-left-color: var(--color-secondary);
 }
 
 .notification-error {
-    background: var(--danger);
+    border-left-color: var(--color-accent);
 }
 
 .notification.is-leaving {
     animation: slideOutRight 0.3s ease forwards;
 }
 
-/* ========================================
-   ANIMATIONS
-   ======================================== */
-
-@keyframes pulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-}
-
+/* --------------------------------------------------------------------------
+   11. ANIMATIONS
+   -------------------------------------------------------------------------- */
 @keyframes modalSlideIn {
     from {
         opacity: 0;
-        transform: translateY(-50px) scale(0.9);
+        transform: translateY(30px) scale(0.97);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: none;
     }
 }
 
 @keyframes slideInRight {
     from {
         opacity: 0;
-        transform: translateX(100%);
+        transform: translateX(110%);
     }
 
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: none;
     }
 }
 
 @keyframes slideOutRight {
     from {
         opacity: 1;
-        transform: translateX(0);
+        transform: none;
     }
 
     to {
         opacity: 0;
-        transform: translateX(100%);
+        transform: translateX(110%);
     }
 }
 
-/* ========================================
-   RESPONSIVE
-   ======================================== */
+@keyframes spinSlow {
+    to {
+        transform: rotate(360deg);
+    }
+}
 
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE
+   -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
     .footer-content {
         grid-template-columns: 1fr 1fr;
@@ -795,24 +1320,97 @@ h6 {
 }
 
 @media (max-width: 768px) {
+    :root {
+        --nav-h: 64px;
+    }
+
+    .container {
+        padding: 0 var(--space-4);
+    }
+
+    .section {
+        padding: var(--space-16) 0;
+    }
+
+    .nav-container {
+        gap: var(--space-2);
+        padding: 0 var(--space-4);
+    }
+
+    .logo {
+        gap: var(--space-2);
+        font-size: 1.15rem;
+    }
+
+    .logo-img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .theme-toggle {
+        --toggle-w: 58px;
+        --toggle-h: 32px;
+        --thumb: 26px;
+    }
+
     .nav-links {
         position: fixed;
-        top: 80px;
-        right: -100%;
+        top: var(--nav-h);
+        left: 0;
         width: 100%;
-        height: calc(100vh - 80px);
-        background: var(--white);
+        height: calc(100vh - var(--nav-h));
+        height: calc(100dvh - var(--nav-h));
         flex-direction: column;
-        justify-content: start;
-        align-items: center;
-        padding-top: var(--space-12);
-        transition: right var(--transition-base);
-        box-shadow: var(--shadow-xl);
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: var(--space-2);
+        padding: var(--space-8) var(--space-6);
+        background: var(--color-bg);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
         z-index: 999;
     }
 
+    .nav-links::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--color-primary);
+        opacity: var(--zellige-opacity);
+        -webkit-mask: var(--zellige-tile) repeat;
+        mask: var(--zellige-tile) repeat;
+        pointer-events: none;
+    }
+
     .nav-links.active {
-        right: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-links a {
+        padding: var(--space-4) var(--space-5);
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        border-radius: var(--radius-lg);
+    }
+
+    .nav-links a::after {
+        left: auto;
+        right: var(--space-5);
+        bottom: 50%;
+        width: 12px;
+        height: 12px;
+        transform: translateY(50%) scale(0);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+        transform: translateY(50%) scale(1);
     }
 
     .mobile-menu {
@@ -820,7 +1418,7 @@ h6 {
     }
 
     .mobile-menu.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
+        transform: translateY(7px) rotate(45deg);
     }
 
     .mobile-menu.active span:nth-child(2) {
@@ -828,7 +1426,7 @@ h6 {
     }
 
     .mobile-menu.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -6px);
+        transform: translateY(-7px) rotate(-45deg);
     }
 
     .footer-bottom {
@@ -837,8 +1435,11 @@ h6 {
         gap: var(--space-2);
     }
 
-    .developer-link {
-        font-size: 1.1em;
+    .scroll-top {
+        bottom: var(--space-4);
+        right: var(--space-4);
+        width: 46px;
+        height: 46px;
     }
 }
 
@@ -853,24 +1454,71 @@ h6 {
         justify-content: center;
     }
 
+    .footer-section p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .footer .social-links {
         justify-content: center;
         flex-wrap: wrap;
+    }
+
+    .logo-text {
+        font-size: 1.05rem;
+    }
+}
+
+/* Petits écrans : le nom passe sur deux lignes (« Euromag / Fusion ») pour laisser
+   la place à l'interrupteur de thème et au menu */
+@media (max-width: 420px) {
+    .logo-text {
+        width: min-content;
+        font-size: 0.95rem;
+        line-height: 1.05;
+        white-space: normal;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tuto-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+/* Mouvement réduit : on coupe les animations décoratives, le contenu reste visible */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        scale: none;
+    }
+
+    .tuto-unmute,
+    .tuto-btn-icon::after {
+        animation: none;
     }
 }
 
 @media print {
 
     .navbar,
-    .scroll-top {
+    .scroll-top,
+    .theme-toggle,
+    .modal {
         display: none !important;
-    }
-}
-
-/* Survol uniquement sur les appareils avec pointeur (évite l'état collant au toucher) */
-@media (hover: hover) and (pointer: fine) {
-    .tuto-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(236, 72, 153, 0.55);
     }
 }

@@ -438,12 +438,129 @@ function showNotification(message, type = 'info', duration = 5000) {
     }, duration);
 }
 
+// ==================== THÈME CLAIR / SOMBRE ====================
+// Le thème initial est posé avant l'affichage par le petit script du <head>
+// (préférence enregistrée, sinon préférence système). Ici : bouton + suivi du système.
+const THEME_KEY = 'emf-theme';
+
+function getStoredTheme() {
+    try {
+        return localStorage.getItem(THEME_KEY);
+    } catch {
+        return null;
+    }
+}
+
+function applyTheme(theme, { animate = false } = {}) {
+    const root = document.documentElement;
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('theme-transition');
+        clearTimeout(applyTheme.timer);
+        applyTheme.timer = setTimeout(() => root.classList.remove('theme-transition'), 500);
+    }
+    root.dataset.theme = theme;
+
+    // Interrupteur « Thème sombre » : activé (aria-pressed=true) en mode sombre
+    document.querySelectorAll('.theme-toggle').forEach(button => {
+        const isDark = theme === 'dark';
+        button.setAttribute('aria-pressed', String(isDark));
+        button.title = isDark ? 'Passer au thème clair' : 'Passer au thème sombre';
+    });
+}
+
+function initThemeToggle() {
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    applyTheme(document.documentElement.dataset.theme || (systemDark.matches ? 'dark' : 'light'));
+
+    document.querySelectorAll('.theme-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(next, { animate: true });
+            try {
+                localStorage.setItem(THEME_KEY, next);
+            } catch { /* stockage indisponible (navigation privée) : le choix vaut pour la page */ }
+        });
+    });
+
+    // Tant que l'utilisateur n'a rien choisi, on suit le réglage du système en direct
+    systemDark.addEventListener('change', (e) => {
+        if (!getStoredTheme()) applyTheme(e.matches ? 'dark' : 'light', { animate: true });
+    });
+}
+
+// ==================== APPARITION AU DÉFILEMENT ====================
+function initScrollReveal() {
+    const elements = document.querySelectorAll('[data-reveal]');
+    if (!elements.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('is-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    elements.forEach(el => observer.observe(el));
+}
+
+// ==================== IMAGES À FOURNIR ====================
+// Cadre .media-frame : l'image apparaît en fondu une fois chargée ; si le fichier
+// n'existe pas encore, le motif zellige du cadre reste affiché (pas d'image cassée).
+function initMediaFrames() {
+    document.querySelectorAll('.media-frame > img').forEach(img => {
+        const frame = img.parentElement;
+        const onLoad = () => frame.classList.add('is-loaded');
+        const onError = () => frame.classList.add('is-missing');
+
+        if (img.complete) {
+            if (img.naturalWidth > 0) onLoad();
+            else onError();
+        } else {
+            img.addEventListener('load', onLoad, { once: true });
+            img.addEventListener('error', onError, { once: true });
+        }
+    });
+}
+
+// ==================== LIEN ACTIF DANS LA NAVIGATION ====================
+function initActiveNavLink() {
+    const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const sections = links
+        .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+        .filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+                const isActive = link.getAttribute('href') === `#${entry.target.id}`;
+                link.classList.toggle('is-active', isActive);
+                if (isActive) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+}
+
 // ==================== INITIALISATION ====================
 document.addEventListener('DOMContentLoaded', () => {
     const currentYear = document.getElementById('current-year');
     if (currentYear) currentYear.textContent = new Date().getFullYear();
 
+    initThemeToggle();
     initNavigation();
     initLegalModal();
     initTutoModal();
+    initScrollReveal();
+    initMediaFrames();
+    initActiveNavLink();
 });

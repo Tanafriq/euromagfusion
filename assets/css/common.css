@@ -769,7 +769,7 @@ h6 {
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 2px 4px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     transition: color var(--transition-base), border-color var(--transition-base);

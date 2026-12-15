@@ -543,6 +543,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    flex: 1; /* remplit la carte : aligne origine et filet en bas sur toute la ligne */
     gap: var(--space-2);
     padding: var(--space-5) var(--space-5) var(--space-6);
 }

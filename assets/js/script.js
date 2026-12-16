@@ -88,46 +88,85 @@ function initEventCardsReveal() {
     });
 }
 
-// Concerts passés : une seule ligne qui avance d'une carte toutes les 2,5 s.
-// Elle continue quand la souris est sur la ligne, et n'attend que si elle est sur un lien
-// ou un bouton de carte (pour pouvoir cliquer), au focus clavier, au toucher et hors écran ;
-// le bouton pause l'arrête pour de bon. Mouvement réduit : arrêtée au départ.
+// Concerts passés : une scène. Le concert actif est au centre, le suivant prend sa place
+// toutes les 2,5 s et la boucle est sans fin. Après un choix manuel, on laisse 8 s pour lire.
+// En attente : souris sur un lien ou un bouton de carte, focus clavier, toucher, hors écran.
+// Le bouton pause l'arrête pour de bon. Mouvement réduit : arrêtée au départ.
 function initPastConcerts() {
     const section = document.getElementById('passes');
     const track = document.getElementById('passesTrack');
+    const dates = document.getElementById('passesDates');
     const controls = section?.querySelector('.events-controls');
-    if (!track || !controls) return;
+    const cards = track ? [...track.querySelectorAll('.event-card')] : [];
+    if (!controls || !dates || cards.length < 2) return;
 
     const STEP_DELAY = 2500;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const READ_DELAY = 8000;
+    const SWIPE_MIN = 40;
     const toggle = controls.querySelector('[data-action="toggle"]');
-    let playing = !reducedMotion.matches;
+    let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
     let hovered = false;
+    let touching = false;
     let visible = false;
     let timer = null;
 
-    const isScrollable = () => track.scrollWidth - track.clientWidth > 4;
+    const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const buttons = cards.map((card, index) => {
+        const date = dateFormat.format(new Date(card.querySelector('.event-date').getAttribute('content')));
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'events-date-btn';
+        button.setAttribute('aria-label', `${date}, ${card.querySelector('.event-title').textContent.trim()}`);
+        const label = document.createElement('span');
+        label.textContent = date;
+        button.append(label);
+        button.addEventListener('click', () => choose(index));
+        dates.append(button);
+        return button;
+    });
 
-    const move = (direction) => {
-        const cards = track.querySelectorAll('.event-card');
-        const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
-        const max = track.scrollWidth - track.clientWidth;
-        let left = track.scrollLeft + direction * step;
-        // Aux extrémités, on repart de l'autre bout de la ligne
-        if (direction > 0 && track.scrollLeft >= max - 4) left = 0;
-        if (direction < 0 && track.scrollLeft <= 4) left = max;
-        track.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    const render = () => {
+        const count = cards.length;
+        cards.forEach((card, index) => {
+            // Chemin le plus court autour de la boucle : il y a toujours des affiches des deux côtés
+            let offset = (index - active + count) % count;
+            if (offset > count / 2) offset -= count;
+            const distance = Math.abs(offset);
+            card.style.setProperty('--o', offset);
+            card.style.setProperty('--d', Math.min(distance, 3));
+            card.classList.toggle('is-active', offset === 0);
+            card.classList.toggle('is-far', distance > 2);
+            if (offset === 0) card.removeAttribute('aria-hidden');
+            else card.setAttribute('aria-hidden', 'true');
+            if (offset === 0) buttons[index].setAttribute('aria-current', 'true');
+            else buttons[index].removeAttribute('aria-current');
+        });
     };
 
-    // Relance le compte à rebours à chaque changement d'état ou action manuelle
-    const schedule = () => {
-        clearInterval(timer);
-        const focused = section.querySelector(':focus-visible');
-        if (playing && visible && !hovered && !focused && isScrollable()) {
-            timer = setInterval(() => {
-                if (!document.hidden && !document.querySelector('#videoModal[style*="block"]')) move(1);
-            }, STEP_DELAY);
-        }
+    // Relance le compte à rebours, visible sur la frise
+    const schedule = (delay = STEP_DELAY) => {
+        clearTimeout(timer);
+        buttons.forEach(button => button.classList.remove('is-filling'));
+        if (!playing || !visible || hovered || touching || section.querySelector(':focus-visible')) return;
+
+        const button = buttons[active];
+        button.style.setProperty('--fill', `${delay}ms`);
+        void button.offsetWidth; // redémarre l'animation
+        button.classList.add('is-filling');
+        timer = setTimeout(() => {
+            if (!document.hidden && !document.querySelector('#videoModal[style*="block"]')) {
+                active = (active + 1) % cards.length;
+                render();
+            }
+            schedule();
+        }, delay);
+    };
+
+    const choose = (index) => {
+        active = (index + cards.length) % cards.length;
+        render();
+        schedule(READ_DELAY);
     };
 
     const renderToggle = () => {
@@ -137,22 +176,63 @@ function initPastConcerts() {
 
     controls.addEventListener('click', (e) => {
         const action = e.target.closest('[data-action]')?.dataset.action;
-        if (!action) return;
+        if (action === 'prev') choose(active - 1);
+        if (action === 'next') choose(active + 1);
         if (action === 'toggle') {
             playing = !playing;
             renderToggle();
-        } else {
-            move(action === 'next' ? 1 : -1);
+            schedule();
         }
-        schedule();
     });
 
+    track.addEventListener('keydown', (e) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        track.focus(); // le lien qui avait le focus va être masqué
+        choose(active + step);
+    });
+
+    // Balayage au doigt, ou clic sur une affiche voisine
+    let startX = null;
+    let swiped = false;
+    track.addEventListener('pointerdown', (e) => {
+        swiped = false;
+        startX = e.clientX;
+        if (e.pointerType !== 'mouse') {
+            touching = true;
+            schedule();
+        }
+    });
+    const release = (e) => {
+        if (startX === null) return;
+        const distance = e.type === 'pointerup' ? e.clientX - startX : 0;
+        startX = null;
+        touching = false;
+        swiped = Math.abs(distance) >= SWIPE_MIN;
+        if (swiped) choose(active + (distance < 0 ? 1 : -1));
+        else schedule();
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('click', (e) => {
+        if (swiped) {
+            e.preventDefault();
+            e.stopPropagation();
+            swiped = false;
+            return;
+        }
+        const index = cards.indexOf(e.target.closest('.event-card'));
+        if (index >= 0 && index !== active) choose(index);
+    }, true);
+
+    // Seul un vrai mouvement compte : une carte qui glisse sous une souris immobile n'arrête rien
     const setHovered = (value) => {
         if (hovered === value) return;
         hovered = value;
         schedule();
     };
-    // Seul un vrai mouvement compte : une carte qui glisse sous une souris immobile n'arrête rien
     let lastPointer = '';
     track.addEventListener('pointermove', (e) => {
         const position = `${e.clientX},${e.clientY}`;
@@ -161,23 +241,18 @@ function initPastConcerts() {
         setHovered(e.pointerType === 'mouse' && Boolean(e.target.closest('a, button')));
     });
     track.addEventListener('pointerleave', () => setHovered(false));
-    section.addEventListener('focusin', schedule);
+    section.addEventListener('focusin', () => schedule());
     section.addEventListener('focusout', () => setTimeout(schedule));
-    track.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
-    track.addEventListener('touchend', schedule, { passive: true });
-    track.addEventListener('touchcancel', schedule, { passive: true });
 
     new IntersectionObserver((entries) => {
         visible = entries[entries.length - 1].isIntersecting;
         schedule();
     }, { threshold: 0.3 }).observe(track);
 
-    // Flèches et pause inutiles si toutes les cartes tiennent à l'écran
-    new ResizeObserver(() => {
-        controls.hidden = !isScrollable();
-        schedule();
-    }).observe(track);
-
+    track.classList.add('is-stage');
+    controls.hidden = false;
+    dates.hidden = false;
+    render();
     renderToggle();
 }
 

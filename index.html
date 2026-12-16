@@ -392,17 +392,17 @@
                 </div>
             </div>
 
-            <!-- Concerts passés : une seule ligne défilante (voir initPastConcerts dans script.js) -->
-            <div class="events-past" id="passes" role="region" aria-labelledby="passesTitle">
+            <!-- Concerts passés : une scène, le concert actif au centre (voir initPastConcerts dans script.js) -->
+            <div class="events-past on-night" id="passes" role="region" aria-labelledby="passesTitle">
                 <div class="container events-past-header">
                     <h3 class="events-subtitle" id="passesTitle">Concerts passés</h3>
                     <div class="events-controls" hidden>
                         <button type="button" class="events-control" data-action="prev" aria-controls="passesTrack"
-                            aria-label="Concerts précédents"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                            aria-label="Concert précédent"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                         <button type="button" class="events-control" data-action="toggle"
                             aria-label="Arrêter le défilement"><i class="fas fa-pause" aria-hidden="true"></i></button>
                         <button type="button" class="events-control" data-action="next" aria-controls="passesTrack"
-                            aria-label="Concerts suivants"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                            aria-label="Concert suivant"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                     </div>
                 </div>
                 <div class="events-track" id="passesTrack" tabindex="0" role="group"
@@ -688,6 +688,8 @@
                         </div>
                     </article>
                 </div>
+                <!-- Frise des dates, remplie par script.js -->
+                <div class="container events-dates" id="passesDates" role="group" aria-label="Choisir un concert passé" hidden></div>
             </div>
         </section>
 

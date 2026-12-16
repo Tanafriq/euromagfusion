@@ -170,7 +170,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 ### Modification du design
 - Charte dans `common.css` : `--brand-yellow` #F4CF46, `--brand-night` #15025D, `--brand-black` #000000. Les variables `--color-*` (`:root` pour le mode clair, `:root[data-theme="dark"]` pour le mode sombre) en découlent. La classe `.on-night` garde une zone sombre dans les deux thèmes.
 - Thème clair / sombre : préférence système au premier chargement, puis choix enregistré dans `localStorage` (clé `emf-theme`). Le petit script du `<head>` de chaque page applique le thème avant l'affichage.
-- Motifs zellige : SVG intégrés en masque CSS (`--zellige-tile`, `--zellige-star`, `--zellige-frieze`), ils prennent la couleur du thème. Classes utiles : `.zellige-watermark`, `.zellige-divider`, `.zellige-star`.
+- Motifs zellige : SVG intégrés en masque CSS (`--zellige-tile`, `--zellige-star`, `--zellige-frieze`), ils prennent la couleur du thème. Classes utiles : `.zellige-watermark`, `.zellige-divider`.
 - Apparition au défilement : ajouter l'attribut `data-reveal` (valeurs possibles : `left`, `right`, `zoom`).
 - Images d'ambiance : placer l'image dans un cadre `.media-frame` ; tant que le fichier n'existe pas, un motif zellige s'affiche à la place.
 - Le bloc « Prochain concert » du hero et les dates du bandeau défilant sont lus automatiquement dans « Prochainement » (`#avenir`).

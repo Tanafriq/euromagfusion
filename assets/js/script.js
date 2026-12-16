@@ -8,7 +8,8 @@ const BUTTON_RESET_DELAY = 3000;
 // ==================== DOM CONTENT LOADED ====================
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTitle();
-    initEventTabs(initEventCardsReveal());
+    initEventCardsReveal();
+    initPastConcerts();
     initContactForm();
     initNewsletterForm();
     initYassirNotes();
@@ -29,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #51358A; font-size: 24px; font-weight: bold;');
-    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #087F95; font-size: 14px;');
+    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #15025D; font-size: 24px; font-weight: bold;');
+    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #15025D; font-size: 14px;');
 });
 
 function getYouTubeId(url) {
@@ -80,39 +81,104 @@ function initEventCardsReveal() {
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.events-grid').forEach(grid => {
-        grid.querySelectorAll('.event-card').forEach((card, index) => {
-            card.style.setProperty('--reveal-delay', `${(index % 3) * 0.1}s`);
-            card.classList.add('reveal');
-            observer.observe(card);
-        });
+    document.querySelectorAll('.events-grid .event-card').forEach((card, index) => {
+        card.style.setProperty('--reveal-delay', `${(index % 3) * 0.1}s`);
+        card.classList.add('reveal');
+        observer.observe(card);
     });
-
-    return observer;
 }
 
-function initEventTabs(revealObserver) {
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
+// Concerts passés : une seule ligne qui avance d'une carte toutes les 2,5 s.
+// Elle continue quand la souris est sur la ligne, et n'attend que si elle est sur un lien
+// ou un bouton de carte (pour pouvoir cliquer), au focus clavier, au toucher et hors écran ;
+// le bouton pause l'arrête pour de bon. Mouvement réduit : arrêtée au départ.
+function initPastConcerts() {
+    const section = document.getElementById('passes');
+    const track = document.getElementById('passesTrack');
+    const controls = section?.querySelector('.events-controls');
+    if (!track || !controls) return;
 
-    tabButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            if (button.classList.contains('active')) return;
+    const STEP_DELAY = 2500;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const toggle = controls.querySelector('[data-action="toggle"]');
+    let playing = !reducedMotion.matches;
+    let hovered = false;
+    let visible = false;
+    let timer = null;
 
-            const targetContent = document.getElementById(button.dataset.tab);
-            if (!targetContent) return;
+    const isScrollable = () => track.scrollWidth - track.clientWidth > 4;
 
-            tabButtons.forEach(btn => btn.classList.toggle('active', btn === button));
+    const move = (direction) => {
+        const cards = track.querySelectorAll('.event-card');
+        const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+        const max = track.scrollWidth - track.clientWidth;
+        let left = track.scrollLeft + direction * step;
+        // Aux extrémités, on repart de l'autre bout de la ligne
+        if (direction > 0 && track.scrollLeft >= max - 4) left = 0;
+        if (direction < 0 && track.scrollLeft <= 4) left = max;
+        track.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
 
-            // Les cartes sont encore masquées : on réinitialise leur apparition avant d'afficher l'onglet.
-            targetContent.querySelectorAll('.event-card').forEach(card => {
-                card.classList.remove('visible');
-                revealObserver.observe(card);
-            });
+    // Relance le compte à rebours à chaque changement d'état ou action manuelle
+    const schedule = () => {
+        clearInterval(timer);
+        const focused = section.querySelector(':focus-visible');
+        if (playing && visible && !hovered && !focused && isScrollable()) {
+            timer = setInterval(() => {
+                if (!document.hidden && !document.querySelector('#videoModal[style*="block"]')) move(1);
+            }, STEP_DELAY);
+        }
+    };
 
-            tabContents.forEach(content => content.classList.toggle('active', content === targetContent));
-        });
+    const renderToggle = () => {
+        toggle.setAttribute('aria-label', playing ? 'Arrêter le défilement' : 'Lancer le défilement');
+        toggle.querySelector('i').className = playing ? 'fas fa-pause' : 'fas fa-play';
+    };
+
+    controls.addEventListener('click', (e) => {
+        const action = e.target.closest('[data-action]')?.dataset.action;
+        if (!action) return;
+        if (action === 'toggle') {
+            playing = !playing;
+            renderToggle();
+        } else {
+            move(action === 'next' ? 1 : -1);
+        }
+        schedule();
     });
+
+    const setHovered = (value) => {
+        if (hovered === value) return;
+        hovered = value;
+        schedule();
+    };
+    // Seul un vrai mouvement compte : une carte qui glisse sous une souris immobile n'arrête rien
+    let lastPointer = '';
+    track.addEventListener('pointermove', (e) => {
+        const position = `${e.clientX},${e.clientY}`;
+        if (position === lastPointer) return;
+        lastPointer = position;
+        setHovered(e.pointerType === 'mouse' && Boolean(e.target.closest('a, button')));
+    });
+    track.addEventListener('pointerleave', () => setHovered(false));
+    section.addEventListener('focusin', schedule);
+    section.addEventListener('focusout', () => setTimeout(schedule));
+    track.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+    track.addEventListener('touchend', schedule, { passive: true });
+    track.addEventListener('touchcancel', schedule, { passive: true });
+
+    new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        schedule();
+    }, { threshold: 0.3 }).observe(track);
+
+    // Flèches et pause inutiles si toutes les cartes tiennent à l'écran
+    new ResizeObserver(() => {
+        controls.hidden = !isScrollable();
+        schedule();
+    }).observe(track);
+
+    renderToggle();
 }
 
 // Affiche une mention sous les cartes dont la billetterie passe par Yassir
@@ -128,7 +194,7 @@ function initYassirNotes() {
 }
 
 // ==================== PROCHAIN CONCERT, STATISTIQUES, BANDEAU ====================
-// Données lues dans les cartes de l'onglet « Prochainement » : rien à mettre à jour
+// Données lues dans les cartes de « Prochainement » : rien à mettre à jour
 // à la main quand un concert est ajouté ou passe dans les concerts passés.
 function getUpcomingConcerts() {
     return [...document.querySelectorAll('#avenir .event-card')].map(card => ({
@@ -272,7 +338,7 @@ function bindFormSubmission(form, { validate, getFields, messages }) {
             form.reset();
         } catch (err) {
             console.error('Erreur formulaire :', err);
-            setButton('Erreur', 'fas fa-exclamation-triangle', 'var(--color-accent)');
+            setButton('Erreur', 'fas fa-exclamation-triangle', 'var(--color-danger)');
             showNotification(getNetworkErrorMessage(err, messages.error), 'error');
         } finally {
             button.style.opacity = '';

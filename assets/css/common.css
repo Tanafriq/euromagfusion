@@ -1,8 +1,25 @@
 /* ==========================================================================
    EUROMAG FUSION · SOCLE COMMUN
    Thème clair / sombre, motifs zellige, navigation, footer, modales.
-   Toutes les couleurs viennent des 7 variables --color-* ci-dessous.
+   Toutes les couleurs viennent des variables --brand-* et --color-* ci-dessous.
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. POLICE
+   Outfit, libre et gratuite, y compris pour un usage commercial (licence OFL, voir
+   assets/fonts/OFL.txt). Un seul fichier variable pour toutes les graisses.
+   size-adjust l'agrandit un peu ; ascent/descent centrent le texte dans les boutons.
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+    size-adjust: 107%;
+    ascent-override: 84%;
+    descent-override: 14%;
+    line-gap-override: 0%;
+}
 
 *,
 *::before,
@@ -18,22 +35,27 @@
 :root {
     color-scheme: light;
 
-    /* Palette imposée : mode clair */
-    --color-primary: #51358A;
-    --color-secondary: #087F95;
-    --color-accent: #D78B36;
-    --color-bg: #F7F6FB;
-    --color-surface: #ECEAF5;
-    --color-text: #211B32;
-    --color-muted: #777187;
+    /* Charte : jaune, bleu nuit, noir (identiques dans les deux thèmes) */
+    --brand-yellow: #F4CF46;
+    --brand-night: #15025D;
+    --brand-black: #000000;
+
+    /* Mode clair */
+    --color-primary: var(--brand-night);
+    --color-secondary: #4330A0;
+    --color-accent: var(--brand-yellow);
+    --color-bg: #FFFFFF;
+    --color-surface: #F3F1FA;
+    --color-text: var(--brand-black);
+    --color-muted: #6B6685;
+    --color-danger: #C22F2F;
 
     /* Texte posé sur un aplat de couleur (contraste ≥ 4,5:1 vérifié) */
     --color-on-primary: #FFFFFF;
     --color-on-secondary: #FFFFFF;
-    --color-on-accent: #211B32;
+    --color-on-accent: var(--brand-black);
 
-    /* Variantes « encre » pour le petit texte : le muted et le secondary bruts
-       sont à 4,3:1 sur le fond clair, on les fonce légèrement avec le texte. */
+    /* Variantes « encre » pour le petit texte : légèrement foncées avec le texte */
     --color-muted-ink: color-mix(in srgb, var(--color-muted) 80%, var(--color-text));
     --color-secondary-ink: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
 
@@ -42,7 +64,7 @@
     --color-border: color-mix(in srgb, var(--color-muted) 28%, transparent);
     --color-border-strong: color-mix(in srgb, var(--color-muted) 50%, transparent);
     --color-overlay: color-mix(in srgb, var(--color-text) 78%, transparent);
-    --color-nav: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    --color-nav: color-mix(in srgb, var(--color-bg) 95%, transparent);
     --color-focus: var(--color-secondary);
 
     --zellige-opacity: 0.05;
@@ -74,8 +96,8 @@
     --space-24: 6rem;
 
     /* Typographie */
-    --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
-    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
     /* Mouvement */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,21 +118,22 @@
     --nav-h: 72px;
 }
 
-/* Palette imposée : mode sombre */
+/* Mode sombre : fond noir, le jaune devient la couleur principale */
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --color-bg: #15111F;
-    --color-surface: #211A30;
-    --color-primary: #A78BFA;
-    --color-secondary: #43C5D5;
-    --color-accent: #F0B45A;
-    --color-text: #F7F3FF;
-    --color-muted: #B5ADC7;
+    --color-bg: var(--brand-black);
+    --color-surface: #0D0430;
+    --color-primary: var(--brand-yellow);
+    --color-secondary: #B3A8F2;
+    --color-accent: var(--brand-yellow);
+    --color-text: #FFFFFF;
+    --color-muted: #BDB7D6;
+    --color-danger: #FF8A80;
 
-    --color-on-primary: #15111F;
-    --color-on-secondary: #15111F;
-    --color-on-accent: #15111F;
+    --color-on-primary: var(--brand-black);
+    --color-on-secondary: var(--brand-black);
+    --color-on-accent: var(--brand-black);
 
     --color-muted-ink: var(--color-muted);
     --color-secondary-ink: var(--color-secondary);
@@ -119,7 +142,7 @@
     --color-border: color-mix(in srgb, var(--color-muted) 18%, transparent);
     --color-border-strong: color-mix(in srgb, var(--color-muted) 36%, transparent);
     --color-overlay: color-mix(in srgb, var(--color-bg) 85%, transparent);
-    --color-nav: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    --color-nav: color-mix(in srgb, var(--color-bg) 88%, transparent);
 
     --zellige-opacity: 0.06;
 
@@ -127,6 +150,21 @@
     --shadow-md: 0 6px 18px -6px rgb(0 0 0 / 0.55);
     --shadow-lg: 0 18px 40px -16px rgb(0 0 0 / 0.7);
     --shadow-xl: 0 30px 60px -24px rgb(0 0 0 / 0.8);
+}
+
+/* Zone « nuit » : toujours sombre, quel que soit le thème (hero, Nuits de la Casbah) */
+.on-night {
+    --color-primary: var(--brand-yellow);
+    --color-on-primary: var(--brand-black);
+    --color-secondary: var(--brand-yellow);
+    --color-secondary-ink: var(--brand-yellow);
+    --color-text: #FFFFFF;
+    --color-muted-ink: #D6D1EA;
+    --color-card: #0D0240;
+    --color-border: rgb(255 255 255 / 0.18);
+    --color-border-strong: rgb(255 255 255 / 0.45);
+    --color-focus: var(--brand-yellow);
+    color: var(--color-text);
 }
 
 /* Transition douce des couleurs, active uniquement pendant un changement de thème
@@ -152,7 +190,7 @@ html {
 body {
     font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--color-text);
     background: var(--color-bg);
     overflow-x: hidden;
@@ -190,6 +228,7 @@ h6 {
     font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.15;
+    word-spacing: 0.08em;
     letter-spacing: -0.01em;
     color: var(--color-text);
 }
@@ -458,7 +497,7 @@ h6 {
     margin-right: auto;
     text-decoration: none;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 900;
     font-size: 1.3rem;
     letter-spacing: -0.02em;
     color: var(--color-text);
@@ -493,6 +532,7 @@ h6 {
     color: var(--color-text);
     font-weight: 500;
     font-size: 0.98rem;
+    white-space: nowrap;
     text-decoration: none;
     transition: color var(--transition-base), background-color var(--transition-base);
 }
@@ -681,7 +721,7 @@ h6 {
     margin-bottom: var(--space-4);
     font-family: var(--font-display);
     font-size: 1.4rem;
-    font-weight: 800;
+    font-weight: 900;
 }
 
 .footer-section h3 {
@@ -768,7 +808,7 @@ h6 {
     color: var(--color-text);
     text-decoration: none;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 900;
     padding: 2px 4px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
@@ -1250,7 +1290,7 @@ h6 {
 }
 
 .notification-error {
-    border-left-color: var(--color-accent);
+    border-left-color: var(--color-danger);
 }
 
 .notification.is-leaving {
@@ -1312,40 +1352,8 @@ h6 {
     }
 }
 
-@media (max-width: 768px) {
-    :root {
-        --nav-h: 64px;
-    }
-
-    .container {
-        padding: 0 var(--space-4);
-    }
-
-    .section {
-        padding: var(--space-16) 0;
-    }
-
-    .nav-container {
-        gap: var(--space-2);
-        padding: 0 var(--space-4);
-    }
-
-    .logo {
-        gap: var(--space-2);
-        font-size: 1.15rem;
-    }
-
-    .logo-img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .theme-toggle {
-        --toggle-w: 58px;
-        --toggle-h: 32px;
-        --thumb: 26px;
-    }
-
+/* Menu burger : seuil repris dans initNavigation (common.js) */
+@media (max-width: 1080px) {
     .nav-links {
         position: fixed;
         top: var(--nav-h);
@@ -1406,6 +1414,41 @@ h6 {
 
     .mobile-menu.active span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --nav-h: 64px;
+    }
+
+    .container {
+        padding: 0 var(--space-4);
+    }
+
+    .section {
+        padding: var(--space-16) 0;
+    }
+
+    .nav-container {
+        gap: var(--space-2);
+        padding: 0 var(--space-4);
+    }
+
+    .logo {
+        gap: var(--space-2);
+        font-size: 1.15rem;
+    }
+
+    .logo-img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .theme-toggle {
+        --toggle-w: 58px;
+        --toggle-h: 32px;
+        --thumb: 26px;
     }
 
     .footer-bottom {

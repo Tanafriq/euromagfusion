@@ -15,40 +15,15 @@
     text-align: center;
 }
 
-.section-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-4);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-full);
-    background: var(--color-card);
-    color: var(--color-secondary-ink);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
+/* Capitales serrées, comme sur le logo des Nuits de la Casbah */
 .section-title {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-}
-
-.title-accent {
     color: var(--color-primary);
-}
-
-.title-main {
-    color: var(--color-text);
-}
-
-.section-intro {
-    max-width: 56ch;
-    color: var(--color-muted-ink);
-    font-size: 1.1rem;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
 }
 
 /* --------------------------------------------------------------------------
@@ -61,20 +36,9 @@
     align-items: center;
     min-height: 100vh;
     min-height: 100svh;
-    padding: calc(var(--nav-h) + var(--space-12)) 0 var(--space-16);
+    padding: calc(var(--nav-h) + var(--space-12)) 0 var(--space-20);
+    background: var(--brand-night);
     overflow: hidden;
-}
-
-/* Halos colorés en arrière-plan (lumières de scène) */
-.hero-glow {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background:
-        radial-gradient(40rem 30rem at 85% 30%, color-mix(in srgb, var(--color-primary) 26%, transparent), transparent 70%),
-        radial-gradient(30rem 24rem at 10% 85%, color-mix(in srgb, var(--color-secondary) 20%, transparent), transparent 70%),
-        radial-gradient(22rem 18rem at 55% 10%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 70%);
 }
 
 .hero-inner {
@@ -90,25 +54,19 @@
 }
 
 .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-6);
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-full);
-    background: var(--color-card);
+    margin-bottom: var(--space-4);
     color: var(--color-text);
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     font-weight: 600;
     animation: fadeInUp 0.9s var(--ease-out) 0.1s backwards;
 }
 
 .hero-title {
     margin-bottom: var(--space-6);
-    font-size: clamp(2.6rem, 6.6vw, 5.4rem);
-    font-weight: 800;
-    line-height: 1;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
     letter-spacing: -0.04em;
     color: var(--color-text);
     perspective: 1000px;
@@ -250,7 +208,7 @@
 .hero-next-title {
     font-family: var(--font-display);
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 900;
     line-height: 1.2;
 }
 
@@ -267,8 +225,8 @@
     z-index: 2;
     overflow: hidden;
     padding: var(--space-4) 0;
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--brand-yellow);
+    color: var(--brand-black);
     transform: rotate(-1.2deg);
     margin: calc(var(--space-6) * -1) -2% 0;
     box-shadow: var(--shadow-lg);
@@ -282,7 +240,7 @@
     left: 0;
     right: 0;
     height: 6px;
-    background: var(--color-accent);
+    background: var(--brand-night);
     -webkit-mask: var(--zellige-frieze) left center / 60px 12px repeat-x;
     mask: var(--zellige-frieze) left center / 60px 12px repeat-x;
 }
@@ -333,7 +291,7 @@
     width: 0.9em;
     height: 0.9em;
     margin-left: var(--space-6);
-    background: var(--color-accent);
+    background: var(--brand-night);
     -webkit-mask: var(--zellige-star-solid) center / contain no-repeat;
     mask: var(--zellige-star-solid) center / contain no-repeat;
 }
@@ -341,8 +299,8 @@
 .marquee-list li.is-date strong {
     padding: 2px var(--space-3);
     border-radius: var(--radius-full);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
+    background: var(--brand-night);
+    color: #FFFFFF;
     font-size: 0.8em;
 }
 
@@ -384,7 +342,7 @@
     left: -1px;
     width: 3px;
     border-radius: var(--radius-full);
-    background: linear-gradient(var(--color-primary), var(--color-secondary));
+    background: var(--color-accent);
 }
 
 .text-block:hover {
@@ -465,34 +423,23 @@
     margin-top: var(--space-6);
 }
 
-/* Couleurs propres aux valeurs (rouge, violet, turquoise, orange), en dégradé,
-   texte blanc ; identiques en thème clair et sombre */
+/* Valeurs : alternance jaune / bleu nuit, identique dans les deux thèmes */
 .genre-tag {
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-full);
-    color: #FFFFFF;
+    border: 1px solid var(--brand-yellow);
+    background: var(--brand-yellow);
+    color: var(--brand-black);
     font-size: 0.9rem;
     font-weight: 700;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     cursor: default;
     transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.genre-tag:nth-child(1) {
-    background: linear-gradient(135deg, #E74C3C, #C0392B);
-}
-
-.genre-tag:nth-child(2) {
-    background: linear-gradient(135deg, #9B59B6, #8E44AD);
-}
-
-.genre-tag:nth-child(3) {
-    background: linear-gradient(135deg, #1ABC9C, #16A085);
-}
-
-.genre-tag:nth-child(4) {
-    background: linear-gradient(135deg, #F39C12, #E67E22);
+.genre-tag:nth-child(even) {
+    border-color: color-mix(in srgb, var(--brand-night) 70%, #FFFFFF);
+    background: var(--brand-night);
+    color: #FFFFFF;
 }
 
 .genre-tag:hover {
@@ -501,85 +448,175 @@
 }
 
 /* --------------------------------------------------------------------------
-   UNIVERS MUSICAUX
+   LES NUITS DE LA CASBAH
+   Section toujours sombre : la photo, prise sur fond noir, se fond dans la page.
+   En bas, le dégradé de la charte mène aux soirées : noir, bleu nuit, puis jaune.
+   Il passe par des tons ambrés, car le mélange direct bleu / jaune vire au gris.
    -------------------------------------------------------------------------- */
-.univers {
-    background: var(--color-surface);
-}
-
-/* 5 cartes : 3 en haut, 2 centrées en dessous (grille de 6 colonnes, 2 par carte) */
-.univers-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-6);
-}
-
-.univers-grid > .univers-card {
-    grid-column: span 2;
-}
-
-.univers-grid > .univers-card:nth-child(4) {
-    grid-column: 2 / span 2;
-}
-
-.univers-card {
+.casbah {
+    --dusk: 22rem; /* hauteur du passage bleu nuit vers jaune */
     position: relative;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-2xl);
-    background: var(--color-card);
+    isolation: isolate;
+    background: var(--brand-black);
     overflow: hidden;
-    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
-.univers-media {
-    aspect-ratio: 4 / 5;
-    border-radius: 999px 999px 0 0;
-    margin: var(--space-3) var(--space-3) 0;
+.casbah-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--space-12);
+    padding-top: var(--space-24);
 }
 
-.univers-body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    flex: 1; /* remplit la carte : aligne origine et filet en bas sur toute la ligne */
-    gap: var(--space-2);
-    padding: var(--space-5) var(--space-5) var(--space-6);
+.casbah-title img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-.univers-body h3 {
-    font-size: 1.3rem;
-}
-
-.univers-body p {
+.casbah-text p {
+    max-width: 48ch;
     color: var(--color-muted-ink);
-    font-size: 0.96rem;
-    line-height: 1.65;
+    font-size: 1.08rem;
 }
 
-.univers-body .univers-origin {
+.casbah-text .casbah-lead {
+    max-width: 26ch;
+    margin: var(--space-10) 0 var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.casbah-host {
+    margin-top: var(--space-8);
+}
+
+.casbah-host h3 {
+    margin-bottom: var(--space-2);
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.casbah-next {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    margin-top: auto;
-    padding-top: var(--space-3);
-    border-top: 1px dashed var(--color-border-strong);
-    color: var(--color-secondary-ink);
-    font-size: 0.85rem;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+.casbah-next p {
+    color: var(--color-text);
+}
+
+.casbah-next p a {
     font-weight: 700;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .univers-card:hover {
-        transform: translateY(-8px);
-        border-color: color-mix(in srgb, var(--color-secondary) 50%, transparent);
-        box-shadow: var(--shadow-lg);
-    }
+.casbah-next .btn {
+    flex-shrink: 0;
+}
 
-    .univers-card:hover .media-frame>img {
-        transform: scale(1.06);
-    }
+/* Les bords de la photo s'effacent dans le noir */
+.casbah-portrait img {
+    display: block;
+    mix-blend-mode: lighten;
+    width: 100%;
+    height: auto;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(#000 78%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(#000 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.casbah-nights {
+    position: relative;
+    background:
+        linear-gradient(var(--brand-night), #2E0F63 18%, #5C2A5E 35%, #97563F 51%, #CF9235 67%, #EDBF40 83%, var(--brand-yellow)) top / 100% var(--dusk) no-repeat,
+        var(--brand-yellow);
+    color: var(--brand-black);
+}
+
+/* Le bleu nuit monte du bas de la présentation, derrière le texte et la photo */
+.casbah-nights::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    z-index: -1;
+    height: 20rem;
+    background: linear-gradient(var(--brand-black), #070020 45%, var(--brand-night));
+}
+
+.casbah-nights-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: var(--space-12);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-20);
+}
+
+.casbah-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+}
+
+/* La marge garde la liste sous le dégradé, sur le jaune plein */
+.casbah-editions {
+    --color-focus: var(--brand-night);
+    margin-top: calc(var(--dusk) - var(--space-12));
+}
+
+.casbah-editions h3 {
+    margin-bottom: var(--space-3);
+    color: var(--brand-black);
+    font-size: 1.2rem;
+}
+
+.casbah-editions ul {
+    list-style: none;
+}
+
+.casbah-editions li {
+    border-top: 2px solid var(--brand-black);
+}
+
+.casbah-editions a {
+    display: block;
+    padding: var(--space-3) 0;
+    color: var(--brand-night);
+    text-decoration: none;
+}
+
+.casbah-editions li:last-child a {
+    padding-bottom: 0;
+}
+
+.casbah-edition-name {
+    display: block;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.casbah-edition-meta {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--brand-black);
+    font-weight: 500;
+}
+
+.casbah-editions a:hover .casbah-edition-name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
 }
 
 /* --------------------------------------------------------------------------
@@ -589,56 +626,21 @@
     --zellige-color: var(--color-primary);
 }
 
-/* Onglets façon contrôle segmenté */
-.events-tabs {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-1);
-    width: fit-content;
-    margin: 0 auto var(--space-12);
-    padding: var(--space-1);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
+.events-subtitle {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
 }
 
-.tab-btn {
-    min-height: 44px;
-    padding: var(--space-2) var(--space-6);
-    border: none;
-    border-radius: var(--radius-full);
-    background: transparent;
-    color: var(--color-muted-ink);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+.events-upcoming .events-subtitle {
+    margin-bottom: var(--space-6);
 }
 
-.tab-btn:hover {
-    color: var(--color-text);
-}
-
-.tab-btn.active {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    box-shadow: var(--shadow-md);
-}
-
-.tab-content {
-    display: none;
-}
-
-.tab-content.active {
-    display: block;
-    animation: fadeIn 0.5s ease;
-}
-
+/* Prochainement : les concerts à venir, puis l'annonce des prochains */
 .events-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     gap: var(--space-8);
-    justify-content: center;
     align-items: stretch;
 }
 
@@ -646,8 +648,6 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 380px;
-    flex-shrink: 0;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-2xl);
     background: var(--color-card);
@@ -845,7 +845,7 @@
 .event-title {
     margin-bottom: var(--space-3);
     font-size: 1.35rem;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: -0.01em;
     color: var(--color-text);
     transition: color var(--transition-base);
@@ -936,7 +936,7 @@
     border-radius: var(--radius-full);
     background: var(--color-accent);
     color: var(--color-on-accent);
-    font-weight: 800;
+    font-weight: 900;
     font-size: 0.95rem;
     text-decoration: none;
     cursor: pointer;
@@ -962,7 +962,7 @@
 .reserve-btn .arrow-icon {
     font-size: 1rem;
     line-height: 1;
-    font-weight: 800;
+    font-weight: 900;
     transition: transform var(--transition-base);
 }
 
@@ -1007,47 +1007,107 @@
     translate: none;
 }
 
-@media (min-width: 1400px) {
-    .events-grid:has(.event-card:nth-child(4)) {
-        justify-content: space-evenly;
+/* Concerts passés : une seule ligne qui défile, alignée à gauche sur le contenu
+   et prolongée jusqu'au bord droit de l'écran. */
+.events-past {
+    margin-top: var(--space-20);
+}
+
+.events-past-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 48px;
+    margin-bottom: var(--space-4);
+}
+
+.events-controls {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.events-control {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.events-control:active {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.events-track {
+    --track-edge: max(var(--space-6), calc((100% - 1200px) / 2 + var(--space-6)));
+    position: relative;
+    display: flex;
+    gap: var(--space-6);
+    padding: var(--space-3) var(--track-edge) var(--space-8);
+    scroll-padding-inline: var(--track-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+}
+
+.events-track:focus-visible {
+    outline-offset: -3px;
+}
+
+.events-track > .event-card {
+    flex: 0 0 clamp(270px, 78vw, 350px);
+    scroll-snap-align: start;
+}
+
+.events-track .event-title {
+    font-size: 1.15rem;
+}
+
+/* Le texte complet est sur la page du concert */
+.events-track .event-description {
+    display: -webkit-box;
+    flex-grow: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .events-control:hover {
+        background: var(--color-primary);
+        color: var(--color-on-primary);
     }
-}
 
-/* Concerts passés : 3 cartes par ligne comme les univers musicaux,
-   2 sous 1100px, 1 sous 600px. La dernière ligne incomplète reste centrée. */
-#passes .events-grid {
-    justify-content: center;
-}
-
-#passes .events-grid > .event-card {
-    width: calc((100% - 2 * var(--space-8)) / 3);
-}
-
-@media (max-width: 1100px) {
-    #passes .events-grid > .event-card {
-        width: calc((100% - var(--space-8)) / 2);
-    }
-}
-
-@media (max-width: 599px) {
-    #passes .events-grid > .event-card {
-        width: 100%;
+    .events-track > .event-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
     }
 }
 
 /* Carte « De nouveaux concerts arrivent » */
 .upcoming-content {
     display: flex;
-    justify-content: center;
-    align-items: stretch;
 }
 
 .upcoming-message {
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 380px;
-    padding: var(--space-8) var(--space-6);
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-8);
     border: 1px dashed var(--color-border-strong);
     border-radius: var(--radius-2xl);
     background: var(--color-surface);
@@ -1086,20 +1146,22 @@
     animation: floatY 5s ease-in-out infinite;
 }
 
-.upcoming-message h3 {
+.upcoming-message .upcoming-title {
     margin-bottom: var(--space-3);
-    font-size: 1.4rem;
+    color: var(--color-primary);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 900;
+    text-wrap: balance;
 }
 
 .upcoming-message>p {
-    flex-grow: 1;
-    margin-bottom: var(--space-6);
+    max-width: 46ch;
+    margin: 0 auto var(--space-6);
     color: var(--color-muted-ink);
     line-height: 1.65;
 }
 
 .newsletter--signup {
-    margin-top: auto;
     margin-bottom: var(--space-6);
     padding: var(--space-5) var(--space-4);
     border: 1px solid var(--color-border);
@@ -1107,7 +1169,7 @@
     background: var(--color-card);
 }
 
-.newsletter--signup h4 {
+.newsletter--signup h5 {
     margin-bottom: var(--space-3);
     font-size: 1.05rem;
 }
@@ -1175,10 +1237,10 @@
 }
 
 .newsletter--input--group input.is-invalid {
-    box-shadow: inset 0 -2px 0 var(--color-accent);
+    box-shadow: inset 0 -2px 0 var(--color-danger);
 }
 
-.follow-us h4 {
+.follow-us h5 {
     margin-bottom: var(--space-4);
     font-size: 1.05rem;
 }
@@ -1368,8 +1430,8 @@
 
 .form-group input.is-invalid,
 .form-group textarea.is-invalid {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-danger) 22%, transparent);
 }
 
 /* Aide sous un champ (ex. téléphone) */
@@ -1382,7 +1444,7 @@
 .required-field::after {
     content: ' *';
     color: var(--color-primary);
-    font-weight: 800;
+    font-weight: 900;
 }
 
 .submit-btn {
@@ -1399,7 +1461,7 @@
     background: var(--color-primary);
     color: var(--color-on-primary);
     font: inherit;
-    font-weight: 800;
+    font-weight: 900;
     font-size: 1.05rem;
     cursor: pointer;
     transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
@@ -1534,24 +1596,6 @@
 /* --------------------------------------------------------------------------
    RESPONSIVE
    -------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-    .univers-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .univers-grid > .univers-card,
-    .univers-grid > .univers-card:nth-child(4) {
-        grid-column: auto;
-    }
-
-    /* La 5e carte, seule sur sa ligne, est centrée */
-    .univers-grid > .univers-card:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: calc((100% - var(--space-6)) / 2);
-    }
-}
-
 @media (max-width: 1024px) {
     .hero-inner {
         grid-template-columns: minmax(0, 1fr);
@@ -1589,6 +1633,26 @@
         gap: var(--space-12);
     }
 
+    .casbah-intro,
+    .casbah-nights-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-8);
+    }
+
+    .casbah-title img,
+    .casbah-scene {
+        max-width: 640px;
+    }
+
+    .casbah-editions {
+        margin-top: 0;
+    }
+
+    .casbah-portrait {
+        width: min(100%, 520px);
+        margin: 0 auto;
+    }
+
     .about-visual {
         position: static;
         max-width: 420px;
@@ -1619,7 +1683,7 @@
     }
 
     .marquee {
-        margin-top: var(--space-8);
+        margin-top: calc(var(--space-4) * -1);
     }
 
     .about {
@@ -1646,36 +1710,31 @@
         justify-content: center;
     }
 
-    .events-tabs {
-        width: 100%;
-        max-width: 420px;
+    .casbah {
+        --dusk: 17rem;
     }
 
-    .tab-btn {
-        flex: 1;
-        padding-inline: var(--space-3);
+    .casbah-intro {
+        padding-top: var(--space-16);
+    }
+
+    .casbah-nights-inner {
+        padding-bottom: var(--space-12);
+    }
+
+    .events-past {
+        margin-top: var(--space-16);
+    }
+
+    .events-track {
+        --track-edge: var(--space-4);
+        gap: var(--space-4);
     }
 }
 
 @media (max-width: 599px) {
-    .univers-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 420px;
-        margin: 0 auto;
-    }
-
-    .univers-grid > .univers-card:last-child:nth-child(odd) {
-        width: 100%;
-    }
-
     .events-grid {
         gap: var(--space-6);
-    }
-
-    .event-card,
-    .upcoming-content .upcoming-message {
-        width: 100%;
-        max-width: 440px;
     }
 
     .event-content {
@@ -1692,6 +1751,12 @@
 }
 
 @media (max-width: 480px) {
+    .casbah-next {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-4);
+    }
+
     .hero-actions {
         flex-direction: column;
         width: 100%;
@@ -1753,7 +1818,7 @@
     }
 
     .hero-visual,
-    .hero-glow,
+    .events-controls,
     .marquee,
     .modal {
         display: none !important;
@@ -1766,5 +1831,10 @@
 
     .section {
         padding: var(--space-8) 0;
+    }
+
+    .events-track {
+        flex-wrap: wrap;
+        overflow: visible;
     }
 }

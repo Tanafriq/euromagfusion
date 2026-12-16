@@ -22,7 +22,8 @@ euromag-fusion/
 │   │   ├── script.js       # Scripts page d'accueil
 │   │   ├── script-event-details.js # Scripts détails concerts
 │   │   └── 404.js          # Scripts page 404
-│   └── img/               # Images et assets visuels
+│   ├── fonts/             # Outfit (police variable) et sa licence
+│   └── img/               # Images et assets visuels (casbah/ : logo et photos des Nuits de la Casbah)
 └── README.md              # Documentation du projet
 ```
 
@@ -31,8 +32,8 @@ euromag-fusion/
 ### Page d'accueil (`index.html`)
 - Présentation de l'association Euromag Fusion
 - Section "À propos" avec mission, vision et valeurs
-- Liste des concerts passés avec système d'onglets
-- Section concerts à venir avec newsletter
+- Section « Les Nuits de la Casbah » : logo, Hichem Mesbah, prochaine soirée et soirées passées
+- Concerts à venir avec newsletter, puis concerts passés sur une seule ligne défilante
 - Formulaire de contact
 - Navigation responsive avec menu mobile
 
@@ -49,7 +50,7 @@ euromag-fusion/
 - **CSS3** : Flexbox, Grid, animations CSS
 - **JavaScript ES6+** : Modules, async/await, destructuring
 - **Font Awesome** : Icônes
-- **Google Fonts** : Typographies (Syne pour les titres, DM Sans pour le texte)
+- **Outfit** (licence libre OFL) : titres et textes, hébergée dans `assets/fonts/`
 
 ### Frameworks et bibliothèques
 - Vanilla JavaScript (pas de framework frontend)
@@ -102,7 +103,7 @@ const eventData = {
 - Images WebP avec fallback
 - Lazy loading des images
 - Minification CSS/JS (à implémenter)
-- Optimisation des fonts Google
+- Polices auto-hébergées en WOFF2, réduites aux caractères latins
 
 ### SEO
 - Métadonnées Open Graph et Twitter Cards
@@ -125,7 +126,7 @@ const eventData = {
 - Gestion des modals légales
 
 ### Événements (`script.js`)
-- Système d'onglets pour les concerts
+- Ligne défilante des concerts passés (flèches, pause, glissement tactile)
 - Gestion des modals vidéo
 - Formulaires de contact et newsletter
 - Animation des particules en arrière-plan
@@ -147,7 +148,12 @@ Aucune configuration backend requise. Le site est entièrement statique.
 ### Ajout d'un nouveau concert
 1. Ajouter les images dans `assets/img/`
 2. Mettre à jour `eventData` dans `script-event-details.js`
-3. Créer la carte événement dans `index.html`
+3. Créer la carte événement dans `index.html`, dans `#avenir`
+4. Pour une Nuit de la Casbah : mettre à jour le bloc `.casbah-next` (prochaine soirée) dans `index.html`
+
+### Quand un concert est passé
+1. Déplacer sa carte de `#avenir` au début de `#passesTrack`, retirer « Réserver » et ajouter le badge « Terminé »
+2. Pour une Nuit de la Casbah : l'ajouter en tête de la liste « Revivez les soirées »
 
 ### Bannières des pages concert
 | Version | Champ dans `eventData` | Dimensions | Zone sûre (contenu important) |
@@ -160,12 +166,12 @@ Aucune configuration backend requise. Le site est entièrement statique.
 - Une image au bon format remplit tout le cadre. Une image d'un autre format reste affichée entière sur un fond flou.
 
 ### Modification du design
-- Palette dans `common.css` : 7 variables `--color-*` (primary, secondary, accent, bg, surface, text, muted), dans `:root` pour le mode clair et dans `:root[data-theme="dark"]` pour le mode sombre. Les autres couleurs (bordures, ombres, cartes) en sont dérivées.
+- Charte dans `common.css` : `--brand-yellow` #F4CF46, `--brand-night` #15025D, `--brand-black` #000000. Les variables `--color-*` (`:root` pour le mode clair, `:root[data-theme="dark"]` pour le mode sombre) en découlent. La classe `.on-night` garde une zone sombre dans les deux thèmes.
 - Thème clair / sombre : préférence système au premier chargement, puis choix enregistré dans `localStorage` (clé `emf-theme`). Le petit script du `<head>` de chaque page applique le thème avant l'affichage.
 - Motifs zellige : SVG intégrés en masque CSS (`--zellige-tile`, `--zellige-star`, `--zellige-frieze`), ils prennent la couleur du thème. Classes utiles : `.zellige-watermark`, `.zellige-divider`, `.zellige-star`.
 - Apparition au défilement : ajouter l'attribut `data-reveal` (valeurs possibles : `left`, `right`, `zoom`).
 - Images d'ambiance : placer l'image dans un cadre `.media-frame` ; tant que le fichier n'existe pas, un motif zellige s'affiche à la place.
-- Le bloc « Prochain concert » du hero et les dates du bandeau défilant sont lus automatiquement dans l'onglet « Prochainement ».
+- Le bloc « Prochain concert » du hero et les dates du bandeau défilant sont lus automatiquement dans « Prochainement » (`#avenir`).
 
 ## Contact et support
 

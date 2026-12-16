@@ -8,7 +8,8 @@ const BUTTON_RESET_DELAY = 3000;
 // ==================== DOM CONTENT LOADED ====================
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTitle();
-    initEventTabs(initEventCardsReveal());
+    initEventCardsReveal();
+    initPastConcerts();
     initContactForm();
     initNewsletterForm();
     initYassirNotes();
@@ -80,39 +81,179 @@ function initEventCardsReveal() {
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.events-grid').forEach(grid => {
-        grid.querySelectorAll('.event-card').forEach((card, index) => {
-            card.style.setProperty('--reveal-delay', `${(index % 3) * 0.1}s`);
-            card.classList.add('reveal');
-            observer.observe(card);
-        });
+    document.querySelectorAll('.events-grid .event-card').forEach((card, index) => {
+        card.style.setProperty('--reveal-delay', `${(index % 3) * 0.1}s`);
+        card.classList.add('reveal');
+        observer.observe(card);
     });
-
-    return observer;
 }
 
-function initEventTabs(revealObserver) {
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
+// Concerts passés : une scène. Le concert actif est au centre, le suivant prend sa place
+// toutes les 2,5 s et la boucle est sans fin. Après un choix manuel, on laisse 8 s pour lire.
+// En attente : souris sur un lien ou un bouton de carte, focus clavier, toucher, hors écran.
+// Le bouton pause l'arrête pour de bon. Mouvement réduit : arrêtée au départ.
+function initPastConcerts() {
+    const section = document.getElementById('passes');
+    const track = document.getElementById('passesTrack');
+    const dates = document.getElementById('passesDates');
+    const controls = section?.querySelector('.events-controls');
+    const cards = track ? [...track.querySelectorAll('.event-card')] : [];
+    if (!controls || !dates || cards.length < 2) return;
 
-    tabButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            if (button.classList.contains('active')) return;
+    const STEP_DELAY = 2500;
+    const READ_DELAY = 8000;
+    const SWIPE_MIN = 40;
+    const toggle = controls.querySelector('[data-action="toggle"]');
+    let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    let hovered = false;
+    let touching = false;
+    let visible = false;
+    let timer = null;
 
-            const targetContent = document.getElementById(button.dataset.tab);
-            if (!targetContent) return;
-
-            tabButtons.forEach(btn => btn.classList.toggle('active', btn === button));
-
-            // Les cartes sont encore masquées : on réinitialise leur apparition avant d'afficher l'onglet.
-            targetContent.querySelectorAll('.event-card').forEach(card => {
-                card.classList.remove('visible');
-                revealObserver.observe(card);
-            });
-
-            tabContents.forEach(content => content.classList.toggle('active', content === targetContent));
-        });
+    const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const buttons = cards.map((card, index) => {
+        const date = dateFormat.format(new Date(card.querySelector('.event-date').getAttribute('content')));
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'events-date-btn';
+        button.setAttribute('aria-label', `${date}, ${card.querySelector('.event-title').textContent.trim()}`);
+        const label = document.createElement('span');
+        label.textContent = date;
+        button.append(label);
+        button.addEventListener('click', () => choose(index));
+        dates.append(button);
+        return button;
     });
+
+    const render = () => {
+        const count = cards.length;
+        cards.forEach((card, index) => {
+            // Chemin le plus court autour de la boucle : il y a toujours des affiches des deux côtés
+            let offset = (index - active + count) % count;
+            if (offset > count / 2) offset -= count;
+            const distance = Math.abs(offset);
+            card.style.setProperty('--o', offset);
+            card.style.setProperty('--d', Math.min(distance, 3));
+            card.classList.toggle('is-active', offset === 0);
+            card.classList.toggle('is-far', distance > 2);
+            if (offset === 0) card.removeAttribute('aria-hidden');
+            else card.setAttribute('aria-hidden', 'true');
+            if (offset === 0) buttons[index].setAttribute('aria-current', 'true');
+            else buttons[index].removeAttribute('aria-current');
+        });
+    };
+
+    // Relance le compte à rebours, visible sur la frise
+    const schedule = (delay = STEP_DELAY) => {
+        clearTimeout(timer);
+        buttons.forEach(button => button.classList.remove('is-filling'));
+        if (!playing || !visible || hovered || touching || section.querySelector(':focus-visible')) return;
+
+        const button = buttons[active];
+        button.style.setProperty('--fill', `${delay}ms`);
+        void button.offsetWidth; // redémarre l'animation
+        button.classList.add('is-filling');
+        timer = setTimeout(() => {
+            if (!document.hidden && !document.querySelector('#videoModal[style*="block"]')) {
+                active = (active + 1) % cards.length;
+                render();
+            }
+            schedule();
+        }, delay);
+    };
+
+    const choose = (index) => {
+        active = (index + cards.length) % cards.length;
+        render();
+        schedule(READ_DELAY);
+    };
+
+    const renderToggle = () => {
+        toggle.setAttribute('aria-label', playing ? 'Arrêter le défilement' : 'Lancer le défilement');
+        toggle.querySelector('i').className = playing ? 'fas fa-pause' : 'fas fa-play';
+    };
+
+    controls.addEventListener('click', (e) => {
+        const action = e.target.closest('[data-action]')?.dataset.action;
+        if (action === 'prev') choose(active - 1);
+        if (action === 'next') choose(active + 1);
+        if (action === 'toggle') {
+            playing = !playing;
+            renderToggle();
+            schedule();
+        }
+    });
+
+    track.addEventListener('keydown', (e) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        track.focus(); // le lien qui avait le focus va être masqué
+        choose(active + step);
+    });
+
+    // Balayage au doigt, ou clic sur une affiche voisine
+    let startX = null;
+    let swiped = false;
+    track.addEventListener('pointerdown', (e) => {
+        swiped = false;
+        startX = e.clientX;
+        if (e.pointerType !== 'mouse') {
+            touching = true;
+            schedule();
+        }
+    });
+    const release = (e) => {
+        if (startX === null) return;
+        const distance = e.type === 'pointerup' ? e.clientX - startX : 0;
+        startX = null;
+        touching = false;
+        swiped = Math.abs(distance) >= SWIPE_MIN;
+        if (swiped) choose(active + (distance < 0 ? 1 : -1));
+        else schedule();
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('click', (e) => {
+        if (swiped) {
+            e.preventDefault();
+            e.stopPropagation();
+            swiped = false;
+            return;
+        }
+        const index = cards.indexOf(e.target.closest('.event-card'));
+        if (index >= 0 && index !== active) choose(index);
+    }, true);
+
+    // Seul un vrai mouvement compte : une carte qui glisse sous une souris immobile n'arrête rien
+    const setHovered = (value) => {
+        if (hovered === value) return;
+        hovered = value;
+        schedule();
+    };
+    let lastPointer = '';
+    track.addEventListener('pointermove', (e) => {
+        const position = `${e.clientX},${e.clientY}`;
+        if (position === lastPointer) return;
+        lastPointer = position;
+        setHovered(e.pointerType === 'mouse' && Boolean(e.target.closest('a, button')));
+    });
+    track.addEventListener('pointerleave', () => setHovered(false));
+    section.addEventListener('focusin', () => schedule());
+    section.addEventListener('focusout', () => setTimeout(schedule));
+
+    new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        schedule();
+    }, { threshold: 0.3 }).observe(track);
+
+    track.classList.add('is-stage');
+    controls.hidden = false;
+    dates.hidden = false;
+    render();
+    renderToggle();
 }
 
 // Affiche une mention sous les cartes dont la billetterie passe par Yassir
@@ -128,7 +269,7 @@ function initYassirNotes() {
 }
 
 // ==================== PROCHAIN CONCERT, STATISTIQUES, BANDEAU ====================
-// Données lues dans les cartes de l'onglet « Prochainement » : rien à mettre à jour
+// Données lues dans les cartes de « Prochainement » : rien à mettre à jour
 // à la main quand un concert est ajouté ou passe dans les concerts passés.
 function getUpcomingConcerts() {
     return [...document.querySelectorAll('#avenir .event-card')].map(card => ({

@@ -31,7 +31,7 @@ euromag-fusion/
 ### Page d'accueil (`index.html`)
 - Présentation de l'association Euromag Fusion
 - Section "À propos" avec mission, vision et valeurs
-- Liste des concerts passés avec système d'onglets
+- Concerts passés en scène : concert actif au centre, frise des dates, défilement automatique
 - Section concerts à venir avec newsletter
 - Formulaire de contact
 - Navigation responsive avec menu mobile
@@ -125,7 +125,7 @@ const eventData = {
 - Gestion des modals légales
 
 ### Événements (`script.js`)
-- Système d'onglets pour les concerts
+- Scène défilante pour les concerts passés (`initPastConcerts`)
 - Gestion des modals vidéo
 - Formulaires de contact et newsletter
 - Animation des particules en arrière-plan
@@ -165,7 +165,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 - Motifs zellige : SVG intégrés en masque CSS (`--zellige-tile`, `--zellige-star`, `--zellige-frieze`), ils prennent la couleur du thème. Classes utiles : `.zellige-watermark`, `.zellige-divider`, `.zellige-star`.
 - Apparition au défilement : ajouter l'attribut `data-reveal` (valeurs possibles : `left`, `right`, `zoom`).
 - Images d'ambiance : placer l'image dans un cadre `.media-frame` ; tant que le fichier n'existe pas, un motif zellige s'affiche à la place.
-- Le bloc « Prochain concert » du hero et les dates du bandeau défilant sont lus automatiquement dans l'onglet « Prochainement ».
+- Le bloc « Prochain concert » du hero et les dates du bandeau défilant sont lus automatiquement dans « Prochainement ».
 
 ## Contact et support
 

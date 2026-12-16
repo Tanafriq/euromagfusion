@@ -122,7 +122,7 @@
                             alt="Ambiance d'un concert de musique algérienne à Paris, lumières violettes et dorées"
                             width="1200" height="1500" fetchpriority="high">
                     </div>
-                    <!-- Rempli par script.js avec le premier concert de l'onglet « Prochainement » -->
+                    <!-- Rempli par script.js avec le premier concert de « Prochainement » -->
                     <a class="hero-next" id="heroNext" href="#evenements" hidden>
                         <span class="hero-next-label"><span class="hero-next-dot" aria-hidden="true"></span>Prochain
                             concert</span>
@@ -298,11 +298,8 @@
                             class="title-main">concerts</span></h2>
                     <span class="zellige-divider" aria-hidden="true"></span>
                 </header>
-                <div class="events-tabs">
-                    <button class="tab-btn active" data-tab="avenir">Prochainement</button>
-                    <button class="tab-btn" data-tab="passes">Concerts Passés</button>
-                </div>
-                <div class="tab-content active" id="avenir">
+                <div class="events-upcoming" id="avenir">
+                    <h3 class="events-subtitle">Prochainement</h3>
                     <div class="events-grid">
                         <article class="event-card" itemscope itemtype="https://schema.org/Event">
                             <div class="event-image">
@@ -364,12 +361,12 @@
                         <div class="upcoming-content">
                             <div class="upcoming-message">
                                 <div class="upcoming-icon"><i class="fas fa-calendar-plus"></i></div>
-                                <h3>De nouveaux concerts arrivent bientôt !</h3>
+                                <h4 class="upcoming-title">De nouveaux concerts arrivent bientôt&nbsp;!...</h4>
                                 <p>Nous préparons actuellement de magnifiques concerts culturels qui célèbreront la
                                     richesse de la culture algérienne. Restez connectés pour découvrir nos prochaines
                                     programmations.</p>
                                 <div class="newsletter--signup">
-                                    <h4>Ne manquez rien de nos concerts</h4>
+                                    <h5>Ne manquez rien de nos concerts</h5>
                                     <form class="newsletter--form" id="newsletterForm">
                                         <div class="newsletter--input--group">
                                             <input type="text" name="_gotcha" style="display:none">
@@ -379,7 +376,7 @@
                                     </form>
                                 </div>
                                 <div class="follow-us">
-                                    <h4>Suivez-nous</h4>
+                                    <h5>Suivez-nous</h5>
                                     <div class="social-links">
                                         <a href="https://www.facebook.com/euromagevent"
                                             class="social-link event-facebook" aria-label="Facebook Euromag Fusion"
@@ -407,290 +404,306 @@
                         </div>
                     </div>
                 </div>
-                <div class="tab-content" id="passes">
-                    <div class="events-grid">
+            </div>
 
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-kamel-aziz.webp"
-                                    alt="Concert Kamel Aziz à Paris, Les Nuits de la Casbah, musique chaâbi"
-                                    width="400" height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                            </div>
-
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2026-10-24">24 Octobre
-                                        2026</span>
-
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Théâtre de la Tour Eiffel, Paris</span>
-                                        <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-                                            <meta itemprop="streetAddress" content="4 Square Rapp">
-                                            <meta itemprop="postalCode" content="75007">
-                                            <meta itemprop="addressLocality" content="Paris">
-                                            <meta itemprop="addressCountry" content="FR">
-                                        </span>
-                                    </span>
-                                </div>
-
-                                <h3 class="event-title" itemprop="name">KAMEL AZIZ</h3>
-
-                                <div hidden>
-                                    <span itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
-                                        <meta itemprop="name" content="Kamel Aziz">
-                                    </span>
-                                </div>
-
-                                <p class="event-description" itemprop="description">
-                                    3ème édition des <strong>Nuits de la Casbah</strong> avec le virtuose
-                                    <strong>Kamel Aziz</strong> et animée par <strong>Hichem Mesbah</strong>.
-                                    Une nuit parisienne aux sonorités d'Alger célébrant l'authenticité de la musique
-                                    chaâbi.
-                                </p>
-
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=kamel-aziz" class="read-more-btn"
-                                        title="Lire plus sur Kamel Aziz">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-manal-lamia.webp"
-                                    alt="Concert Manal Gherbi & Lamia Ait Amara à Paris, musique chaâbi, andalouse"
-                                    width="400" height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                            </div>
-
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2026-06-13">13 Juin
-                                        2026</span>
-
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Alhambra, Paris</span>
-                                        <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-                                            <meta itemprop="addressLocality" content="Paris">
-                                            <meta itemprop="addressCountry" content="FR">
-                                        </span>
-                                    </span>
-                                </div>
-
-                                <h3 class="event-title" itemprop="name">MANAL GHERBI & LAMIA AIT AMARA</h3>
-
-                                <div hidden>
-                                    <span itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
-                                        <meta itemprop="name" content="Manal Gherbi">
-                                    </span>
-                                    <span itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
-                                        <meta itemprop="name" content="Lamia Ait Amara">
-                                    </span>
-                                </div>
-
-                                <p class="event-description" itemprop="description">
-                                    Une soirée exceptionnelle rythmée par l'animation de <strong>Hichem Mesbah</strong>,
-                                    réunissant l'élégance de <strong>Manal Gherbi</strong> et le talent de <strong>Lamia
-                                        Ait Amara</strong>.
-                                    Laissez-vous transporter par la richesse de leurs répertoires, un voyage musical
-                                    unique suspendu entre tradition, émotion et modernité.
-                                </p>
-
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=manal-lamia" class="read-more-btn"
-                                        title="Lire plus sur Manal Gherbi et Lamia Ait Amara">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-bilal.webp"
-                                    alt="Concert Cheb Bilal & Chazil à Paris, raï, musique algérienne" width="400"
-                                    height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                            </div>
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2026-05-16">16 Mai
-                                        2026</span>
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Cabaret Sauvage, Paris</span>
-                                    </span>
-                                </div>
-                                <h3 class="event-title" itemprop="name">CHEB BILAL & CHAZIL</h3>
-                                <p class="event-description" itemprop="description">
-                                    Une soirée inoubliable avec <strong>Cheb Bilal</strong> et notre
-                                    <strong>Chazil</strong>, l'ambassadeur du raï
-                                    moderne et notre étoile montante.
-                                    Entre tradition et modernité, plongez dans l'énergie envoûtante de ses tubes cultes.
-                                </p>
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=cheb-bilal" class="read-more-btn"
-                                        title="Lire plus sur Cheb Bilal">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-kamel-aziz-tarik-ayad.webp"
-                                    alt="Concert Kamel Aziz & Tarik Ayad à Paris, musique algérienne, fusion moderne"
-                                    width="400" height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                            </div>
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2026-04-10">10 Avril
-                                        2026</span>
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Cabaret Sauvage, Paris</span>
-                                    </span>
-                                </div>
-                                <h3 class="event-title" itemprop="name">KAMEL AZIZ & TARIK AYAD</h3>
-                                <p class="event-description" itemprop="description">
-                                    Une fusion envoûtante : <strong>Kamel Aziz</strong> et <strong>Tarik Ayad</strong>
-                                    vous emportent dans un voyage musical entre tradition et modernité.
-                                </p>
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=kamel-aziz-tarik-ayad" class="read-more-btn"
-                                        title="Lire plus sur Kamel Aziz & Tarik Ayad">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-tarhanine-cameleon.webp"
-                                    alt="Concert Kader Tarhanine & Cameleon à Paris, rock, reggae, gnaoua" width="400"
-                                    height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                                <div class="event-overlay">
-                                    <button class="play-btn" data-video="https://youtube.com/shorts/QUUCUWYxgXE"
-                                        data-modal="videoModal">▶</button>
-                                </div>
-                            </div>
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2026-01-16">16 Janvier
-                                        2026</span>
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Cabaret Sauvage, Paris</span>
-                                    </span>
-                                </div>
-                                <h3 class="event-title" itemprop="name">CAMELEON & KADER TARHANINE</h3>
-                                <p class="event-description" itemprop="description">
-                                    Du désert à la ville : <strong>Kader Tarhanine</strong> et <strong>Cameleon</strong>
-                                    célèbrent l'Algérie dans un voyage musical puissant et hypnotique.
-                                </p>
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=tarhaninecameleon" class="read-more-btn"
-                                        title="Lire plus sur Kader Tarhanine & Cameleon">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-chazil.webp" alt="Concert Raï Chazil à Paris, avril 2025"
-                                    width="400" height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                                <div class="event-overlay">
-                                    <button class="play-btn" data-video="https://www.youtube.com/shorts/cklOL93HCds"
-                                        data-modal="videoModal">▶</button>
-                                </div>
-                            </div>
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2025-04-25">25 Avril
-                                        2025</span>
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">New Morning, Paris</span>
-                                    </span>
-                                </div>
-                                <h3 class="event-title" itemprop="name">CHAZIL</h3>
-                                <p class="event-description" itemprop="description">
-                                    Des mélodies envoûtantes qui ont transcendé le raï, ce style musical algérien
-                                    moderne.
-                                    Le public a été captivé par le talent de <strong>Chazil</strong>, qui a offert une
-                                    réinterprétation audacieuse du patrimoine musical algérien.
-                                </p>
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=chazil" class="read-more-btn"
-                                        title="Lire plus sur le concert Chazil">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-babylone-djam-timoh.webp"
-                                    alt="Concert Babylone, Djam & Timoh, pop-folk, Paris février 2025" width="400"
-                                    height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                                <div class="event-overlay">
-                                    <button class="play-btn" data-video="https://www.youtube.com/shorts/sEyDABFlDUI"
-                                        data-modal="videoModal">▶</button>
-                                </div>
-                            </div>
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2025-02-15">15 Février
-                                        2025</span>
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Cabaret Sauvage, Paris</span>
-                                    </span>
-                                </div>
-                                <h3 class="event-title" itemprop="name">BABYLONE, DJAM & TIMOH</h3>
-                                <p class="event-description" itemprop="description">
-                                    Un concert mémorable où la fusion des styles a créé une ambiance unique.
-                                    <strong>Babylone</strong> en pop-folk, <strong>Djam & Timoh</strong> ont su marier
-                                    chaâbi, rock et blues.
-                                </p>
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=babylonedjamtimoh" class="read-more-btn"
-                                        title="Lire plus sur Babylone et Djam & Timoh">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="event-card" itemscope itemtype="https://schema.org/Event">
-                            <div class="event-image">
-                                <img src="./assets/img/event-tarhanine-freeklane.webp"
-                                    alt="Concert Kader Tarhanine & Freeklane à Paris, rock, reggae, gnaoua" width="400"
-                                    height="280" loading="lazy" itemprop="image">
-                                <div class="event-badge completed">Terminé</div>
-                                <div class="event-overlay">
-                                    <button class="play-btn" data-video="https://www.youtube.com/shorts/wxGyTw8jU20"
-                                        data-modal="videoModal">▶</button>
-                                </div>
-                            </div>
-                            <div class="event-content">
-                                <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2024-09-15">15 Septembre
-                                        2024</span>
-                                    <span class="event-location" itemprop="location" itemscope
-                                        itemtype="https://schema.org/Place">
-                                        <span itemprop="name">Cabaret Sauvage, Paris</span>
-                                    </span>
-                                </div>
-                                <h3 class="event-title" itemprop="name">CHEMSOU FREEKLANE & KADER TARHANINE</h3>
-                                <p class="event-description" itemprop="description">
-                                    Une soirée inédite où la pop-folk touareg s'est fusionnée avec les influences
-                                    rock, reggae et gnaoua, avec <strong>Kader Tarhanine</strong> et
-                                    <strong>Freeklane</strong>.
-                                </p>
-                                <div class="event-actions">
-                                    <a href="event-details.html?event=tarhaninefreeklane" class="read-more-btn"
-                                        title="Lire plus sur Kader Tarhanine & Freeklane">Lire plus</a>
-                                </div>
-                            </div>
-                        </article>
+            <!-- Concerts passés : une scène, le concert actif au centre (voir initPastConcerts dans script.js) -->
+            <div class="events-past on-night" id="passes" role="region" aria-labelledby="passesTitle">
+                <div class="container events-past-header">
+                    <h3 class="events-subtitle" id="passesTitle">Concerts passés</h3>
+                    <div class="events-controls" hidden>
+                        <button type="button" class="events-control" data-action="prev" aria-controls="passesTrack"
+                            aria-label="Concert précédent"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button type="button" class="events-control" data-action="toggle"
+                            aria-label="Arrêter le défilement"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        <button type="button" class="events-control" data-action="next" aria-controls="passesTrack"
+                            aria-label="Concert suivant"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                     </div>
                 </div>
+                <div class="events-track" id="passesTrack" tabindex="0" role="group"
+                    aria-labelledby="passesTitle">
+
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-kamel-aziz.webp"
+                                alt="Concert Kamel Aziz à Paris, Les Nuits de la Casbah, musique chaâbi"
+                                width="400" height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                        </div>
+
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2026-10-24">24 Octobre
+                                    2026</span>
+
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Théâtre de la Tour Eiffel, Paris</span>
+                                    <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                                        <meta itemprop="streetAddress" content="4 Square Rapp">
+                                        <meta itemprop="postalCode" content="75007">
+                                        <meta itemprop="addressLocality" content="Paris">
+                                        <meta itemprop="addressCountry" content="FR">
+                                    </span>
+                                </span>
+                            </div>
+
+                            <h3 class="event-title" itemprop="name">KAMEL AZIZ</h3>
+
+                            <div hidden>
+                                <span itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
+                                    <meta itemprop="name" content="Kamel Aziz">
+                                </span>
+                            </div>
+
+                            <p class="event-description" itemprop="description">
+                                3ème édition des <strong>Nuits de la Casbah</strong> avec le virtuose
+                                <strong>Kamel Aziz</strong> et animée par <strong>Hichem Mesbah</strong>.
+                                Une nuit parisienne aux sonorités d'Alger célébrant l'authenticité de la musique
+                                chaâbi.
+                            </p>
+
+                            <div class="event-actions">
+                                <a href="event-details.html?event=kamel-aziz" class="read-more-btn"
+                                    title="Lire plus sur Kamel Aziz">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-manal-lamia.webp"
+                                alt="Concert Manal Gherbi & Lamia Ait Amara à Paris, musique chaâbi, andalouse"
+                                width="400" height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                        </div>
+
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2026-06-13">13 Juin
+                                    2026</span>
+
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Alhambra, Paris</span>
+                                    <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                                        <meta itemprop="addressLocality" content="Paris">
+                                        <meta itemprop="addressCountry" content="FR">
+                                    </span>
+                                </span>
+                            </div>
+
+                            <h3 class="event-title" itemprop="name">MANAL GHERBI & LAMIA AIT AMARA</h3>
+
+                            <div hidden>
+                                <span itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
+                                    <meta itemprop="name" content="Manal Gherbi">
+                                </span>
+                                <span itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
+                                    <meta itemprop="name" content="Lamia Ait Amara">
+                                </span>
+                            </div>
+
+                            <p class="event-description" itemprop="description">
+                                Une soirée exceptionnelle rythmée par l'animation de <strong>Hichem Mesbah</strong>,
+                                réunissant l'élégance de <strong>Manal Gherbi</strong> et le talent de <strong>Lamia
+                                    Ait Amara</strong>.
+                                Laissez-vous transporter par la richesse de leurs répertoires, un voyage musical
+                                unique suspendu entre tradition, émotion et modernité.
+                            </p>
+
+                            <div class="event-actions">
+                                <a href="event-details.html?event=manal-lamia" class="read-more-btn"
+                                    title="Lire plus sur Manal Gherbi et Lamia Ait Amara">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-bilal.webp"
+                                alt="Concert Cheb Bilal & Chazil à Paris, raï, musique algérienne" width="400"
+                                height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2026-05-16">16 Mai
+                                    2026</span>
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Cabaret Sauvage, Paris</span>
+                                </span>
+                            </div>
+                            <h3 class="event-title" itemprop="name">CHEB BILAL & CHAZIL</h3>
+                            <p class="event-description" itemprop="description">
+                                Une soirée inoubliable avec <strong>Cheb Bilal</strong> et notre
+                                <strong>Chazil</strong>, l'ambassadeur du raï
+                                moderne et notre étoile montante.
+                                Entre tradition et modernité, plongez dans l'énergie envoûtante de ses tubes cultes.
+                            </p>
+                            <div class="event-actions">
+                                <a href="event-details.html?event=cheb-bilal" class="read-more-btn"
+                                    title="Lire plus sur Cheb Bilal">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-kamel-aziz-tarik-ayad.webp"
+                                alt="Concert Kamel Aziz & Tarik Ayad à Paris, musique algérienne, fusion moderne"
+                                width="400" height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2026-04-10">10 Avril
+                                    2026</span>
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Cabaret Sauvage, Paris</span>
+                                </span>
+                            </div>
+                            <h3 class="event-title" itemprop="name">KAMEL AZIZ & TARIK AYAD</h3>
+                            <p class="event-description" itemprop="description">
+                                Une fusion envoûtante : <strong>Kamel Aziz</strong> et <strong>Tarik Ayad</strong>
+                                vous emportent dans un voyage musical entre tradition et modernité.
+                            </p>
+                            <div class="event-actions">
+                                <a href="event-details.html?event=kamel-aziz-tarik-ayad" class="read-more-btn"
+                                    title="Lire plus sur Kamel Aziz & Tarik Ayad">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-tarhanine-cameleon.webp"
+                                alt="Concert Kader Tarhanine & Cameleon à Paris, rock, reggae, gnaoua" width="400"
+                                height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                            <div class="event-overlay">
+                                <button class="play-btn" data-video="https://youtube.com/shorts/QUUCUWYxgXE"
+                                    data-modal="videoModal">▶</button>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2026-01-16">16 Janvier
+                                    2026</span>
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Cabaret Sauvage, Paris</span>
+                                </span>
+                            </div>
+                            <h3 class="event-title" itemprop="name">CAMELEON & KADER TARHANINE</h3>
+                            <p class="event-description" itemprop="description">
+                                Du désert à la ville : <strong>Kader Tarhanine</strong> et <strong>Cameleon</strong>
+                                célèbrent l'Algérie dans un voyage musical puissant et hypnotique.
+                            </p>
+                            <div class="event-actions">
+                                <a href="event-details.html?event=tarhaninecameleon" class="read-more-btn"
+                                    title="Lire plus sur Kader Tarhanine & Cameleon">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-chazil.webp" alt="Concert Raï Chazil à Paris, avril 2025"
+                                width="400" height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                            <div class="event-overlay">
+                                <button class="play-btn" data-video="https://www.youtube.com/shorts/cklOL93HCds"
+                                    data-modal="videoModal">▶</button>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2025-04-25">25 Avril
+                                    2025</span>
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">New Morning, Paris</span>
+                                </span>
+                            </div>
+                            <h3 class="event-title" itemprop="name">CHAZIL</h3>
+                            <p class="event-description" itemprop="description">
+                                Des mélodies envoûtantes qui ont transcendé le raï, ce style musical algérien
+                                moderne.
+                                Le public a été captivé par le talent de <strong>Chazil</strong>, qui a offert une
+                                réinterprétation audacieuse du patrimoine musical algérien.
+                            </p>
+                            <div class="event-actions">
+                                <a href="event-details.html?event=chazil" class="read-more-btn"
+                                    title="Lire plus sur le concert Chazil">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-babylone-djam-timoh.webp"
+                                alt="Concert Babylone, Djam & Timoh, pop-folk, Paris février 2025" width="400"
+                                height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                            <div class="event-overlay">
+                                <button class="play-btn" data-video="https://www.youtube.com/shorts/sEyDABFlDUI"
+                                    data-modal="videoModal">▶</button>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2025-02-15">15 Février
+                                    2025</span>
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Cabaret Sauvage, Paris</span>
+                                </span>
+                            </div>
+                            <h3 class="event-title" itemprop="name">BABYLONE, DJAM & TIMOH</h3>
+                            <p class="event-description" itemprop="description">
+                                Un concert mémorable où la fusion des styles a créé une ambiance unique.
+                                <strong>Babylone</strong> en pop-folk, <strong>Djam & Timoh</strong> ont su marier
+                                chaâbi, rock et blues.
+                            </p>
+                            <div class="event-actions">
+                                <a href="event-details.html?event=babylonedjamtimoh" class="read-more-btn"
+                                    title="Lire plus sur Babylone et Djam & Timoh">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="event-card" itemscope itemtype="https://schema.org/Event">
+                        <div class="event-image">
+                            <img src="./assets/img/event-tarhanine-freeklane.webp"
+                                alt="Concert Kader Tarhanine & Freeklane à Paris, rock, reggae, gnaoua" width="400"
+                                height="280" loading="lazy" itemprop="image">
+                            <div class="event-badge completed">Terminé</div>
+                            <div class="event-overlay">
+                                <button class="play-btn" data-video="https://www.youtube.com/shorts/wxGyTw8jU20"
+                                    data-modal="videoModal">▶</button>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <span class="event-date" itemprop="startDate" content="2024-09-15">15 Septembre
+                                    2024</span>
+                                <span class="event-location" itemprop="location" itemscope
+                                    itemtype="https://schema.org/Place">
+                                    <span itemprop="name">Cabaret Sauvage, Paris</span>
+                                </span>
+                            </div>
+                            <h3 class="event-title" itemprop="name">CHEMSOU FREEKLANE & KADER TARHANINE</h3>
+                            <p class="event-description" itemprop="description">
+                                Une soirée inédite où la pop-folk touareg s'est fusionnée avec les influences
+                                rock, reggae et gnaoua, avec <strong>Kader Tarhanine</strong> et
+                                <strong>Freeklane</strong>.
+                            </p>
+                            <div class="event-actions">
+                                <a href="event-details.html?event=tarhaninefreeklane" class="read-more-btn"
+                                    title="Lire plus sur Kader Tarhanine & Freeklane">Lire plus</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Frise des dates, remplie par script.js -->
+                <div class="container events-dates" id="passesDates" role="group" aria-label="Choisir un concert passé" hidden></div>
             </div>
         </section>
 

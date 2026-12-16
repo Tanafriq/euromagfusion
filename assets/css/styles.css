@@ -587,58 +587,24 @@
    -------------------------------------------------------------------------- */
 .events {
     --zellige-color: var(--color-primary);
+    padding-bottom: 0;
 }
 
-/* Onglets façon contrôle segmenté */
-.events-tabs {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-1);
-    width: fit-content;
-    margin: 0 auto var(--space-12);
-    padding: var(--space-1);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
+.events-subtitle {
+    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
-.tab-btn {
-    min-height: 44px;
-    padding: var(--space-2) var(--space-6);
-    border: none;
-    border-radius: var(--radius-full);
-    background: transparent;
-    color: var(--color-muted-ink);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+.events-upcoming .events-subtitle {
+    margin-bottom: var(--space-6);
 }
 
-.tab-btn:hover {
-    color: var(--color-text);
-}
-
-.tab-btn.active {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    box-shadow: var(--shadow-md);
-}
-
-.tab-content {
-    display: none;
-}
-
-.tab-content.active {
-    display: block;
-    animation: fadeIn 0.5s ease;
-}
-
+/* Prochainement : les concerts à venir, puis l'annonce des prochains */
 .events-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     gap: var(--space-8);
-    justify-content: center;
     align-items: stretch;
 }
 
@@ -646,8 +612,6 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 380px;
-    flex-shrink: 0;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-2xl);
     background: var(--color-card);
@@ -1007,47 +971,312 @@
     translate: none;
 }
 
-@media (min-width: 1400px) {
-    .events-grid:has(.event-card:nth-child(4)) {
-        justify-content: space-evenly;
+/* Concerts passés : une scène de nuit. Le concert actif est au centre, sous le
+   projecteur ; les autres affiches attendent de chaque côté. */
+.events-past {
+    /* Toujours sombre, quel que soit le thème */
+    --color-primary: #F0B45A;
+    --color-on-primary: #15111F;
+    --color-secondary: #F0B45A;
+    --color-secondary-ink: #F0B45A;
+    --color-text: #F7F3FF;
+    --color-muted-ink: #CFC8DE;
+    --color-focus: #F0B45A;
+    color: var(--color-text);
+    position: relative;
+    isolation: isolate;
+    margin-top: var(--space-20);
+    padding: var(--space-10) 0 var(--space-8);
+    background: linear-gradient(#15111F, #33205C);
+    overflow: hidden;
+}
+
+/* Faisceau du projecteur */
+.events-past::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    z-index: -1;
+    width: min(1100px, 150vw);
+    height: 85%;
+    translate: -50% 0;
+    background: linear-gradient(rgb(240 180 90 / 0.42), rgb(240 180 90 / 0.1) 60%, transparent);
+    -webkit-mask: conic-gradient(from 180deg at 50% -8%, #000 14deg, transparent 32deg 328deg, #000 346deg);
+    mask: conic-gradient(from 180deg at 50% -8%, #000 14deg, transparent 32deg 328deg, #000 346deg);
+    pointer-events: none;
+}
+
+.events-past-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 48px;
+    margin-bottom: var(--space-4);
+}
+
+.events-controls {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.events-control {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.events-control:active {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.events-track {
+    --track-edge: max(var(--space-6), calc((100% - 1200px) / 2 + var(--space-6)));
+    position: relative;
+    display: flex;
+    gap: var(--space-6);
+    padding: var(--space-3) var(--track-edge) var(--space-8);
+    scroll-padding-inline: var(--track-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+}
+
+.events-track:focus-visible {
+    outline-offset: -3px;
+}
+
+.events-track > .event-card {
+    flex: 0 0 clamp(270px, 78vw, 350px);
+    scroll-snap-align: start;
+}
+
+.events-track .event-title {
+    font-size: 1.15rem;
+}
+
+/* Le texte complet est sur la page du concert */
+.events-track .event-description {
+    display: -webkit-box;
+    flex-grow: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .events-control:hover {
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+    }
+
+}
+
+/* Mise en scène, activée par script.js. Sans JavaScript et à l'impression,
+   les cartes restent une simple ligne. --o : place par rapport au centre, --d : distance. */
+@media screen {
+    .events-track.is-stage {
+        --card: clamp(260px, min(74vw, 52vh), 560px);
+        display: grid;
+        justify-items: center;
+        padding: var(--space-3) 0 var(--space-6);
+        overflow: visible;
+        overflow-x: clip;
+        scroll-snap-type: none;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .events-track.is-stage > .event-card {
+        grid-area: 1 / 1;
+        z-index: calc(10 - var(--d));
+        width: var(--card);
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        overflow: visible;
+        cursor: pointer;
+        transform: translateX(calc(var(--o) * 80%)) scale(calc(1 - var(--d) * 0.18));
+        transform-origin: 50% calc(var(--card) * 0.35);
+        transition: transform 700ms var(--ease-out), opacity 500ms var(--ease-out);
+    }
+
+    .events-track.is-stage > .event-card.is-far {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .events-track.is-stage > .event-card.is-active {
+        cursor: default;
+    }
+
+    .events-track.is-stage .event-image {
+        border-radius: var(--radius-xl);
+        box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+    }
+
+    .events-track.is-stage .event-image img {
+        transform: none;
+        -webkit-user-drag: none;
+    }
+
+    /* Hors du faisceau, l'affiche reste dans la pénombre */
+    .events-track.is-stage .event-image::after {
+        background: #15111F;
+        opacity: calc(var(--d) * 0.35);
+        transition: opacity 700ms var(--ease-out);
+    }
+
+    .events-track.is-stage .event-badge {
+        display: none;
+    }
+
+    .events-track.is-stage .event-content {
+        padding: var(--space-6) 0 0;
+        text-align: center;
+    }
+
+    .events-track.is-stage .event-content::before {
+        display: none;
+    }
+
+    .events-track.is-stage .event-title,
+    .events-track.is-stage .event-card:hover .event-title {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        line-height: 1.1;
+        color: var(--color-text);
+        text-wrap: balance;
+    }
+
+    .events-track.is-stage .event-date {
+        justify-content: center;
+    }
+
+    .events-track.is-stage .event-description {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    /* Le bouton garde la même place d'un concert à l'autre */
+    .events-track.is-stage .event-actions {
+        justify-content: center;
+        margin-top: auto;
+    }
+
+    /* Vidéo : bouton toujours visible dans le coin de l'affiche */
+    .events-track.is-stage .event-overlay {
+        inset: auto var(--space-4) var(--space-4) auto;
+        background: none;
+        opacity: 1;
+    }
+
+    .events-track.is-stage .play-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 1.3rem;
+    }
+
+    .events-track.is-stage .event-content,
+    .events-track.is-stage .event-overlay {
+        transition: opacity 400ms var(--ease-out), visibility 400ms;
+    }
+
+    .events-track.is-stage > .event-card:not(.is-active) :is(.event-content, .event-overlay) {
+        opacity: 0;
+        visibility: hidden;
+        transition-duration: 150ms;
     }
 }
 
-/* Concerts passés : 3 cartes par ligne comme les univers musicaux,
-   2 sous 1100px, 1 sous 600px. La dernière ligne incomplète reste centrée. */
-#passes .events-grid {
-    justify-content: center;
+/* Frise des dates : un repère par concert, celui du concert actif se remplit */
+.events-dates:not([hidden]) {
+    display: flex;
 }
 
-#passes .events-grid > .event-card {
-    width: calc((100% - 2 * var(--space-8)) / 3);
+.events-date-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--space-3) 3px;
+    border: 0;
+    background: none;
+    color: var(--color-muted-ink);
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
-@media (max-width: 1100px) {
-    #passes .events-grid > .event-card {
-        width: calc((100% - var(--space-8)) / 2);
+.events-date-btn::before {
+    content: '';
+    display: block;
+    height: 4px;
+    margin-bottom: var(--space-2);
+    border-radius: 2px;
+    background: linear-gradient(var(--color-primary), var(--color-primary)) 0 / 0% 100% no-repeat rgb(255 255 255 / 0.28);
+}
+
+.events-date-btn[aria-current] {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.events-date-btn[aria-current]::before {
+    background-size: 100% 100%;
+}
+
+.events-date-btn.is-filling::before {
+    animation: date-fill var(--fill, 2.5s) linear;
+}
+
+@keyframes date-fill {
+    from {
+        background-size: 0% 100%;
     }
 }
 
-@media (max-width: 599px) {
-    #passes .events-grid > .event-card {
-        width: 100%;
+@media (hover: hover) and (pointer: fine) {
+    .events-date-btn:hover {
+        color: var(--color-text);
+    }
+}
+
+@media (max-width: 768px) {
+    /* La date du concert actif est déjà écrite sous l'affiche */
+    .events-date-btn span {
+        display: none;
     }
 }
 
 /* Carte « De nouveaux concerts arrivent » */
 .upcoming-content {
     display: flex;
-    justify-content: center;
-    align-items: stretch;
 }
 
 .upcoming-message {
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 380px;
-    padding: var(--space-8) var(--space-6);
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-8);
     border: 1px dashed var(--color-border-strong);
     border-radius: var(--radius-2xl);
     background: var(--color-surface);
@@ -1086,9 +1315,12 @@
     animation: floatY 5s ease-in-out infinite;
 }
 
-.upcoming-message h3 {
+.upcoming-message .upcoming-title {
     margin-bottom: var(--space-3);
-    font-size: 1.4rem;
+    color: var(--color-primary);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 800;
+    text-wrap: balance;
 }
 
 .upcoming-message>p {
@@ -1107,7 +1339,7 @@
     background: var(--color-card);
 }
 
-.newsletter--signup h4 {
+.newsletter--signup h5 {
     margin-bottom: var(--space-3);
     font-size: 1.05rem;
 }
@@ -1178,7 +1410,7 @@
     box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
-.follow-us h4 {
+.follow-us h5 {
     margin-bottom: var(--space-4);
     font-size: 1.05rem;
 }
@@ -1466,16 +1698,6 @@
     }
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
 @keyframes archIn {
     from {
         opacity: 0;
@@ -1646,14 +1868,14 @@
         justify-content: center;
     }
 
-    .events-tabs {
-        width: 100%;
-        max-width: 420px;
+    .events-past {
+        margin-top: var(--space-16);
+        padding: var(--space-12) 0 var(--space-8);
     }
 
-    .tab-btn {
-        flex: 1;
-        padding-inline: var(--space-3);
+    .events-track {
+        --track-edge: var(--space-4);
+        gap: var(--space-4);
     }
 }
 
@@ -1670,12 +1892,6 @@
 
     .events-grid {
         gap: var(--space-6);
-    }
-
-    .event-card,
-    .upcoming-content .upcoming-message {
-        width: 100%;
-        max-width: 440px;
     }
 
     .event-content {
@@ -1754,6 +1970,8 @@
 
     .hero-visual,
     .hero-glow,
+    .events-controls,
+    .events-dates,
     .marquee,
     .modal {
         display: none !important;
@@ -1766,5 +1984,10 @@
 
     .section {
         padding: var(--space-8) 0;
+    }
+
+    .events-track {
+        flex-wrap: wrap;
+        overflow: visible;
     }
 }

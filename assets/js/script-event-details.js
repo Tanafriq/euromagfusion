@@ -10,8 +10,8 @@ const eventData = {
         type: 'Concert',
         time: '19h30 - 23h00',
         price: '25€ / 29€',
-        image: './assets/img/banner-chazil.webp',
-        imageMobile: './assets/img/event-chazil.webp',
+        image: './assets/img/concerts/2025-04-chazil/banniere.webp',
+        imageMobile: './assets/img/concerts/2025-04-chazil/affiche.webp',
         reservation: '',
         description: `
             <br />       
@@ -33,24 +33,24 @@ const eventData = {
             { time: '23h00', title: 'Clôture de la soirée', description: 'Une fin en beauté pour une soirée mémorable, remplie de musique, de joie et de souvenirs.' }
         ],
         gallery: [
-            './assets/img/event-3-1.webp',
-            './assets/img/event-3-2.webp',
-            './assets/img/event-3-3.webp',
-            './assets/img/event-3-4.webp',
-            './assets/img/event-3-5.webp',
-            './assets/img/event-3-6.webp',
-            './assets/img/event-3-7.webp',
-            './assets/img/event-3-8.webp',
-            './assets/img/event-3-9.webp',
-            './assets/img/event-3-10.webp',
-            './assets/img/event-3-11.webp',
-            './assets/img/event-3-12.webp',
-            './assets/img/event-3-13.webp',
-            './assets/img/event-3-14.webp',
-            './assets/img/event-3-15.webp',
-            './assets/img/event-3-16.webp',
-            './assets/img/event-3-17.webp',
-            './assets/img/event-3-18.webp'
+            './assets/img/concerts/2025-04-chazil/photo-01.webp',
+            './assets/img/concerts/2025-04-chazil/photo-02.webp',
+            './assets/img/concerts/2025-04-chazil/photo-03.webp',
+            './assets/img/concerts/2025-04-chazil/photo-04.webp',
+            './assets/img/concerts/2025-04-chazil/photo-05.webp',
+            './assets/img/concerts/2025-04-chazil/photo-06.webp',
+            './assets/img/concerts/2025-04-chazil/photo-07.webp',
+            './assets/img/concerts/2025-04-chazil/photo-08.webp',
+            './assets/img/concerts/2025-04-chazil/photo-09.webp',
+            './assets/img/concerts/2025-04-chazil/photo-10.webp',
+            './assets/img/concerts/2025-04-chazil/photo-11.webp',
+            './assets/img/concerts/2025-04-chazil/photo-12.webp',
+            './assets/img/concerts/2025-04-chazil/photo-13.webp',
+            './assets/img/concerts/2025-04-chazil/photo-14.webp',
+            './assets/img/concerts/2025-04-chazil/photo-15.webp',
+            './assets/img/concerts/2025-04-chazil/photo-16.webp',
+            './assets/img/concerts/2025-04-chazil/photo-17.webp',
+            './assets/img/concerts/2025-04-chazil/photo-18.webp'
         ]
     },
     babylonedjamtimoh: {
@@ -60,8 +60,8 @@ const eventData = {
         type: 'Concert',
         time: '18h30 - 22h30',
         price: '35€ / 38€',
-        image: './assets/img/banner-babylone-djam-timoh.webp',
-        imageMobile: './assets/img/event-babylone-djam-timoh.webp',
+        image: './assets/img/concerts/2025-02-babylone-djam-timoh/banniere.webp',
+        imageMobile: './assets/img/concerts/2025-02-babylone-djam-timoh/affiche.webp',
         reservation: '',
         description: `
             <br />
@@ -84,16 +84,16 @@ const eventData = {
             { time: '22h30', title: 'Clôture de la soirée', description: 'Une fin en beauté pour une soirée mémorable, remplie de musique, de joie et de souvenirs.' }
         ],
         gallery: [
-            './assets/img/event-2-1.webp',
-            './assets/img/event-2-2.webp',
-            './assets/img/event-2-3.webp',
-            './assets/img/event-2-4.webp',
-            './assets/img/event-2-5.webp',
-            './assets/img/event-2-6.webp',
-            './assets/img/event-2-7.webp',
-            './assets/img/event-2-8.webp',
-            './assets/img/event-2-9.webp',
-            './assets/img/event-2-10.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-01.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-02.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-03.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-04.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-05.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-06.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-07.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-08.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-09.webp',
+            './assets/img/concerts/2025-02-babylone-djam-timoh/photo-10.webp',
         ]
     },
     tarhaninefreeklane: {
@@ -103,8 +103,8 @@ const eventData = {
         type: 'Concert',
         time: '16h00 - 20h00',
         price: '25€ / 33€',
-        image: './assets/img/banner-tarhanine-freeklane.webp',
-        imageMobile: './assets/img/event-tarhanine-freeklane.webp',
+        image: './assets/img/concerts/2024-09-tarhanine-freeklane/banniere.webp',
+        imageMobile: './assets/img/concerts/2024-09-tarhanine-freeklane/affiche.webp',
         reservation: '',
         description: `
             <br />
@@ -127,21 +127,21 @@ const eventData = {
             { time: '20h00', title: 'Clôture de la soirée', description: 'Une fin en beauté pour une soirée mémorable, remplie de musique, de joie et de souvenirs.' }
         ],
         gallery: [
-            './assets/img/event-1-1.webp',
-            './assets/img/event-1-2.webp',
-            './assets/img/event-1-3.webp',
-            './assets/img/event-1-4.webp',
-            './assets/img/event-1-5.webp',
-            './assets/img/event-1-6.webp',
-            './assets/img/event-1-7.webp',
-            './assets/img/event-1-8.webp',
-            './assets/img/event-1-9.webp',
-            './assets/img/event-1-10.webp',
-            './assets/img/event-1-11.webp',
-            './assets/img/event-1-12.webp',
-            './assets/img/event-1-13.webp',
-            './assets/img/event-1-14.webp',
-            './assets/img/event-1-15.webp'
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-01.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-02.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-03.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-04.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-05.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-06.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-07.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-08.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-09.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-10.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-11.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-12.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-13.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-14.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-15.webp'
         ]
     }, tarhaninecameleon: {
         title: 'CAMELEON & KADER TARHANINE',
@@ -150,8 +150,8 @@ const eventData = {
         type: 'Concert',
         time: '18h30 - 22h30',
         price: '29€ / 35€',
-        image: './assets/img/banner-tarhanine-cameleon.webp',
-        imageMobile: './assets/img/event-tarhanine-cameleon.webp',
+        image: './assets/img/concerts/2026-01-tarhanine-cameleon/banniere.webp',
+        imageMobile: './assets/img/concerts/2026-01-tarhanine-cameleon/affiche.webp',
         reservation: '',
         description: `
             <br />
@@ -175,16 +175,16 @@ const eventData = {
             { time: '22h30', title: 'Clôture de la soirée', description: 'Une fin en beauté pour une soirée mémorable, remplie de musique, de joie et de souvenir.' }
         ],
         gallery: [
-            './assets/img/event-4-1.webp',
-            './assets/img/event-4-7.webp',
-            './assets/img/event-1-6.webp',
-            './assets/img/event-4-6.webp',
-            './assets/img/event-4-3.webp',
-            './assets/img/event-1-10.webp',
-            './assets/img/event-4-5.webp',
-            './assets/img/event-1-12.webp',
-            './assets/img/event-4-2.webp',
-            './assets/img/event-4-4.webp'
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-01.webp',
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-07.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-06.webp',
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-06.webp',
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-03.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-10.webp',
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-05.webp',
+            './assets/img/concerts/2024-09-tarhanine-freeklane/photo-12.webp',
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-02.webp',
+            './assets/img/concerts/2026-01-tarhanine-cameleon/photo-04.webp'
         ]
     },
     'kamel-aziz-tarik-ayad': {
@@ -194,8 +194,8 @@ const eventData = {
         type: 'Concert',
         time: '18h30 - 22h30',
         price: '35€',
-        image: './assets/img/banner-kamel-aziz-tarik-ayad.webp',
-        imageMobile: './assets/img/event-kamel-aziz-tarik-ayad.webp',
+        image: './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/banniere.webp',
+        imageMobile: './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/affiche.webp',
         reservation: '',
         description: `
             <br />
@@ -219,19 +219,19 @@ const eventData = {
             { time: '22h30', title: 'Clôture de la soirée', description: 'Une fin en beauté, entre communion, nostalgie et fête. Une nuit qui restera gravée dans les mémoires.' }
         ],
         gallery: [
-            './assets/img/event-6-1.webp',
-            './assets/img/event-6-2.webp',
-            './assets/img/event-6-3.webp',
-            './assets/img/event-6-4.webp',
-            './assets/img/event-6-5.webp',
-            './assets/img/event-6-6.webp',
-            './assets/img/event-6-7.webp',
-            './assets/img/event-6-8.webp',
-            './assets/img/event-6-9.webp',
-            './assets/img/event-6-10.webp',
-            './assets/img/event-6-11.webp',
-            './assets/img/event-6-12.webp',
-            './assets/img/event-6-13.webp'
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-01.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-02.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-03.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-04.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-05.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-06.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-07.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-08.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-09.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-10.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-11.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-12.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-13.webp'
         ]
     },
     'cheb-bilal': {
@@ -241,8 +241,8 @@ const eventData = {
         type: 'Concert',
         time: '19h00 - 22h30',
         price: '35€ / 39€',
-        image: './assets/img/banner-bilal.webp',
-        imageMobile: './assets/img/event-bilal.webp',
+        image: './assets/img/concerts/2026-05-cheb-bilal-chazil/banniere.webp',
+        imageMobile: './assets/img/concerts/2026-05-cheb-bilal-chazil/affiche.webp',
         reservation: '',
         description: `
             <br />
@@ -274,17 +274,17 @@ const eventData = {
             { time: '22h30', title: 'Clôture de la soirée', description: 'Fin de l’événement et remerciements après une soirée mémorable.' }
         ],
         gallery: [
-            './assets/img/event-5-1.webp',
-            './assets/img/event-5-2.webp',
-            './assets/img/event-5-3.webp',
-            './assets/img/event-5-4.webp',
-            './assets/img/event-5-5.webp',
-            './assets/img/event-5-6.webp',
-            './assets/img/event-5-7.webp',
-            './assets/img/event-5-8.webp',
-            './assets/img/event-5-9.webp',
-            './assets/img/event-5-10.webp',
-            './assets/img/event-5-11.webp'
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-01.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-02.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-03.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-04.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-05.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-06.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-07.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-08.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-09.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-10.webp',
+            './assets/img/concerts/2026-05-cheb-bilal-chazil/photo-11.webp'
         ]
     },
     'manal-lamia': {
@@ -294,8 +294,8 @@ const eventData = {
         type: 'Concert',
         time: '19h00 - 22h30',
         price: '35€',
-        image: './assets/img/banner-manal-lamia.webp',
-        imageMobile: './assets/img/event-manal-lamia.webp',
+        image: './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/banniere.webp',
+        imageMobile: './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/affiche.webp',
         reservation: '',
         description: `
             <br />
@@ -332,16 +332,16 @@ const eventData = {
             { time: '21h30', title: 'Concert Manal Gherbi & Lamia Ait Amara', description: "Le grand final. Immersion totale au cœur du patrimoine andalou et chaâbi." }
         ],
         gallery: [
-            './assets/img/event-7-1.webp',
-            './assets/img/event-7-2.webp',
-            './assets/img/event-7-3.webp',
-            './assets/img/event-7-4.webp',
-            './assets/img/event-7-5.webp',
-            './assets/img/event-7-6.webp',
-            './assets/img/event-7-7.webp',
-            './assets/img/event-7-8.webp',
-            './assets/img/event-7-9.webp',
-            './assets/img/event-7-10.webp'
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-01.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-02.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-03.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-04.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-05.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-06.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-07.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-08.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-09.webp',
+            './assets/img/concerts/2026-06-manal-gherbi-lamia-ait-amara/photo-10.webp'
         ]
     },
     'kamel-aziz': {
@@ -351,8 +351,8 @@ const eventData = {
         type: 'Concert',
         time: '19h00 - 23h00',
         price: '35.5€',
-        image: './assets/img/banner-kamel-aziz.webp',
-        imageMobile: './assets/img/event-kamel-aziz.webp',
+        image: './assets/img/concerts/2026-10-kamel-aziz/banniere.webp',
+        imageMobile: './assets/img/concerts/2026-10-kamel-aziz/affiche.webp',
         description: `
             <br />
             <p><strong>Euromag Fusion</strong> a le plaisir de vous inviter à la <strong>3ème édition des Nuits de la Casbah !</strong></p><br />
@@ -371,18 +371,18 @@ const eventData = {
             { time: '23h00', title: 'Clôture de la soirée', description: 'Fin de l’événement.' }
         ],
         gallery: [
-            './assets/img/event-6-1.webp',
-            './assets/img/event-6-2.webp',
-            './assets/img/event-6-14.webp',
-            './assets/img/event-6-4.webp',
-            './assets/img/event-6-5.webp',
-            './assets/img/event-6-6.webp',
-            './assets/img/event-6-15.webp',
-            './assets/img/event-6-8.webp',
-            './assets/img/event-6-16.webp',
-            './assets/img/event-6-10.webp',
-            './assets/img/event-6-11.webp',
-            './assets/img/event-6-13.webp'
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-01.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-02.webp',
+            './assets/img/concerts/2026-10-kamel-aziz/photo-01.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-04.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-05.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-06.webp',
+            './assets/img/concerts/2026-10-kamel-aziz/photo-02.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-08.webp',
+            './assets/img/concerts/2026-10-kamel-aziz/photo-03.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-10.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-11.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-13.webp'
         ]
     },
     'lila-borsali': {
@@ -392,8 +392,8 @@ const eventData = {
         type: 'Concert',
         time: '19h00 - 23h00',
         price: '35€ / 40€',
-        image: './assets/img/banner-borsali.webp',
-        imageMobile: './assets/img/event-borsali.webp',
+        image: './assets/img/concerts/2027-02-lila-borsali/banniere.webp',
+        imageMobile: './assets/img/concerts/2027-02-lila-borsali/affiche.webp',
         reservation: 'https://www.helloasso.com/associations/euromag-fusion/evenements/lila-borsali',
         description: `
             <br />

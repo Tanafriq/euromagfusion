@@ -226,11 +226,11 @@ const eventData = {
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-05.webp',
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-06.webp',
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-07.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-08.webp',
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-09.webp',
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-10.webp',
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-11.webp',
-            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-12.webp',
-            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-13.webp'
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-12.webp'
         ]
     },
     'cheb-bilal': {
@@ -380,9 +380,9 @@ const eventData = {
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-06.webp',
             './assets/img/concerts/2026-10-kamel-aziz/photo-02.webp',
             './assets/img/concerts/2026-10-kamel-aziz/photo-03.webp',
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-09.webp',
             './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-10.webp',
-            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-11.webp',
-            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-13.webp'
+            './assets/img/concerts/2026-04-kamel-aziz-tarik-ayad/photo-12.webp'
         ]
     },
     'lila-borsali': {

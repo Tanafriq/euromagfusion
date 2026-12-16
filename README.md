@@ -23,6 +23,7 @@ euromag-fusion/
 │   │   ├── script-event-details.js # Scripts détails concerts
 │   │   └── 404.js          # Scripts page 404
 │   └── img/               # Images et assets visuels
+│       └── concerts/      # Un dossier par concert : affiche, bannière, photos
 └── README.md              # Documentation du projet
 ```
 
@@ -145,7 +146,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 ## Maintenance
 
 ### Ajout d'un nouveau concert
-1. Ajouter les images dans `assets/img/`
+1. Créer un dossier `assets/img/concerts/AAAA-MM-artiste/` avec `affiche.webp` (carte de l'accueil et version mobile), `banniere.webp` (page du concert) et les photos `photo-01.webp`, `photo-02.webp`…
 2. Mettre à jour `eventData` dans `script-event-details.js`
 3. Créer la carte événement dans `index.html`
 

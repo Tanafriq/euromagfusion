@@ -89,7 +89,7 @@ function initEventCardsReveal() {
 }
 
 // Concerts passés : une scène. Le concert actif est au centre, le suivant prend sa place
-// toutes les 2,5 s et la boucle est sans fin. Après un choix manuel, on laisse 8 s pour lire.
+// toutes les 3 s et la boucle est sans fin. Après un choix manuel, on laisse 8 s pour lire.
 // En attente : souris sur un lien ou un bouton de carte, focus clavier, toucher, hors écran.
 // Le bouton pause l'arrête pour de bon. Mouvement réduit : arrêtée au départ.
 function initPastConcerts() {
@@ -100,7 +100,7 @@ function initPastConcerts() {
     const cards = track ? [...track.querySelectorAll('.event-card')] : [];
     if (!controls || !dates || cards.length < 2) return;
 
-    const STEP_DELAY = 2500;
+    const STEP_DELAY = 3000;
     const READ_DELAY = 8000;
     const SWIPE_MIN = 40;
     const toggle = controls.querySelector('[data-action="toggle"]');

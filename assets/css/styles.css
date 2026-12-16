@@ -451,7 +451,8 @@
    LES NUITS DE LA CASBAH
    Section toujours sombre : la photo, prise sur fond noir, se fond dans la page.
    En bas, le dégradé de la charte mène aux soirées : noir, bleu nuit, puis jaune.
-   Il passe par des tons ambrés, car le mélange direct bleu / jaune vire au gris.
+   Du bleu au jaune, les teintes du milieu sont calculées (espace OKLab) pour rester
+   neutres : le mélange ordinaire des deux couleurs tire vers le rouge.
    -------------------------------------------------------------------------- */
 .casbah {
     --dusk: 22rem; /* hauteur du passage bleu nuit vers jaune */
@@ -537,7 +538,10 @@
 .casbah-nights {
     position: relative;
     background:
-        linear-gradient(var(--brand-night), #2E0F63 18%, #5C2A5E 35%, #97563F 51%, #CF9235 67%, #EDBF40 83%, var(--brand-yellow)) top / 100% var(--dusk) no-repeat,
+        linear-gradient(var(--brand-night),
+            #15035D 6.3%, #16085E 12.5%, #181360 18.8%, #1E2162 25%, #293266 31.3%, #3B4569 37.5%, #525B6C 43.8%, #6E726D 50%,
+            #8C896A 56.3%, #AA9E66 62.5%, #C4B05E 68.8%, #D9BE56 75%, #E7C74E 81.3%, #F0CC49 87.5%, #F3CF47 93.8%,
+            var(--brand-yellow)) top / 100% var(--dusk) no-repeat,
         var(--brand-yellow);
     color: var(--brand-black);
 }
@@ -1271,7 +1275,7 @@
 }
 
 .events-date-btn.is-filling::before {
-    animation: date-fill var(--fill, 2.5s) linear;
+    animation: date-fill var(--fill, 3s) linear;
 }
 
 @keyframes date-fill {

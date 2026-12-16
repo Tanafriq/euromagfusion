@@ -163,7 +163,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 ### Modification du design
 - Palette dans `common.css` : 7 variables `--color-*` (primary, secondary, accent, bg, surface, text, muted), dans `:root` pour le mode clair et dans `:root[data-theme="dark"]` pour le mode sombre. Les autres couleurs (bordures, ombres, cartes) en sont dérivées.
 - Thème clair / sombre : préférence système au premier chargement, puis choix enregistré dans `localStorage` (clé `emf-theme`). Le petit script du `<head>` de chaque page applique le thème avant l'affichage.
-- Motifs zellige : SVG intégrés en masque CSS (`--zellige-tile`, `--zellige-star`, `--zellige-frieze`), ils prennent la couleur du thème. Classes utiles : `.zellige-watermark`, `.zellige-divider`, `.zellige-star`.
+- Motifs zellige : SVG intégrés en masque CSS (`--zellige-tile`, `--zellige-star`, `--zellige-frieze`), ils prennent la couleur du thème. Classes utiles : `.zellige-watermark`, `.zellige-divider`.
 - Apparition au défilement : ajouter l'attribut `data-reveal` (valeurs possibles : `left`, `right`, `zoom`).
 - Images d'ambiance : placer l'image dans un cadre `.media-frame` ; tant que le fichier n'existe pas, un motif zellige s'affiche à la place.
 - Le bloc « Prochain concert » du hero et les dates du bandeau défilant sont lus automatiquement dans « Prochainement ».

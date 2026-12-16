@@ -1243,7 +1243,7 @@
 }
 
 .events-date-btn.is-filling::before {
-    animation: date-fill var(--fill, 2.5s) linear;
+    animation: date-fill var(--fill, 3s) linear;
 }
 
 @keyframes date-fill {

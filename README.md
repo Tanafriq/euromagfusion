@@ -164,6 +164,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 | Mobile (≤ 768 px) | `imageMobile` (facultatif) | 1080 × 1080 px | carré central de 1080 × 720 px |
 
 - Format WebP, qualité ~80 (< 300 Ko ordinateur, < 150 Ko mobile).
+- Affiches : 1200 × 840 px. Photos des galeries : 1800 px maximum sur le grand côté.
 - Éviter le texte dans l'image : titre, date et lieu sont déjà affichés par-dessus.
 - Une image au bon format remplit tout le cadre. Une image d'un autre format reste affichée entière sur un fond flou.
 

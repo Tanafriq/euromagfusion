@@ -112,7 +112,7 @@ const eventData = {
 - Métadonnées Open Graph et Twitter Cards
 - Schema.org pour les événements
 - Structure sémantique HTML5
-- Balises meta description et keywords
+- `robots.txt` et `sitemap.xml` ; titre, description, adresse officielle et données structurées par concert (`updateSeo`)
 
 ### Accessibilité
 - Navigation au clavier
@@ -153,6 +153,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 2. Mettre à jour `eventData` dans `script-event-details.js`
 3. Créer la carte événement dans `index.html`
 4. Pour une Nuit de la Casbah : mettre à jour le bloc `.casbah-next` (prochaine soirée) et la liste « Revivez les soirées » dans `index.html`
+5. Ajouter l'adresse de la page du concert dans `sitemap.xml`
 
 ### Bannières des pages concert
 | Version | Champ dans `eventData` | Dimensions | Zone sûre (contenu important) |

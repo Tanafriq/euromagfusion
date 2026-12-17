@@ -21,6 +21,18 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # ------------------------------
+# Une seule adresse pour le site : avec www
+# ------------------------------
+RewriteCond %{HTTP_HOST} ^euromagfusion\.com$ [NC]
+RewriteRule ^ https://www.euromagfusion.com%{REQUEST_URI} [L,R=301]
+
+# ------------------------------
+# Rediriger /index et /index.html -> /
+# ------------------------------
+RewriteCond %{THE_REQUEST} \s/index(\.html)?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# ------------------------------
 # Rediriger /fichier.html -> /fichier  (canonical)
 # ------------------------------
 # Eviter boucles : si l'URL demande déjà sans .html et que le fichier physique existe, on passe.

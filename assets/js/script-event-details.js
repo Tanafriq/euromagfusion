@@ -417,8 +417,9 @@ const eventData = {
 
 // ===== GALLERY CAROUSEL =====
 class GalleryCarousel {
-    constructor(container, images) {
+    constructor(container, images, title) {
         this.container = container;
+        this.title = title;
         this.images = images;
         this.currentIndex = 0;
         this.isTransitioning = false;
@@ -451,7 +452,7 @@ class GalleryCarousel {
         this.images.forEach((image, index) => {
             const slide = document.createElement('div');
             slide.className = 'carousel-slide';
-            slide.innerHTML = `<img src="${image}" alt="Photo ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}">`;
+            slide.innerHTML = `<img src="${image}" alt="Concert ${this.title}, photo ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}">`;
             this.track.appendChild(slide);
 
             const dot = document.createElement('button');
@@ -629,7 +630,7 @@ class GalleryCarousel {
 
     updateModalDisplay() {
         this.modalImage.src = this.images[this.currentIndex];
-        this.modalImage.alt = `Photo ${this.currentIndex + 1}`;
+        this.modalImage.alt = `Concert ${this.title}, photo ${this.currentIndex + 1}`;
         this.modalCurrentSlide.textContent = this.currentIndex + 1;
     }
 }
@@ -645,6 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     populateEventContent(event);
+    updateSeo(eventId, event);
     initShareButtons(event);
 
     console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #6366f1; font-size: 24px; font-weight: bold;');
@@ -686,12 +688,98 @@ function populateEventContent(event) {
 
     const carousel = document.getElementById('galleryCarousel');
     if (event.gallery?.length) {
-        new GalleryCarousel(carousel, event.gallery);
+        new GalleryCarousel(carousel, event.gallery, event.title);
     } else {
         carousel.closest('.gallery-section').hidden = true;
     }
+}
 
-    document.title = `${event.title} - Euromag Fusion`;
+// ===== RÉFÉRENCEMENT =====
+// Titre, description, adresse officielle et données structurées propres à chaque concert.
+const SITE_URL = 'https://www.euromagfusion.com';
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre',
+    'novembre', 'décembre'];
+
+function updateSeo(eventId, event) {
+    const url = `${SITE_URL}/event-details?event=${encodeURIComponent(eventId)}`;
+    const absolute = path => new URL(path, `${SITE_URL}/`).href;
+    // « LILA BORSALI » -> « Lila Borsali »
+    const name = event.title.toLowerCase().replace(/(^|[\s-])\p{L}/gu, letter => letter.toUpperCase());
+    const date = event.date.toLowerCase();
+    const [day, month, year] = date.split(' ');
+    const isoDate = `${year}-${String(MONTHS.indexOf(month) + 1).padStart(2, '0')}-${day.padStart(2, '0')}`;
+    const [start, end] = event.time.split(' - ').map(time => `${isoDate}T${time.replace('h', ':')}:00`);
+    const isPast = new Date(end) < new Date();
+    const [venue] = event.location.split(', ');
+    const [, street, postalCode] = event.location.match(/, (.+), (\d{5}) /) || [];
+
+    const title = `${name} en concert à Paris, ${date} | Euromag Fusion`;
+    const description = `${name} en concert le ${date} (${venue}, Paris). ` + (isPast
+        ? 'Revivez la soirée : artistes, programme et photos.'
+        : 'Artistes, programme, horaires, tarifs et réservation des places.');
+
+    document.title = title;
+    setHeadTag('meta[name="description"]', 'content', description);
+    setHeadTag('meta[property="og:title"]', 'content', title);
+    setHeadTag('meta[property="og:description"]', 'content', description);
+    setHeadTag('meta[property="og:image"]', 'content', absolute(event.image));
+
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = url;
+    document.head.append(canonical);
+
+    const musicEvent = {
+        '@type': 'MusicEvent',
+        name: `${name} en concert à Paris`,
+        description,
+        url,
+        image: [event.image, event.imageMobile].filter(Boolean).map(absolute),
+        startDate: start,
+        endDate: end,
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: {
+            '@type': 'Place',
+            name: venue,
+            address: {
+                '@type': 'PostalAddress',
+                streetAddress: street,
+                postalCode,
+                addressLocality: 'Paris',
+                addressCountry: 'FR'
+            }
+        },
+        performer: name.split(/, | & /).map(artist => ({ '@type': 'MusicGroup', name: artist })),
+        organizer: { '@type': 'Organization', name: 'Euromag Fusion', url: `${SITE_URL}/` }
+    };
+
+    if (event.reservation && !isPast) {
+        musicEvent.offers = {
+            '@type': 'Offer',
+            url: event.reservation,
+            price: parseFloat(event.price),
+            priceCurrency: 'EUR',
+            availability: 'https://schema.org/InStock'
+        };
+    }
+
+    const breadcrumb = {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name, item: url }
+        ]
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [musicEvent, breadcrumb] });
+    document.head.append(script);
+}
+
+function setHeadTag(selector, attribute, value) {
+    document.querySelector(selector)?.setAttribute(attribute, value);
 }
 
 // Bannière : affichée seule, au format fixe du cadre (voir styles-event-details.css).

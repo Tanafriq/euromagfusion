@@ -35,11 +35,7 @@
             root.dataset.theme = theme;
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="./assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link rel="stylesheet" href="./assets/css/common.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
@@ -81,7 +77,7 @@
             <ul class="nav-links">
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#apropos">À Propos</a></li>
-                <li><a href="#univers">Univers</a></li>
+                <li><a href="#casbah">Nuits de la Casbah</a></li>
                 <li><a href="#evenements">Concerts</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -112,7 +108,7 @@
                     <div class="hero-actions">
                         <a href="#evenements" class="btn cta-button"><span>Découvrir nos concerts</span> <span
                                 class="btn-arrow" aria-hidden="true">→</span></a>
-                        <a href="#univers" class="btn btn-ghost">Nos univers musicaux</a>
+                        <a href="#casbah" class="btn btn-ghost">Les Nuits de la Casbah</a>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -215,77 +211,66 @@
             </div>
         </section>
 
-        <section class="section univers" id="univers">
-            <div class="container">
-                <header class="section-header" data-reveal>
-                    <p class="section-eyebrow">Ce que nous programmons</p>
-                    <h2 class="section-title"><span class="title-accent">Nos univers</span> <span
-                            class="title-main">musicaux</span></h2>
-                    <span class="zellige-divider" aria-hidden="true"></span>
-                    <p class="section-intro">D'Alger à la Kabylie, d'Oran à Tlemcen jusqu'au Sahara : les répertoires qui
-                        font vibrer nos scènes parisiennes.</p>
-                </header>
-                <div class="univers-grid">
-                    <article class="univers-card" data-reveal style="--reveal-delay: 0s">
-                        <div class="univers-media media-frame" data-label="univers-chaabi.webp">
-                            <img src="./assets/img/univers/univers-chaabi.webp"
-                                alt="Illustration d'ambiance chaâbi : mandole et derbouka dans une cour de la Casbah d'Alger"
-                                width="800" height="1000" loading="lazy">
-                        </div>
-                        <div class="univers-body">
-                            <h3>Chaâbi</h3>
-                            <p>Le chant populaire d'Alger, né dans la Casbah: mandole, banjo et poésie du melhoun.</p>
-                            <p class="univers-origin"><i class="fas fa-location-dot" aria-hidden="true"></i> Centre</p>
-                        </div>
-                    </article>
-                    <article class="univers-card" data-reveal style="--reveal-delay: 0.1s">
-                        <div class="univers-media media-frame" data-label="univers-kabyle.webp">
-                            <img src="./assets/img/univers/univers-kabyle.webp"
-                                alt="Illustration d'ambiance kabyle : mandole et flûte devant un village perché des montagnes du Djurdjura"
-                                width="800" height="1000" loading="lazy">
-                        </div>
-                        <div class="univers-body">
-                            <h3>Kabyle</h3>
-                            <p>La poésie chantée de Kabylie : mandole, flûte et voix qui portent la langue et la mémoire amazighes.</p>
-                            <p class="univers-origin"><i class="fas fa-location-dot" aria-hidden="true"></i> Centre</p>
-                        </div>
-                    </article>
-                    <article class="univers-card" data-reveal style="--reveal-delay: 0.2s">
-                        <div class="univers-media media-frame" data-label="univers-rai.webp">
-                            <img src="./assets/img/univers/univers-rai.webp"
-                                alt="Illustration d'ambiance raï : scène de concert aux lumières néon inspirée d'Oran"
-                                width="800" height="1000" loading="lazy">
-                        </div>
-                        <div class="univers-body">
-                            <h3>Raï</h3>
-                            <p>Venu de l'Oranais, le raï mêle les racines bédouines aux sons d'aujourd'hui.</p>
-                            <p class="univers-origin"><i class="fas fa-location-dot" aria-hidden="true"></i> Ouest</p>
-                        </div>
-                    </article>
-                    <article class="univers-card" data-reveal style="--reveal-delay: 0.3s">
-                        <div class="univers-media media-frame" data-label="univers-andalou.webp">
-                            <img src="./assets/img/univers/univers-andalou.webp"
-                                alt="Illustration d'ambiance andalouse & Hawzi : oud et violon sous des arcs mauresques"
-                                width="800" height="1000" loading="lazy">
-                        </div>
-                        <div class="univers-body">
-                            <h3>Andalouse & Hawzi</h3>
-                            <p>L'héritage savant des noubas, transmis de Tlemcen à Constantine.</p>
-                            <p class="univers-origin"><i class="fas fa-location-dot" aria-hidden="true"></i> Ouest et Est</p>
-                        </div>
-                    </article>
-                    <article class="univers-card" data-reveal style="--reveal-delay: 0.4s">
-                        <div class="univers-media media-frame" data-label="univers-touareg.webp">
-                            <img src="./assets/img/univers/univers-touareg.webp"
-                                alt="Illustration d'ambiance touareg : guitare électrique au crépuscule dans les dunes du Sahara"
-                                width="800" height="1000" loading="lazy">
-                        </div>
-                        <div class="univers-body">
-                            <h3>Pop-folk touareg</h3>
-                            <p>Les guitares hypnotiques du désert, entre blues, rock et rythmes gnaoua.</p>
-                            <p class="univers-origin"><i class="fas fa-location-dot" aria-hidden="true"></i> Sud</p>
-                        </div>
-                    </article>
+        <!-- Les Nuits de la Casbah : section toujours sombre, dans les deux thèmes -->
+        <section class="casbah" id="casbah" aria-labelledby="casbahTitle">
+            <div class="container casbah-intro">
+                <div class="casbah-text">
+                    <h2 class="casbah-title" id="casbahTitle">
+                        <img src="./assets/img/casbah/logo-nuits-de-la-casbah.svg" alt="Les Nuits de la Casbah"
+                            width="4096" height="1176" loading="lazy">
+                    </h2>
+                    <p class="casbah-lead">La musique d'Alger a ses nuits à Paris.</p>
+                    <p>Du chaâbi né dans la Casbah à la tradition andalouse, chaque soirée réunit de grandes voix et leurs
+                        musiciens sur une scène parisienne.</p>
+                    <div class="casbah-host">
+                        <h3>Hichem Mesbah, maître de cérémonie</h3>
+                        <p>Comédien, il ouvre la soirée, présente les artistes et fait le lien entre la scène et la
+                            salle.</p>
+                    </div>
+                    <!-- Prochaine soirée : à mettre à jour (ou à retirer) une fois la date passée,
+                         puis ajouter le concert à la liste « Revivez les soirées » ci-dessous -->
+                    <div class="casbah-next">
+                        <p><a href="event-details.html?event=lila-borsali">Lila Borsali</a> est la prochaine invitée,
+                            le 6 février 2027 au Théâtre de la Tour Eiffel.</p>
+                        <a href="https://www.helloasso.com/associations/euromag-fusion/evenements/lila-borsali"
+                            class="btn" target="_blank" rel="noopener noreferrer"
+                            aria-label="Réserver pour Lila Borsali, le 6 février 2027">Réserver</a>
+                    </div>
+                </div>
+                <div class="casbah-portrait">
+                    <img src="./assets/img/casbah/hichem-mesbah-portrait.webp"
+                        alt="Hichem Mesbah, souriant, au micro sur la scène des Nuits de la Casbah" width="1200"
+                        height="1417" loading="lazy">
+                </div>
+            </div>
+            <div class="casbah-nights">
+                <div class="container casbah-nights-inner">
+                    <img class="casbah-scene" src="./assets/img/casbah/hichem-mesbah-scene.webp"
+                        alt="Hichem Mesbah s'adresse à la salle, entouré des musiciens" width="1600" height="1067"
+                        loading="lazy">
+                    <div class="casbah-editions">
+                        <h3>Revivez les soirées</h3>
+                        <ul>
+                            <li>
+                                <a href="event-details.html?event=kamel-aziz">
+                                    <span class="casbah-edition-name">Kamel Aziz</span>
+                                    <span class="casbah-edition-meta">24 octobre 2026, Théâtre de la Tour Eiffel</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="event-details.html?event=manal-lamia">
+                                    <span class="casbah-edition-name">Manal Gherbi &amp; Lamia Ait Amara</span>
+                                    <span class="casbah-edition-meta">13 juin 2026, Alhambra</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="event-details.html?event=kamel-aziz-tarik-ayad">
+                                    <span class="casbah-edition-name">Kamel Aziz &amp; Tarik Ayad</span>
+                                    <span class="casbah-edition-meta">10 avril 2026, Cabaret Sauvage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -815,7 +800,7 @@
                     <ul class="footer-links">
                         <li><a href="#accueil">Accueil</a></li>
                         <li><a href="#apropos">À Propos</a></li>
-                        <li><a href="#univers">Univers musicaux</a></li>
+                        <li><a href="#casbah">Les Nuits de la Casbah</a></li>
                         <li><a href="#evenements">Concerts</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>

@@ -1,8 +1,25 @@
 /* ==========================================================================
    EUROMAG FUSION · SOCLE COMMUN
    Thème clair / sombre, motifs zellige, navigation, footer, modales.
-   Toutes les couleurs viennent des 7 variables --color-* ci-dessous.
+   Toutes les couleurs viennent des variables --color-* ci-dessous.
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. POLICE
+   Outfit, libre et gratuite, y compris pour un usage commercial (licence OFL, voir
+   assets/fonts/OFL.txt). Un seul fichier variable pour toutes les graisses.
+   size-adjust l'agrandit un peu ; ascent/descent centrent le texte dans les boutons.
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+    size-adjust: 107%;
+    ascent-override: 84%;
+    descent-override: 14%;
+    line-gap-override: 0%;
+}
 
 *,
 *::before,
@@ -26,6 +43,9 @@
     --color-surface: #ECEAF5;
     --color-text: #211B32;
     --color-muted: #777187;
+
+    /* Bleu nuit des Nuits de la Casbah (identique dans les deux thèmes) */
+    --brand-night: #15025D;
 
     /* Texte posé sur un aplat de couleur (contraste ≥ 4,5:1 vérifié) */
     --color-on-primary: #FFFFFF;
@@ -74,8 +94,8 @@
     --space-24: 6rem;
 
     /* Typographie */
-    --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
-    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
     /* Mouvement */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -151,7 +171,7 @@ html {
 body {
     font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--color-text);
     background: var(--color-bg);
     overflow-x: hidden;
@@ -189,6 +209,7 @@ h6 {
     font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.15;
+    word-spacing: 0.08em;
     letter-spacing: -0.01em;
     color: var(--color-text);
 }
@@ -431,7 +452,7 @@ h6 {
     margin-right: auto;
     text-decoration: none;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 900;
     font-size: 1.3rem;
     letter-spacing: -0.02em;
     color: var(--color-text);
@@ -466,6 +487,7 @@ h6 {
     color: var(--color-text);
     font-weight: 500;
     font-size: 0.98rem;
+    white-space: nowrap;
     text-decoration: none;
     transition: color var(--transition-base), background-color var(--transition-base);
 }
@@ -654,7 +676,7 @@ h6 {
     margin-bottom: var(--space-4);
     font-family: var(--font-display);
     font-size: 1.4rem;
-    font-weight: 800;
+    font-weight: 900;
 }
 
 .footer-section h3 {
@@ -741,7 +763,7 @@ h6 {
     color: var(--color-text);
     text-decoration: none;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 900;
     padding: 2px 4px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
@@ -1285,40 +1307,8 @@ h6 {
     }
 }
 
-@media (max-width: 768px) {
-    :root {
-        --nav-h: 64px;
-    }
-
-    .container {
-        padding: 0 var(--space-4);
-    }
-
-    .section {
-        padding: var(--space-16) 0;
-    }
-
-    .nav-container {
-        gap: var(--space-2);
-        padding: 0 var(--space-4);
-    }
-
-    .logo {
-        gap: var(--space-2);
-        font-size: 1.15rem;
-    }
-
-    .logo-img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .theme-toggle {
-        --toggle-w: 58px;
-        --toggle-h: 32px;
-        --thumb: 26px;
-    }
-
+/* Menu burger : seuil repris dans initNavigation (common.js) */
+@media (max-width: 1080px) {
     .nav-links {
         position: fixed;
         top: var(--nav-h);
@@ -1379,6 +1369,41 @@ h6 {
 
     .mobile-menu.active span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --nav-h: 64px;
+    }
+
+    .container {
+        padding: 0 var(--space-4);
+    }
+
+    .section {
+        padding: var(--space-16) 0;
+    }
+
+    .nav-container {
+        gap: var(--space-2);
+        padding: 0 var(--space-4);
+    }
+
+    .logo {
+        gap: var(--space-2);
+        font-size: 1.15rem;
+    }
+
+    .logo-img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .theme-toggle {
+        --toggle-w: 58px;
+        --toggle-h: 32px;
+        --thumb: 26px;
     }
 
     .footer-bottom {

@@ -199,7 +199,7 @@ const eventData = {
         reservation: '',
         description: `
             <br />
-            <p>Les Nuits de la Casbah vous invitent à une soirée exceptionnelle dédiée au chaâbi algérien, portée par deux concerts complets de Tarik Ayad et Kamel Aziz, sous la présentation du comédien Hicham Mesbah.</p>
+            <p>Les Nuits de la Casbah vous invitent à une soirée exceptionnelle dédiée au chaâbi algérien, portée par deux concerts complets de Tarik Ayad et Kamel Aziz, sous la présentation du comédien Hichem Mesbah.</p>
             <p>Une immersion musicale entre tradition, émotion et authenticité, au cœur de l’âme algéroise.</p><br />
             <h3>Tarik Ayad - Premier concert</h3><br />
             <p>Originaire de Béjaïa, <strong>Tarik Ayad</strong> est un artiste chanteur profondément ancré dans la tradition du chaâbi algérien, héritier de l’école du maître <strong>El Hachemi Guerouabi</strong>.</p><br />
@@ -212,9 +212,9 @@ const eventData = {
         `,
         program: [
             { time: '18h30', title: 'Ouverture des portes', description: 'Le public s’installe, les retrouvailles commencent, l’atmosphère se charge déjà de nostalgie et de fête.' },
-            { time: '19h20', title: 'Entrée du Maître de Cérémonie : Hicham Mesbah', description: 'Présentation officielle Des Nuits de la Casbah, mise en lumière des artistes et lancement de la soirée. Un moment de partage pour plonger le public dans l’univers du chaâbi.' },
+            { time: '19h20', title: 'Entrée du Maître de Cérémonie : Hichem Mesbah', description: 'Présentation officielle Des Nuits de la Casbah, mise en lumière des artistes et lancement de la soirée. Un moment de partage pour plonger le public dans l’univers du chaâbi.' },
             { time: '19h30', title: 'Concert 1 : Tarik AYAD', description: 'Héritier du maître El Hachemi Guerouabi, Tarik AYAD nous fera voyager au cœur d’Alger et de ses traditions, porté par une voix envoûtante et des rythmes.' },
-            { time: '21h00', title: 'Retour de Hicham Mesbah', description: 'Présentation de la seconde partie de la soirée et introduction de l’artiste' },
+            { time: '21h00', title: 'Retour de Hichem Mesbah', description: 'Présentation de la seconde partie de la soirée et introduction de l’artiste' },
             { time: '21h05', title: 'Concert 2 : Kamel Aziz', description: 'Héritier du légendaire Amar Ezzahi, Kamel Aziz nous transporte avec ses mélodies profondes et son univers riche en émotions, fidèle à la grande tradition du chaâbi algérois.' },
             { time: '22h30', title: 'Clôture de la soirée', description: 'Une fin en beauté, entre communion, nostalgie et fête. Une nuit qui restera gravée dans les mémoires.' }
         ],

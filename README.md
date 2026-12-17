@@ -22,7 +22,9 @@ euromag-fusion/
 │   │   ├── script.js       # Scripts page d'accueil
 │   │   ├── script-event-details.js # Scripts détails concerts
 │   │   └── 404.js          # Scripts page 404
+│   ├── fonts/             # Outfit (police variable) et sa licence
 │   └── img/               # Images et assets visuels
+│       ├── casbah/        # Logo et photos des Nuits de la Casbah
 │       └── concerts/      # Un dossier par concert : affiche, bannière, photos
 └── README.md              # Documentation du projet
 ```
@@ -32,6 +34,7 @@ euromag-fusion/
 ### Page d'accueil (`index.html`)
 - Présentation de l'association Euromag Fusion
 - Section "À propos" avec mission, vision et valeurs
+- Section « Les Nuits de la Casbah » : logo, Hichem Mesbah, prochaine soirée et soirées passées
 - Concerts passés en scène : concert actif au centre, frise des dates, défilement automatique
 - Section concerts à venir avec newsletter
 - Formulaire de contact
@@ -50,7 +53,7 @@ euromag-fusion/
 - **CSS3** : Flexbox, Grid, animations CSS
 - **JavaScript ES6+** : Modules, async/await, destructuring
 - **Font Awesome** : Icônes
-- **Google Fonts** : Typographies (Syne pour les titres, DM Sans pour le texte)
+- **Outfit** (licence libre OFL) : titres et textes, hébergée dans `assets/fonts/`
 
 ### Frameworks et bibliothèques
 - Vanilla JavaScript (pas de framework frontend)
@@ -103,7 +106,7 @@ const eventData = {
 - Images WebP avec fallback
 - Lazy loading des images
 - Minification CSS/JS (à implémenter)
-- Optimisation des fonts Google
+- Police auto-hébergée en WOFF2, réduite aux caractères latins
 
 ### SEO
 - Métadonnées Open Graph et Twitter Cards
@@ -149,6 +152,7 @@ Aucune configuration backend requise. Le site est entièrement statique.
 1. Créer un dossier `assets/img/concerts/AAAA-MM-artiste/` avec `affiche.webp` (carte de l'accueil et version mobile), `banniere.webp` (page du concert) et les photos `photo-01.webp`, `photo-02.webp`…
 2. Mettre à jour `eventData` dans `script-event-details.js`
 3. Créer la carte événement dans `index.html`
+4. Pour une Nuit de la Casbah : mettre à jour le bloc `.casbah-next` (prochaine soirée) et la liste « Revivez les soirées » dans `index.html`
 
 ### Bannières des pages concert
 | Version | Champ dans `eventData` | Dimensions | Zone sûre (contenu important) |

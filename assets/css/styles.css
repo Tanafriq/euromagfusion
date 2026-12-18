@@ -166,26 +166,29 @@
 .hero-visual {
     position: relative;
     justify-self: center;
-    width: min(100%, 440px);
+    width: min(100%, 400px);
     animation: archIn 1.2s var(--ease-out) 0.2s backwards;
 }
 
+/* L'illustration porte déjà son arche dorée : cadre rectangulaire au ratio
+   exact du dessin pour ne rien rogner (mosaïques des coins, pointe de l'arche). */
 .hero-arch {
-    aspect-ratio: 4 / 5;
-    border-radius: 999px 999px var(--radius-2xl) var(--radius-2xl);
+    aspect-ratio: 960 / 1418;
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-xl);
     outline: 1px solid var(--color-border);
     outline-offset: 10px;
 }
 
-/* Seconde arche décalée, en filet */
+/* Second cadre décalé, en filet */
 .hero-visual::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    aspect-ratio: 960 / 1418;
     z-index: -1;
     border: 2px solid var(--color-secondary);
-    border-radius: 999px 999px var(--radius-2xl) var(--radius-2xl);
+    border-radius: var(--radius-lg);
     transform: translate(22px, 22px);
     opacity: 0.55;
 }
@@ -205,11 +208,12 @@
     animation: spinSlow 60s linear infinite;
 }
 
-/* Carte « Prochain concert » posée sur l'arche */
+/* Carte « Prochain concert » à cheval sur le bas du cadre : elle ne recouvre
+   que le socle doré du dessin, pas la musicienne ni l'oud. */
 .hero-next {
     position: absolute;
-    left: -14%;
-    bottom: 9%;
+    left: -22%;
+    bottom: -11%;
     z-index: 3;
     display: grid;
     gap: 2px;
@@ -1905,8 +1909,15 @@
         width: min(80%, 380px);
     }
 
+    /* Sous l'illustration, en simple chevauchement du socle doré :
+       la musicienne et l'oud restent entièrement visibles. */
     .hero-next {
-        left: -8%;
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: max-content;
+        max-width: 92%;
+        margin: calc(var(--space-6) * -1) auto 0;
         text-align: left;
     }
 
@@ -1955,14 +1966,6 @@
 
     .hero-visual::before {
         transform: translate(12px, 12px);
-    }
-
-    .hero-next {
-        left: 50%;
-        bottom: -8%;
-        width: max-content;
-        max-width: 92%;
-        translate: -50% 0;
     }
 
     .marquee {

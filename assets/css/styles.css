@@ -475,7 +475,7 @@
     margin-top: var(--space-6);
 }
 
-/* Couleurs propres aux valeurs (rouge, violet, turquoise, orange), en dégradé,
+/* Couleurs propres aux valeurs (rouge, bleu, vert jade, orange), en dégradé,
    texte blanc ; identiques en thème clair et sombre */
 .genre-tag {
     padding: var(--space-3) var(--space-4);
@@ -494,11 +494,11 @@
 }
 
 .genre-tag:nth-child(2) {
-    background: linear-gradient(135deg, #9B59B6, #8E44AD);
+    background: linear-gradient(135deg, #2F5BD3, #17359A);
 }
 
 .genre-tag:nth-child(3) {
-    background: linear-gradient(135deg, #1ABC9C, #16A085);
+    background: linear-gradient(135deg, #00866F, #006B59);
 }
 
 .genre-tag:nth-child(4) {
@@ -513,19 +513,19 @@
 /* --------------------------------------------------------------------------
    LES NUITS DE LA CASBAH
    Section toujours sombre : la photo, prise sur fond noir, se fond dans la page.
-   En bas, le dégradé mène aux soirées : noir, bleu nuit, puis violet de la marque.
-   Le violet #51358A est trop sombre pour du texte sur fond noir : les titres et
-   le bouton prennent sa version claire #A78BFA (celle du thème sombre). Le logo est en #F39C12.
+   En bas, le dégradé mène aux soirées : noir, bleu nuit, puis bleu de la marque.
+   Le bleu #17359A est trop sombre pour du texte sur fond noir : les titres et
+   le bouton prennent sa version claire #7EA2FF (celle du thème sombre). Le logo est en #F39C12.
    -------------------------------------------------------------------------- */
 .casbah {
-    --dusk: 22rem; /* hauteur du passage bleu nuit vers violet */
-    --casbah-violet: #51358A;
-    --color-primary: #A78BFA;
-    --color-on-primary: #15111F;
+    --dusk: 22rem; /* hauteur du passage bleu nuit vers bleu */
+    --casbah-blue: #17359A;
+    --color-primary: #7EA2FF;
+    --color-on-primary: #0A1326;
     --color-text: #FFFFFF;
-    --color-muted-ink: #D6D1EA;
+    --color-muted-ink: #D2DCEE;
     --color-border: rgb(255 255 255 / 0.18);
-    --color-focus: #A78BFA;
+    --color-focus: #7EA2FF;
     color: var(--color-text);
     position: relative;
     isolation: isolate;
@@ -608,7 +608,7 @@
 
 .casbah-nights {
     position: relative;
-    background: linear-gradient(var(--brand-night), var(--casbah-violet) var(--dusk));
+    background: linear-gradient(var(--brand-night), var(--casbah-blue) var(--dusk));
 }
 
 /* Le bleu nuit monte du bas de la présentation, derrière le texte et la photo */
@@ -618,7 +618,7 @@
     inset: auto 0 100%;
     z-index: -1;
     height: 20rem;
-    background: linear-gradient(#000000, #070020 45%, var(--brand-night));
+    background: linear-gradient(#000000, #020A26 45%, var(--brand-night));
 }
 
 .casbah-nights-inner {
@@ -637,7 +637,7 @@
     border-radius: var(--radius-md);
 }
 
-/* La marge garde la liste sous le dégradé, sur le violet plein */
+/* La marge garde la liste sous le dégradé, sur le bleu plein */
 .casbah-editions {
     --color-focus: #FFFFFF;
     margin-top: calc(var(--dusk) - var(--space-12));
@@ -677,7 +677,7 @@
 .casbah-edition-meta {
     display: block;
     margin-top: var(--space-1);
-    color: #E4DEF5;
+    color: #DCE5F4;
     font-weight: 500;
 }
 
@@ -1081,18 +1081,18 @@
 .events-past {
     /* Toujours sombre, quel que soit le thème */
     --color-primary: #F0B45A;
-    --color-on-primary: #15111F;
+    --color-on-primary: #0A1326;
     --color-secondary: #F0B45A;
     --color-secondary-ink: #F0B45A;
-    --color-text: #F7F3FF;
-    --color-muted-ink: #CFC8DE;
+    --color-text: #F1F5FF;
+    --color-muted-ink: #C9D3E4;
     --color-focus: #F0B45A;
     color: var(--color-text);
     position: relative;
     isolation: isolate;
     margin-top: var(--space-20);
     padding: var(--space-10) 0 var(--space-8);
-    background: linear-gradient(#15111F, #33205C);
+    background: linear-gradient(#0A1326, #0E3350);
     overflow: hidden;
     --poster: clamp(260px, min(74vw, 52vh), 560px); /* largeur de l'affiche active */
     --poster-y: calc(7.25rem + var(--poster) * 0.35); /* son centre, depuis le haut de la scène */
@@ -1101,7 +1101,7 @@
         rgb(0 0 0 / 0.85) 354deg, #000);
 }
 
-/* Lumière de scène, en mode « screen » pour rester dorée sur le violet au lieu de brunir.
+/* Lumière de scène, en mode « screen » pour rester dorée sur le bleu au lieu de brunir.
    ::before : le faisceau, aux bords progressifs. ::after : la lampe en haut, puis le halo
    derrière l'affiche active. */
 .events-past::before,
@@ -1265,7 +1265,7 @@
 
     /* Hors du faisceau, l'affiche reste dans la pénombre */
     .events-track.is-stage .event-image::after {
-        background: #15111F;
+        background: #0A1326;
         opacity: calc(var(--d) * 0.35);
         transition: opacity 700ms var(--ease-out);
     }

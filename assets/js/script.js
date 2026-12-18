@@ -30,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #51358A; font-size: 24px; font-weight: bold;');
-    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #087F95; font-size: 14px;');
+    console.log('%c🎭 Bienvenue sur Euromag Fusion!', 'color: #17359A; font-size: 24px; font-weight: bold;');
+    console.log('%cSite développé par SL avec ❤️ pour promouvoir la culture algérienne', 'color: #007A66; font-size: 14px;');
 });
 
 function getYouTubeId(url) {

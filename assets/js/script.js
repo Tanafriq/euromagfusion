@@ -8,6 +8,7 @@ const BUTTON_RESET_DELAY = 3000;
 // ==================== DOM CONTENT LOADED ====================
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTitle();
+    initStageLights();
     initEventCardsReveal();
     initPastConcerts();
     initContactForm();
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initYassirNotes();
     initHeroNextConcert();
     initMarquee();
+    initMarqueeVelocity();
 
     ModalManager.register('videoModal', {
         onOpen: (modal, trigger) => {
@@ -69,6 +71,175 @@ function initHeroTitle() {
     });
 
     setTimeout(() => heroTitle.classList.add('is-revealed'), 300);
+}
+
+// Projecteurs de scène : deux faisceaux (or et jade) accrochés en haut du hero.
+// Ils visent le pointeur avec chacun leur inertie ; un appui long les resserre.
+// Sans souris, ils balaient doucement le titre. Mouvement réduit : immobiles, sur le titre.
+function initStageLights() {
+    const hero = document.querySelector('.hero');
+    const title = hero?.querySelector('.hero-title');
+    if (!hero || !title) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const lights = [
+        { key: 'gold', sourceX: 0.08, offsetX: -60, ease: 0.09, phase: 0 },
+        { key: 'jade', sourceX: 0.9, offsetX: 60, ease: 0.06, phase: Math.PI * 0.8 }
+    ].map(light => ({
+        ...light,
+        el: hero.querySelector(`.stage-light--${light.key}`),
+        pool: hero.querySelector(`.stage-pool--${light.key}`),
+        aim: null
+    }));
+    if (lights.some(light => !light.el || !light.pool)) return;
+
+    const SPREAD = { normal: 14, focus: 7 };   // demi-ouverture du faisceau, en degrés
+    const POWER = { normal: 0.85, focus: 1 };
+    let pointer = null;          // position du pointeur dans le hero
+    let lastMove = 0;
+    let focus = 0, focusTarget = 0;
+    let frame = null;
+    let visible = true;
+
+    // Point visé par défaut : le cœur du titre
+    const titleTarget = (heroBox) => {
+        const box = title.getBoundingClientRect();
+        return { x: box.left - heroBox.left + box.width * 0.5, y: box.top - heroBox.top + box.height * 0.55 };
+    };
+
+    const render = (time) => {
+        frame = null;
+        const heroBox = hero.getBoundingClientRect();
+        const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+        const home = titleTarget(heroBox);
+        const idle = !pointer || time - lastMove > 2500;
+
+        focus += (focusTarget - focus) * 0.12;
+        const spread = SPREAD.normal + (SPREAD.focus - SPREAD.normal) * focus;
+        const power = POWER.normal + (POWER.focus - POWER.normal) * focus;
+
+        lights.forEach((light) => {
+            const source = { x: heroBox.width * light.sourceX, y: navH + 6 };
+
+            let target;
+            if (reducedMotion) {
+                target = { x: home.x + light.offsetX, y: home.y };
+            } else if (idle) {
+                // Balayage lent et irrégulier autour du titre
+                const t = time / 1000;
+                target = {
+                    x: home.x + light.offsetX + Math.sin(t * 0.45 + light.phase) * heroBox.width * 0.12,
+                    y: home.y + Math.sin(t * 0.7 + light.phase) * 60
+                };
+            } else {
+                target = { x: pointer.x + light.offsetX * (1 - focus), y: pointer.y };
+            }
+
+            if (!light.aim || reducedMotion) light.aim = { ...target };
+            light.aim.x += (target.x - light.aim.x) * light.ease;
+            light.aim.y += (target.y - light.aim.y) * light.ease;
+
+            const dx = light.aim.x - source.x;
+            const dy = Math.max(40, light.aim.y - source.y);
+            const angle = Math.atan2(dx, dy) * 180 / Math.PI;
+            const distance = Math.hypot(dx, dy);
+
+            const el = light.el.style;
+            el.setProperty('--sx', `${source.x}px`);
+            el.setProperty('--sy', `${source.y}px`);
+            el.setProperty('--angle', `${(-angle).toFixed(2)}deg`);
+            el.setProperty('--len', `${Math.round(distance * 1.35)}px`);
+            el.setProperty('--spread', `${spread.toFixed(2)}deg`);
+            el.setProperty('--power', power.toFixed(3));
+
+            const pool = light.pool.style;
+            pool.setProperty('--tx', `${light.aim.x}px`);
+            pool.setProperty('--ty', `${light.aim.y}px`);
+            // La flaque s'élargit avec la distance et se resserre avec le faisceau
+            pool.setProperty('--pool-w', `${Math.round(distance * Math.tan(spread * Math.PI / 180) * 2.6 + 120)}px`);
+            pool.setProperty('--power', power.toFixed(3));
+
+        });
+
+        if (!reducedMotion && visible && !document.hidden) frame = requestAnimationFrame(render);
+    };
+
+    const start = () => {
+        if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    // Allumage l'un après l'autre, avec un léger grésillement (CSS)
+    lights.forEach((light, index) => {
+        setTimeout(() => {
+            light.el.classList.add('is-on');
+            light.pool.classList.add('is-on');
+        }, reducedMotion ? 0 : 500 + index * 450);
+    });
+
+    if (finePointer && !reducedMotion) {
+        hero.addEventListener('pointermove', (e) => {
+            const box = hero.getBoundingClientRect();
+            pointer = { x: e.clientX - box.left, y: e.clientY - box.top };
+            lastMove = performance.now();
+            start();
+        });
+        hero.addEventListener('pointerleave', () => {
+            pointer = null;
+            focusTarget = 0;
+        });
+        hero.addEventListener('pointerdown', (e) => {
+            // Pas de mise au point sur les liens et boutons : le clic garde son rôle habituel
+            if (e.button !== 0 || e.target.closest('a, button')) return;
+            focusTarget = 1;
+            hero.classList.add('has-focused');
+            start();
+        });
+        window.addEventListener('pointerup', () => { focusTarget = 0; });
+    }
+
+    if (reducedMotion) {
+        render(0);
+        window.addEventListener('resize', () => render(0));
+        return;
+    }
+
+    // On ne calcule rien quand le hero n'est plus à l'écran ou que l'onglet est caché
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+    }).observe(hero);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) start();
+    });
+    start();
+}
+
+// Bandeau défilant : s'incline selon la vitesse de défilement, puis se redresse.
+function initMarqueeVelocity() {
+    const marquee = document.querySelector('.marquee');
+    if (!marquee || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const MAX_SKEW = 10; // degrés
+    let lastY = window.scrollY;
+    let skew = 0;
+    let frame = null;
+
+    const tick = () => {
+        const y = window.scrollY;
+        const target = Math.max(-MAX_SKEW, Math.min(MAX_SKEW, (y - lastY) * 0.8));
+        lastY = y;
+        // Lissage : on rejoint la cible progressivement
+        skew += (target - skew) * 0.2;
+        marquee.style.setProperty('--marquee-skew', `${skew.toFixed(2)}deg`);
+        frame = Math.abs(skew) > 0.05 || target !== 0 ? requestAnimationFrame(tick) : null;
+        if (!frame) marquee.style.setProperty('--marquee-skew', '0deg');
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!frame) frame = requestAnimationFrame(tick);
+    }, { passive: true });
 }
 
 // ==================== EVENT CARDS ====================

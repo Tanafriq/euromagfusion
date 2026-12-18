@@ -5,20 +5,33 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   0. POLICE
-   Outfit, libre et gratuite, y compris pour un usage commercial (licence OFL, voir
-   assets/fonts/OFL.txt). Un seul fichier variable pour toutes les graisses.
-   size-adjust l'agrandit un peu ; ascent/descent centrent le texte dans les boutons.
+   0. POLICES
+   Syne pour les titres, DM Sans pour le texte (celles de la branche refonte-visuelle).
+   Libres et gratuites, y compris pour un usage commercial (licence OFL, voir
+   assets/fonts/OFL-*.txt). Fichiers variables, sous-ensemble latin (français compris).
    -------------------------------------------------------------------------- */
 @font-face {
-    font-family: 'Outfit';
-    src: url('../fonts/outfit-variable.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'Syne';
+    src: url('../fonts/syne-variable.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
     font-display: swap;
-    size-adjust: 107%;
-    ascent-override: 84%;
-    descent-override: 14%;
-    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/dm-sans-variable.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/dm-sans-italic-variable.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-style: italic;
+    font-display: swap;
 }
 
 *,
@@ -96,8 +109,8 @@
     --space-24: 6rem;
 
     /* Typographie */
-    --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
-    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
     /* Mouvement */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -477,8 +490,11 @@ h6 {
 /* Nom du site en capitales (barre de navigation et pied de page) ; le texte
    source reste « Euromag Fusion » pour les lecteurs d'écran. */
 .logo-text {
+    /* Syne s'élargit beaucoup en 800 : 700 garde le nom sur une ligne à côté du menu */
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
 .nav-links {

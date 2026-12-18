@@ -22,7 +22,7 @@ euromag-fusion/
 │   │   ├── script.js       # Scripts page d'accueil
 │   │   ├── script-event-details.js # Scripts détails concerts
 │   │   └── 404.js          # Scripts page 404
-│   ├── fonts/             # Outfit (police variable) et sa licence
+│   ├── fonts/             # Syne et DM Sans (polices variables) et leurs licences
 │   └── img/               # Images et assets visuels
 │       ├── casbah/        # Logo et photos des Nuits de la Casbah
 │       └── concerts/      # Un dossier par concert : affiche, bannière, photos
@@ -53,7 +53,7 @@ euromag-fusion/
 - **CSS3** : Flexbox, Grid, animations CSS
 - **JavaScript ES6+** : Modules, async/await, destructuring
 - **Font Awesome** : Icônes
-- **Outfit** (licence libre OFL) : titres et textes, hébergée dans `assets/fonts/`
+- **Syne** (titres) et **DM Sans** (textes), licence libre OFL, hébergées dans `assets/fonts/`
 
 ### Frameworks et bibliothèques
 - Vanilla JavaScript (pas de framework frontend)

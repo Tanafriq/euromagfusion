@@ -46,6 +46,31 @@
     color: #FFFFFF;
 }
 
+/* Apparition des titres : les deux parties arrivent de côtés opposés en se défloutant */
+.js .section-header[data-reveal] .title-accent,
+.js .section-header[data-reveal] .title-main {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.8s var(--ease-out) 0.1s, translate 1s var(--ease-out) 0.1s, filter 0.9s var(--ease-out) 0.1s;
+}
+
+.js .section-header[data-reveal] .title-accent {
+    translate: -0.7em 0;
+}
+
+.js .section-header[data-reveal] .title-main {
+    translate: 0.7em 0;
+    transition-delay: 0.25s;
+}
+
+.js .section-header.is-visible .title-accent,
+.js .section-header.is-visible .title-main {
+    opacity: 1;
+    filter: none;
+    translate: none;
+}
+
 .section-intro {
     max-width: 56ch;
     color: var(--color-muted-ink);
@@ -55,7 +80,35 @@
 /* --------------------------------------------------------------------------
    HERO
    -------------------------------------------------------------------------- */
+/* Le hero est une scène plongée dans le noir, quel que soit le thème :
+   les projecteurs ne se voient que dans l'obscurité. On y reprend les couleurs du mode sombre. */
 .hero {
+    color-scheme: dark;
+    --color-bg: #0A1326;
+    --color-surface: #132241;
+    --color-primary: #7EA2FF;
+    --color-secondary: #2DD4A7;
+    --color-accent: #F0B45A;
+    --color-text: #F1F5FF;
+    --color-muted: #A8B5CC;
+    --color-on-primary: #0A1326;
+    --color-on-secondary: #0A1326;
+    --color-on-accent: #0A1326;
+    --color-muted-ink: var(--color-muted);
+    --color-secondary-ink: var(--color-secondary);
+    --color-card: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+    --color-border: color-mix(in srgb, var(--color-muted) 18%, transparent);
+    --color-border-strong: color-mix(in srgb, var(--color-muted) 36%, transparent);
+    --color-focus: var(--color-secondary);
+    --zellige-opacity: 0.05;
+    --shadow-lg: 0 18px 40px -16px rgb(0 0 0 / 0.7);
+    --shadow-xl: 0 30px 60px -24px rgb(0 0 0 / 0.8);
+
+    background:
+        radial-gradient(ellipse 90% 45% at 50% 105%, #14244F, transparent 70%),
+        var(--color-bg);
+    color: var(--color-text);
+
     position: relative;
     display: flex;
     align-items: center;
@@ -63,6 +116,8 @@
     min-height: 100svh;
     padding: calc(var(--nav-h) + var(--space-12)) 0 var(--space-16);
     overflow: hidden;
+    /* clip rogne pareil sans créer de conteneur de défilement (sinon la sortie au scroll ne se déclenche pas) */
+    overflow: clip;
 }
 
 .hero-inner {
@@ -77,46 +132,23 @@
     z-index: 2;
 }
 
-.hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-6);
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-full);
-    background: var(--color-card);
-    color: var(--color-text);
-    font-size: 0.9rem;
-    font-weight: 600;
-    animation: fadeInUp 0.9s var(--ease-out) 0.1s backwards;
-}
-
 .hero-title {
     margin-bottom: var(--space-6);
-    font-size: clamp(2.8rem, 7vw, 6rem);
-    font-weight: 900;
-    line-height: 0.95;
+    /* Phrase en Syne capitales, très large : taille calée pour tenir en 4 lignes dans sa colonne */
+    font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.02;
     text-transform: uppercase;
     letter-spacing: -0.04em;
-    color: #000000;
-    perspective: 1000px;
-}
-
-:root[data-theme="dark"] .hero-title {
+    /* Blanc dans les deux thèmes : le hero est désormais une scène sombre */
     color: #FFFFFF;
+    perspective: 1000px;
 }
 
 /* Lettres générées par script.js (animation d'entrée lettre par lettre) */
 .hero-title .word {
     display: inline-block;
     white-space: nowrap;
-}
-
-/* « Fusion » : sur sa propre ligne */
-.hero-title .word:last-child {
-    display: block;
-    width: fit-content;
 }
 
 .hero-title .letter {
@@ -130,6 +162,128 @@
 .hero-title.is-revealed .letter {
     opacity: 1;
     transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   PROJECTEURS DE SCÈNE
+   script.js place chaque projecteur (--sx, --sy), l'oriente vers sa cible (--angle),
+   règle sa portée (--len), l'ouverture du faisceau (--spread) et sa puissance (--power).
+   -------------------------------------------------------------------------- */
+.stage-lights {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stage-light--gold,
+.stage-pool--gold {
+    --beam: 255 214 150;
+}
+
+.stage-light--jade,
+.stage-pool--jade {
+    --beam: 45 212 167;
+}
+
+.stage-light {
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: var(--sx, -999px) var(--sy, -999px);
+    opacity: 0;
+}
+
+.stage-light.is-on {
+    opacity: 1;
+    animation: lampFlicker 0.7s steps(1, end);
+}
+
+.stage-light-cone {
+    position: absolute;
+    top: 0;
+    left: calc(var(--len, 600px) * -1);
+    width: calc(var(--len, 600px) * 2);
+    height: var(--len, 600px);
+    transform-origin: 50% 0;
+    rotate: var(--angle, 0deg);
+    background:
+        conic-gradient(from calc(180deg - var(--spread, 11deg)) at 50% 0,
+            transparent,
+            rgb(var(--beam) / 0.22) calc(var(--spread, 11deg) * 0.35),
+            rgb(var(--beam) / 0.75) var(--spread, 11deg),
+            rgb(var(--beam) / 0.22) calc(var(--spread, 11deg) * 1.65),
+            transparent calc(var(--spread, 11deg) * 2),
+            transparent);
+    opacity: var(--power, 0.85);
+    mix-blend-mode: plus-lighter;
+    filter: blur(6px);
+    /* Le faisceau s'éteint en s'éloignant, traversé d'une brume qui dérive lentement */
+    -webkit-mask: linear-gradient(#000 30%, rgb(0 0 0 / 0.6) 74%, transparent 100%), var(--stage-haze) 0 0 / 420px 420px;
+    mask: linear-gradient(#000 30%, rgb(0 0 0 / 0.6) 74%, transparent 100%), var(--stage-haze) 0 0 / 420px 420px;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    animation: hazeDrift 24s linear infinite;
+}
+
+.stage-light-source {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFFFF 0 28%, rgb(var(--beam)) 52%, transparent 74%);
+    box-shadow: 0 0 22px 8px rgb(var(--beam) / 0.55), 0 0 60px 20px rgb(var(--beam) / 0.2);
+}
+
+/* Flaque de lumière ovale là où le faisceau touche la scène */
+.stage-pool {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--pool-w, 520px);
+    aspect-ratio: 2.4;
+    translate: calc(var(--tx, -999px) - 50%) calc(var(--ty, -999px) - 50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(var(--beam) / 0.5), rgb(var(--beam) / 0.18) 55%, transparent);
+    opacity: 0;
+    mix-blend-mode: plus-lighter;
+    filter: blur(8px);
+    transition: opacity 0.6s var(--ease-out);
+}
+
+.stage-pool.is-on {
+    opacity: var(--power, 0.85);
+    transition: none;
+}
+
+/* Brume : bruit fractal (SVG) utilisé comme masque du faisceau */
+.hero {
+    --stage-haze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Mode d'emploi discret, seulement avec une souris ; disparaît au premier clic */
+.stage-cue {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .stage-cue {
+        display: block;
+        margin-top: var(--space-6);
+        color: var(--color-muted);
+        font-size: 0.8rem;
+        letter-spacing: 0.02em;
+        pointer-events: none;
+        animation: fadeInUp 0.9s var(--ease-out) 2.6s backwards;
+        transition: opacity 0.6s var(--ease-out);
+    }
+
+    .hero.has-focused .stage-cue {
+        opacity: 0;
+    }
 }
 
 .hero-subtitle {
@@ -152,8 +306,26 @@
 .hero-visual {
     position: relative;
     justify-self: center;
-    width: min(100%, 400px);
+    /* Largeur bornée par la hauteur d'écran : l'arche (ratio 1,48) et la carte
+       « Prochain concert » qui dépasse dessous tiennent toutes deux sans défiler. */
+    width: min(100%, 400px, max(260px, calc((100svh - var(--nav-h) - 96px) / 1.66)));
     animation: archIn 1.2s var(--ease-out) 0.2s backwards;
+}
+
+/* Parallaxe au défilement (navigateurs récents) : l'illustration descend moins vite
+   que le texte, l'étoile tourne au rythme du scroll. */
+@supports (animation-timeline: scroll()) {
+    .hero-visual {
+        animation: archIn 1.2s var(--ease-out) 0.2s backwards, heroParallax linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 100vh;
+    }
+
+    .hero-visual .hero-orbit {
+        animation: orbitScroll linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120vh;
+    }
 }
 
 /* L'illustration porte déjà son arche dorée : cadre rectangulaire au ratio
@@ -214,7 +386,21 @@
     text-decoration: none;
     box-shadow: var(--shadow-lg);
     transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-    animation: floatY 6s ease-in-out infinite;
+    /* Entre en dernier, une fois le titre et l'illustration posés, puis flotte */
+    animation: cardIn 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) 1.5s backwards,
+        floatY 6s ease-in-out 2.4s infinite;
+}
+
+/* Deux ondes lumineuses autour de la carte à son arrivée, pour attirer l'œil */
+.hero-next::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 2px solid var(--color-secondary);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: cardRing 1.4s var(--ease-out) 2.3s 2;
 }
 
 .hero-next:hover {
@@ -316,6 +502,8 @@
     align-items: center;
     flex-shrink: 0;
     list-style: none;
+    /* Inclinaison proportionnelle à la vitesse de défilement (script.js) */
+    transform: skewX(var(--marquee-skew, 0deg));
 }
 
 .marquee-list li {
@@ -1870,6 +2058,72 @@
     }
 }
 
+@keyframes lampFlicker {
+    0% {
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    22% {
+        opacity: 0.2;
+    }
+
+    34% {
+        opacity: 1;
+    }
+
+    46% {
+        opacity: 0.5;
+    }
+
+    60% {
+        opacity: 1;
+    }
+}
+
+@keyframes hazeDrift {
+    to {
+        -webkit-mask-position: 0 0, 420px 840px;
+        mask-position: 0 0, 420px 840px;
+    }
+}
+
+@keyframes heroParallax {
+    to {
+        translate: 0 6vh;
+    }
+}
+
+@keyframes orbitScroll {
+    to {
+        rotate: 200deg;
+        scale: 1.15;
+    }
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        translate: -48px 0;
+        scale: 0.92;
+    }
+}
+
+@keyframes cardRing {
+    from {
+        opacity: 0.9;
+        scale: 1;
+    }
+
+    to {
+        opacity: 0;
+        scale: 1.12;
+    }
+}
+
 @keyframes floatY {
 
     0%,
@@ -1929,9 +2183,13 @@
         align-items: center;
     }
 
-    .hero-subtitle,
-    .hero-title .word:last-child {
+    .hero-subtitle {
         margin-inline: auto;
+    }
+
+    /* Une seule colonne : le titre suit la largeur de l'écran */
+    .hero-title {
+        font-size: clamp(1.5rem, 5.6vw, 2.6rem);
     }
 
     .hero-actions {
@@ -1993,7 +2251,7 @@
         padding-top: calc(var(--nav-h) + var(--space-10));
     }
 
-    .hero-orbit {
+    .hero-visual .hero-orbit {
         right: -12%;
     }
 
@@ -2138,6 +2396,32 @@
         opacity: 1;
         transform: none;
     }
+
+    .stage-light.is-on,
+    .stage-light-cone {
+        animation: none;
+    }
+
+    .stage-cue {
+        display: none;
+    }
+
+    .hero-visual,
+    .hero-visual .hero-orbit,
+    .hero-next::after {
+        animation: none !important;
+    }
+
+    .marquee-list {
+        transform: none;
+    }
+
+    .js .section-header[data-reveal] .title-accent,
+    .js .section-header[data-reveal] .title-main {
+        opacity: 1;
+        filter: none;
+        translate: none;
+    }
 }
 
 /* Impression */
@@ -2158,6 +2442,11 @@
     .hero-title .letter {
         opacity: 1;
         transform: none;
+    }
+
+    .stage-lights,
+    .stage-cue {
+        display: none;
     }
 
     .section {

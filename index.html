@@ -36,7 +36,8 @@
             root.dataset.theme = theme;
         })();
     </script>
-    <link rel="preload" href="./assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/syne-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link rel="stylesheet" href="./assets/css/common.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
@@ -120,10 +121,18 @@
 
     <main id="main">
         <section class="hero zellige-watermark" id="accueil">
+            <!-- Deux projecteurs de scène qui visent le pointeur (script.js) -->
+            <div class="stage-lights" aria-hidden="true">
+                <span class="stage-pool stage-pool--gold"></span>
+                <span class="stage-pool stage-pool--jade"></span>
+                <span class="stage-light stage-light--gold"><span class="stage-light-cone"></span><span
+                        class="stage-light-source"></span></span>
+                <span class="stage-light stage-light--jade"><span class="stage-light-cone"></span><span
+                        class="stage-light-source"></span></span>
+            </div>
             <div class="container hero-inner">
                 <div class="hero-content">
-                    <p class="hero-eyebrow">Culture &amp; musique algérienne à Paris</p>
-                    <h1 class="hero-title">Euromag Fusion</h1>
+                    <h1 class="hero-title">La musique algérienne sur les plus belles scènes de Paris</h1>
                     <p class="hero-subtitle">Un espace de rencontres et de découvertes où les cultures se rassemblent,
                         s'expriment et s'illuminent. À travers nos événements, nous vous invitons à partager des
                         moments uniques et à explorer la richesse d'un patrimoine en mouvement.</p>
@@ -132,6 +141,8 @@
                                 class="btn-arrow" aria-hidden="true">→</span></a>
                         <a href="#casbah" class="btn btn-ghost">Les Nuits de la Casbah</a>
                     </div>
+                    <p class="stage-cue" aria-hidden="true">Bougez la souris pour orienter les projecteurs, maintenez
+                        le clic pour les resserrer.</p>
                 </div>
                 <div class="hero-visual">
                     <div class="hero-orbit" aria-hidden="true"></div>
@@ -850,7 +861,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <span id="current-year"></span> Euromag Fusion. Tous droits réservés.</p>
+                <p>&copy; <span id="current-year"></span> EUROMAG FUSION. Tous droits réservés.</p>
                 <p class="developer-credit">By <a href="mailto:slimanelami@proton.me" class="developer-link"
                         title="Contacter le développeur">SL</a></p>
             </div>

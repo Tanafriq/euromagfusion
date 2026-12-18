@@ -37,14 +37,13 @@
     line-height: 1;
     text-transform: uppercase;
     text-wrap: balance;
+    color: #000000;
 }
 
-.title-accent {
-    color: var(--color-primary);
-}
-
-.title-main {
-    color: var(--color-text);
+/* Titres de section d'une seule couleur, comme le titre du hero :
+   noir en thème clair, blanc en thème sombre */
+:root[data-theme="dark"] .section-title {
+    color: #FFFFFF;
 }
 
 .section-intro {
@@ -57,7 +56,6 @@
    HERO
    -------------------------------------------------------------------------- */
 .hero {
-    --zellige-size: 96px;
     position: relative;
     display: flex;
     align-items: center;
@@ -65,18 +63,6 @@
     min-height: 100svh;
     padding: calc(var(--nav-h) + var(--space-12)) 0 var(--space-16);
     overflow: hidden;
-}
-
-/* Halos colorés en arrière-plan (lumières de scène) */
-.hero-glow {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background:
-        radial-gradient(40rem 30rem at 85% 30%, color-mix(in srgb, var(--color-primary) 26%, transparent), transparent 70%),
-        radial-gradient(30rem 24rem at 10% 85%, color-mix(in srgb, var(--color-secondary) 20%, transparent), transparent 70%),
-        radial-gradient(22rem 18rem at 55% 10%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 70%);
 }
 
 .hero-inner {
@@ -897,18 +883,57 @@
     text-transform: uppercase;
 }
 
+/* Prochains concerts : date à gauche, heure de début calée à droite */
+.event-when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+}
+
+.event-time {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+}
+
 .event-location {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--color-muted-ink);
     font-size: 0.9rem;
 }
 
+/* Icônes de l'heure et du lieu : à la taille du texte et centrées sur sa hauteur.
+   Boîte carrée de 1em (line-height: 1) pour que la flexbox du parent les centre
+   exactement sur la ligne, quelle que soit la largeur du pictogramme. */
+.event-time::before,
 .event-location::before {
-    content: '\f3c5';
-    margin-right: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
-    font-size: 0.8em;
+    font-size: 0.95em;
+    line-height: 1;
     color: var(--color-secondary-ink);
+}
+
+.event-time::before {
+    content: '\f017';
+}
+
+.event-location::before {
+    content: '\f3c5';
 }
 
 .event-title {
@@ -1291,7 +1316,8 @@
         text-wrap: balance;
     }
 
-    .events-track.is-stage .event-date {
+    .events-track.is-stage .event-date,
+    .events-track.is-stage .event-location {
         justify-content: center;
     }
 
@@ -2110,7 +2136,6 @@
     }
 
     .hero-visual,
-    .hero-glow,
     .events-controls,
     .events-dates,
     .marquee,

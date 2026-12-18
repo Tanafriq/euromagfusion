@@ -119,8 +119,7 @@
     </nav>
 
     <main id="main">
-        <section class="hero zellige-watermark zellige-watermark--fade" id="accueil">
-            <div class="hero-glow" aria-hidden="true"></div>
+        <section class="hero zellige-watermark" id="accueil">
             <div class="container hero-inner">
                 <div class="hero-content">
                     <p class="hero-eyebrow">Culture &amp; musique algérienne à Paris</p>
@@ -318,8 +317,12 @@
 
                             <div class="event-content">
                                 <div class="event-meta">
-                                    <span class="event-date" itemprop="startDate" content="2027-02-06">6 Février
-                                        2027</span>
+                                    <!-- Prochains concerts : l'heure de début s'affiche à droite de la date -->
+                                    <span class="event-when">
+                                        <span class="event-date" itemprop="startDate" content="2027-02-06">6 Février
+                                            2027</span>
+                                        <time class="event-time" datetime="2027-02-06T19:00">19h00</time>
+                                    </span>
 
                                     <span class="event-location" itemprop="location" itemscope
                                         itemtype="https://schema.org/Place">

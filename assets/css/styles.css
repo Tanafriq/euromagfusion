@@ -270,6 +270,13 @@
     box-shadow: var(--shadow-lg);
 }
 
+/* Mode sombre : le vert jade clair du thème écrasait l'or des étoiles et des liserés.
+   Vert profond (celui du ciel des Nuits de la Casbah) : texte blanc 6,6:1, or 3,6:1. */
+:root[data-theme="dark"] .marquee {
+    background: #006B59;
+    color: #FFFFFF;
+}
+
 /* Liseré zellige au-dessus et au-dessous du bandeau */
 .marquee::before,
 .marquee::after {

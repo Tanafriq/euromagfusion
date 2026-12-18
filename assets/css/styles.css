@@ -270,6 +270,13 @@
     box-shadow: var(--shadow-lg);
 }
 
+/* Mode sombre : le bleu clair du thème écrasait l'or des étoiles et des liserés.
+   Bleu plus profond : texte blanc 8:1, or 4,4:1, et le bandeau ressort encore du fond nuit. */
+:root[data-theme="dark"] .marquee {
+    background: #2446B8;
+    color: #FFFFFF;
+}
+
 /* Liseré zellige au-dessus et au-dessous du bandeau */
 .marquee::before,
 .marquee::after {

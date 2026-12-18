@@ -480,11 +480,11 @@
 }
 
 .genre-tag:nth-child(2) {
-    background: linear-gradient(135deg, #2F5BD3, #17359A);
+    background: linear-gradient(135deg, #00866F, #006B59);
 }
 
 .genre-tag:nth-child(3) {
-    background: linear-gradient(135deg, #00866F, #006B59);
+    background: linear-gradient(135deg, #2F5BD3, #17359A);
 }
 
 .genre-tag:nth-child(4) {
@@ -499,19 +499,19 @@
 /* --------------------------------------------------------------------------
    LES NUITS DE LA CASBAH
    Section toujours sombre : la photo, prise sur fond noir, se fond dans la page.
-   En bas, le dégradé mène aux soirées : noir, bleu nuit, puis bleu de la marque.
-   Le bleu #17359A est trop sombre pour du texte sur fond noir : les titres et
-   le bouton prennent sa version claire #7EA2FF (celle du thème sombre). Le logo est en #F39C12.
+   En bas, le dégradé mène aux soirées : noir, vert nuit, puis vert jade de la marque.
+   Le vert #007A66 est trop sombre pour du texte sur fond noir : les titres et
+   le bouton prennent sa version claire #2DD4A7 (celle du thème sombre). Le logo est en #F39C12.
    -------------------------------------------------------------------------- */
 .casbah {
-    --dusk: 22rem; /* hauteur du passage bleu nuit vers bleu */
-    --casbah-blue: #17359A;
-    --color-primary: #7EA2FF;
+    --dusk: 22rem; /* hauteur du passage vert nuit vers vert jade */
+    --casbah-green: #006B59;
+    --color-primary: #2DD4A7;
     --color-on-primary: #0A1326;
     --color-text: #FFFFFF;
     --color-muted-ink: #D2DCEE;
     --color-border: rgb(255 255 255 / 0.18);
-    --color-focus: #7EA2FF;
+    --color-focus: #2DD4A7;
     color: var(--color-text);
     position: relative;
     isolation: isolate;
@@ -594,7 +594,7 @@
 
 .casbah-nights {
     position: relative;
-    background: linear-gradient(var(--brand-night), var(--casbah-blue) var(--dusk));
+    background: linear-gradient(var(--brand-night), var(--casbah-green) var(--dusk));
 }
 
 /* Le bleu nuit monte du bas de la présentation, derrière le texte et la photo */
@@ -604,7 +604,7 @@
     inset: auto 0 100%;
     z-index: -1;
     height: 20rem;
-    background: linear-gradient(#000000, #020A26 45%, var(--brand-night));
+    background: linear-gradient(#000000, #021A16 45%, var(--brand-night));
 }
 
 .casbah-nights-inner {
@@ -1117,7 +1117,7 @@
     isolation: isolate;
     margin-top: var(--space-20);
     padding: var(--space-10) 0 var(--space-8);
-    background: linear-gradient(#0A1326, #0E3350);
+    background: linear-gradient(#0A1326, #0B3D35);
     overflow: hidden;
     --poster: clamp(260px, min(74vw, 52vh), 560px); /* largeur de l'affiche active */
     --poster-y: calc(7.25rem + var(--poster) * 0.35); /* son centre, depuis le haut de la scène */

@@ -35,27 +35,28 @@
 :root {
     color-scheme: light;
 
-    /* Palette bleu nuit et vert jade : mode clair */
-    --color-primary: #17359A;
-    --color-secondary: #007A66;
+    /* Palette vert jade et bleu nuit : mode clair */
+    --color-primary: #007A66;
+    --color-secondary: #17359A;
     --color-accent: #D78B36;
     --color-bg: #F4F7FB;
     --color-surface: #E6EDF6;
     --color-text: #0C1A36;
     --color-muted: #5D6B85;
 
-    /* Bleu nuit des Nuits de la Casbah (identique dans les deux thèmes) */
-    --brand-night: #061A52;
+    /* Vert nuit des Nuits de la Casbah (identique dans les deux thèmes) */
+    --brand-night: #04302A;
 
     /* Texte posé sur un aplat de couleur (contraste ≥ 4,5:1 vérifié) */
     --color-on-primary: #FFFFFF;
     --color-on-secondary: #FFFFFF;
     --color-on-accent: #0C1A36;
 
-    /* Variantes « encre » pour le petit texte : le muted et le secondary bruts
-       sont à 4,3:1 sur le fond clair, on les fonce légèrement avec le texte. */
+    /* Variantes « encre » pour le petit texte : on fonce légèrement avec le texte
+       le muted, et le vert primaire quand il est posé sur un fond teinté (4,4:1 sinon). */
     --color-muted-ink: color-mix(in srgb, var(--color-muted) 80%, var(--color-text));
     --color-secondary-ink: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
+    --color-primary-ink: color-mix(in srgb, var(--color-primary) 90%, var(--color-text));
 
     /* Dérivés (toujours issus de la palette) */
     --color-card: color-mix(in srgb, var(--color-bg) 55%, #FFFFFF);
@@ -117,14 +118,14 @@
     --nav-h: 72px;
 }
 
-/* Palette bleu nuit et vert jade : mode sombre */
+/* Palette vert jade et bleu nuit : mode sombre */
 :root[data-theme="dark"] {
     color-scheme: dark;
 
     --color-bg: #0A1326;
     --color-surface: #132241;
-    --color-primary: #7EA2FF;
-    --color-secondary: #2DD4A7;
+    --color-primary: #2DD4A7;
+    --color-secondary: #7EA2FF;
     --color-accent: #F0B45A;
     --color-text: #F1F5FF;
     --color-muted: #A8B5CC;
@@ -135,6 +136,7 @@
 
     --color-muted-ink: var(--color-muted);
     --color-secondary-ink: var(--color-secondary);
+    --color-primary-ink: var(--color-primary);
 
     --color-card: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
     --color-border: color-mix(in srgb, var(--color-muted) 18%, transparent);
@@ -503,7 +505,7 @@ h6 {
 
 .nav-links a:hover,
 .nav-links a.is-active {
-    color: var(--color-primary);
+    color: var(--color-primary-ink);
     background: color-mix(in srgb, var(--color-primary) 9%, transparent);
 }
 

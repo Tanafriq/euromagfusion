@@ -1822,7 +1822,13 @@
    CONTACT
    -------------------------------------------------------------------------- */
 .contact {
-    --zellige-color: var(--color-secondary);
+    /* Section en bleu : le vert jade laisse place au bleu de la marque
+       (variables dérivées recalculées ici, car figées sur :root) */
+    --color-secondary: var(--color-primary);
+    --color-on-secondary: var(--color-on-primary);
+    --color-secondary-ink: var(--color-primary);
+    --color-focus: var(--color-primary);
+    --zellige-color: var(--color-primary);
     background: var(--color-surface);
 }
 

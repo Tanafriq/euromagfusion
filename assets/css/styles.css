@@ -779,6 +779,9 @@
 
 .casbah-next .btn {
     flex-shrink: 0;
+    /* Réservation : toujours en doré */
+    --btn-bg: var(--color-accent, #F0B45A);
+    --btn-fg: var(--color-on-accent, #0A1326);
 }
 
 /* Les bords de la photo s'effacent dans le noir */
@@ -1229,8 +1232,8 @@
     padding: var(--space-2) var(--space-5);
     border: 2px solid transparent;
     border-radius: var(--radius-full);
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     font-weight: 900;
     font-size: 0.95rem;
     text-decoration: none;
@@ -1239,7 +1242,7 @@
     isolation: isolate;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
     transition: transform var(--transition-base), box-shadow var(--transition-base);
     animation: reservePulse 2.6s ease-out infinite;
 }
@@ -2167,7 +2170,7 @@
 
 @keyframes reservePulse {
     0% {
-        box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent);
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
     }
 
     70%,

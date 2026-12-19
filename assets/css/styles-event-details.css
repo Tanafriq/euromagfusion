@@ -327,14 +327,14 @@
     width: 100%;
     padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-xl);
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     font-weight: 900;
     font-size: 1.05rem;
     text-decoration: none;
     overflow: hidden;
     isolation: isolate;
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 60%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
     transition: transform var(--transition-base), box-shadow var(--transition-base);
     animation: reservePulse 2.6s ease-out infinite;
 }

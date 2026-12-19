@@ -3,6 +3,16 @@
    Repose sur les tokens de common.css (--color-*, zellige, boutons).
    ========================================================================== */
 
+/* Sur cette page, le vert jade laisse place au bleu de la marque.
+   Les variables dérivées sont recalculées ici, car elles sont figées sur :root. */
+.event-hero,
+.event-content {
+    --color-secondary: var(--color-primary);
+    --color-on-secondary: var(--color-on-primary);
+    --color-secondary-ink: var(--color-primary);
+    --color-focus: var(--color-primary);
+}
+
 /* ===== BANNIÈRE =====
    Bannière seule, sans texte ni voile par-dessus.
    Ordinateur : format fixe 32:9 (image à fournir en 1920 × 540 px).

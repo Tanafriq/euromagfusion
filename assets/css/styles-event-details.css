@@ -293,13 +293,19 @@
     right: 16px;
     padding: 4px 12px;
     border-radius: var(--radius-full);
-    background: var(--color-secondary);
-    color: var(--color-on-secondary);
+    /* Reste en vert jade (signal « disponible »), malgré le bleu de la page */
+    background: #007A66;
+    color: #FFFFFF;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     animation: bounceIn 0.8s var(--ease-spring) 0.5s both;
+}
+
+:root[data-theme="dark"] .reservation-card::after {
+    background: #2DD4A7;
+    color: #0A1326;
 }
 
 .reservation-card h3 {

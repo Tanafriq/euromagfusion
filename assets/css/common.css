@@ -1084,6 +1084,18 @@ h6 {
 .tuto-btn--light {
     display: flex;
     width: 100%;
+    /* Posé sur la carte bleue : couleurs inversées (fond clair, texte bleu) */
+    background: var(--color-on-primary);
+    color: var(--color-primary);
+}
+
+.tuto-btn--light .tuto-btn-icon {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.tuto-btn--light .tuto-btn-icon::after {
+    border-color: var(--color-primary);
 }
 
 @media (max-width: 768px) {

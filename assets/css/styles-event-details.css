@@ -272,6 +272,12 @@
     animation: slideInUp 0.6s var(--ease-out);
 }
 
+/* Mode sombre : la carte garde le bleu profond du thème clair */
+:root[data-theme="dark"] .reservation-card {
+    --color-primary: #17359A;
+    --color-on-primary: #FFFFFF;
+}
+
 /* Filigrane zellige dans la carte */
 .reservation-card::before {
     content: '';

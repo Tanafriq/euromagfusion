@@ -270,28 +270,6 @@
     --stage-haze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Mode d'emploi discret, seulement avec une souris ; disparaît au premier clic */
-.stage-cue {
-    display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .stage-cue {
-        display: block;
-        margin-top: var(--space-6);
-        color: var(--color-muted);
-        font-size: 0.8rem;
-        letter-spacing: 0.02em;
-        pointer-events: none;
-        animation: fadeInUp 0.9s var(--ease-out) 2.6s backwards;
-        transition: opacity 0.6s var(--ease-out);
-    }
-
-    .hero.has-focused .stage-cue {
-        opacity: 0;
-    }
-}
-
 .hero-subtitle {
     max-width: 52ch;
     color: var(--color-muted-ink);
@@ -2430,9 +2408,6 @@
         animation: none;
     }
 
-    .stage-cue {
-        display: none;
-    }
 
     .hero-visual,
     .hero-visual .hero-orbit,
@@ -2472,8 +2447,7 @@
         transform: none;
     }
 
-    .stage-lights,
-    .stage-cue {
+    .stage-lights {
         display: none;
     }
 

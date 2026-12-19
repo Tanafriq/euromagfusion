@@ -26,7 +26,9 @@
     <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
     <link rel="preload" href="/assets/fonts/syne-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <!-- Icônes : chargées sans bloquer l'affichage de la page -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/common.css">
     <link rel="stylesheet" href="/assets/css/404.css">
 </head>
@@ -112,8 +114,8 @@
                 title="Contacter le développeur">SL</a></p>
     </footer>
 
-    <script src="/assets/js/common.js"></script>
-    <script src="/assets/js/404.js"></script>
+    <script src="/assets/js/common.js" defer></script>
+    <script src="/assets/js/404.js" defer></script>
 </body>
 
 </html>

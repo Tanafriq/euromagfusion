@@ -9,6 +9,7 @@ const BUTTON_RESET_DELAY = 3000;
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTitle();
     initStageLights();
+    initNavOnStage();
     initEventCardsReveal();
     initPastConcerts();
     initContactForm();
@@ -71,6 +72,20 @@ function initHeroTitle() {
     });
 
     setTimeout(() => heroTitle.classList.add('is-revealed'), 300);
+}
+
+// Barre de navigation : style « scène » (sombre) tant qu'elle est posée sur le hero
+function initNavOnStage() {
+    const navbar = document.getElementById('navbar');
+    const hero = document.querySelector('.hero');
+    if (!navbar || !hero) return;
+
+    const update = () => {
+        navbar.classList.toggle('on-stage', hero.getBoundingClientRect().bottom > navbar.offsetHeight);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
 }
 
 // Projecteurs de scène : deux faisceaux (or et jade) accrochés en haut du hero.

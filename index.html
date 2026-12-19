@@ -38,7 +38,9 @@
     </script>
     <link rel="preload" href="./assets/fonts/syne-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <!-- Icônes : chargées sans bloquer l'affichage de la page -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
     <link rel="stylesheet" href="./assets/css/common.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script type="application/ld+json">
@@ -148,6 +150,10 @@
                     <div class="hero-orbit" aria-hidden="true"></div>
                     <div class="hero-arch media-frame" data-label="hero-concert-paris.webp">
                         <img src="./assets/img/hero/hero-concert-paris.webp"
+                            srcset="./assets/img/hero/hero-concert-paris-480.webp 480w,
+                                ./assets/img/hero/hero-concert-paris-720.webp 720w,
+                                ./assets/img/hero/hero-concert-paris.webp 960w"
+                            sizes="(max-width: 1024px) min(80vw, 380px), 400px"
                             alt="Illustration d'une musicienne jouant de l'oud sous un ciel étoilé, devant les toits et les lanternes de la Casbah, encadrée d'une arche dorée"
                             width="960" height="1418" fetchpriority="high">
                     </div>
@@ -885,8 +891,8 @@
         </div>
     </div>
     <button type="button" class="scroll-top" id="scrollTop" aria-label="Remonter en haut de la page">↑</button>
-    <script src="./assets/js/common.js"></script>
-    <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/common.js" defer></script>
+    <script src="./assets/js/script.js" defer></script>
 </body>
 
 </html>

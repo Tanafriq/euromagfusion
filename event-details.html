@@ -34,7 +34,9 @@
     </script>
     <link rel="preload" href="./assets/fonts/syne-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <!-- Icônes : chargées sans bloquer l'affichage de la page -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
     <link rel="stylesheet" href="./assets/css/common.css">
     <link rel="stylesheet" href="./assets/css/styles-event-details.css">
 </head>
@@ -397,8 +399,8 @@
 
     <button type="button" class="scroll-top" id="scrollTop" aria-label="Remonter en haut de la page">↑</button>
 
-    <script src="./assets/js/common.js"></script>
-    <script src="./assets/js/script-event-details.js"></script>
+    <script src="./assets/js/common.js" defer></script>
+    <script src="./assets/js/script-event-details.js" defer></script>
 </body>
 
 </html>
